@@ -2,8 +2,8 @@
   "schemaVersion": "1.0",
   "module": "whalesMultichain",
   "version": "WHALES_MULTICHAIN_V3_1_2026-09-13",
-  "generatedAt": "2026-12-01T23:14:56.333Z",
-  "overallStatus": "PASS",
+  "generatedAt": "2026-12-02T18:16:27.628Z",
+  "overallStatus": "PARTIAL_SOLANA_RPC",
   "architecture": {
     "trackedEvmWallets": 11,
     "trackedSolanaWallets": 6,
@@ -12,7 +12,7 @@
       "base": "PASS",
       "arbitrum": "PASS",
       "hyperliquid": "PASS",
-      "solana": "PASS"
+      "solana": "PARTIAL"
     },
     "importantLimitation": "Solana has a configured independent whale cohort. A PARTIAL Solana status means public-RPC/provider degradation, not missing wallets. Raw TOKEN_FLOW remains contextual until trade-level confirmation."
   },
@@ -33,7 +33,7 @@
         "candidatesEndpoint": "/candidates",
         "deepAuthConfigured": true,
         "alchemyChain": "ethereum",
-        "timestamp": "2026-12-01T10:39:01.787Z"
+        "timestamp": "2026-12-02T08:44:46.950Z"
       },
       "summary": {
         "ok": true,
@@ -48,8 +48,8 @@
     "base": {
       "status": "PASS",
       "rpcUrl": "https://mainnet.base.org",
-      "latestBlock": 64882562,
-      "fromBlock": 64877562,
+      "latestBlock": 65224987,
+      "fromBlock": 65219987,
       "candidateTransactions": 0,
       "reconstructed": 0,
       "failed": 0,
@@ -58,8 +58,8 @@
     "arbitrum": {
       "status": "PASS",
       "rpcUrl": "https://arb1.arbitrum.io/rpc",
-      "latestBlock": 529287591,
-      "fromBlock": 529282591,
+      "latestBlock": 529528790,
+      "fromBlock": 529523790,
       "candidateTransactions": 0,
       "reconstructed": 0,
       "failed": 0,
@@ -72,7 +72,7 @@
       "fills": []
     },
     "solana": {
-      "status": "PASS",
+      "status": "PARTIAL",
       "mode": "RESILIENT_PUBLIC_RPC_FAILOVER",
       "rpcUrl": "https://solana-rpc.publicnode.com",
       "rpcProviders": [
@@ -81,16 +81,23 @@
       ],
       "providerStats": {
         "https://solana-rpc.publicnode.com": {
-          "calls": 16,
-          "successes": 16,
-          "failures": 0,
+          "calls": 26,
+          "successes": 24,
+          "failures": 2,
           "recoveredFallbacks": 0,
-          "lastError": null
+          "lastError": "getTransaction:{\"code\":-32015,\"message\":\"Transaction version (1) is not supported by the requesting client. Please try the request again with the following configuration parameter: \\\"maxSupportedTransactionVersion\\\": 1\"}"
+        },
+        "https://api.mainnet-beta.solana.com": {
+          "calls": 2,
+          "successes": 0,
+          "failures": 2,
+          "recoveredFallbacks": 0,
+          "lastError": "getTransaction:{\"code\":-32015,\"message\":\"Transaction version (1) is not supported by the requesting client. Please try the request again with the following configuration parameter: \\\"maxSupportedTransactionVersion\\\": 1\"}"
         }
       },
       "walletCount": 6,
       "failed": 0,
-      "txFailures": 0,
+      "txFailures": 1,
       "fallbackRecoveries": 0,
       "perWallet": [
         {
@@ -99,7 +106,7 @@
           "status": "PASS",
           "signatureProvider": "https://solana-rpc.publicnode.com",
           "signaturesSeen": 25,
-          "txFetched": 8,
+          "txFetched": 10,
           "txFailures": 0
         },
         {
@@ -141,11 +148,11 @@
         {
           "label": "SOL-WEST",
           "address": "JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN",
-          "status": "PASS",
+          "status": "PARTIAL",
           "signatureProvider": "https://solana-rpc.publicnode.com",
           "signaturesSeen": 25,
-          "txFetched": 2,
-          "txFailures": 0
+          "txFetched": 8,
+          "txFailures": 1
         }
       ],
       "signals": [
@@ -154,12 +161,27 @@
           "walletLabel": "SOL-WEST",
           "wallet": "JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN",
           "classification": "TOKEN_FLOW",
-          "signature": "5WCKZBK6nqnu3FyXBPcAQ2LYwDsbHNCfygcygMUjBMSeUfkWrUVogGubnt1LtyMXiYG3J9UCg9a5JTUxE6HrBPW5",
-          "blockTime": 1796162336,
+          "signature": "63ugwkJTJpqKy48zR4bsbUejRbY1uMphoftcDCVsTDb61hf7FmM5mNwtzpqMYigJeAUDqbrsR2BpaMdxdaYfVzxp",
+          "blockTime": 1796232349,
           "tokenFlows": [
             {
-              "mint": "GKWFSQHszfYHuqKaeiqyyCqbkDzvQU5RtFzNfSespump",
-              "delta": 1
+              "mint": "Br4QcT2XfmacEEvdxVE1CupJyU868HjPE7qfw7fDpump",
+              "delta": 10
+            }
+          ],
+          "rpcProvider": "https://solana-rpc.publicnode.com"
+        },
+        {
+          "chain": "solana",
+          "walletLabel": "SOL-GAKE",
+          "wallet": "DNfuF1L62WWyW3pNakVkyGGFzVVhj4Yr52jSmdTyeBHm",
+          "classification": "TOKEN_FLOW",
+          "signature": "4DpdwtHtCkHxRUHYyLNtynv7Mpfp4ALK8uLPwtL61Gq9612ZgbH2GK9D7e5JYXkcH7DP46FYc1EX5fN7eMvq8sUf",
+          "blockTime": 1796231308,
+          "tokenFlows": [
+            {
+              "mint": "9tfRWoCeCDLN4Nu3FX98S4TtQDrV37rLGHKk4thgpump",
+              "delta": 3
             }
           ],
           "rpcProvider": "https://solana-rpc.publicnode.com"
@@ -175,7 +197,7 @@
     "providersConfigured": 2,
     "fallbackRecoveries": 0,
     "failedWallets": 0,
-    "txFailures": 0
+    "txFailures": 1
   },
   "statusSemantics": {
     "normalized": true,
