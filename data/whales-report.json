@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.0",
   "module": "whalesCanonicalReport",
-  "generatedAt": "2026-12-05T16:29:58.844Z",
+  "generatedAt": "2026-12-05T22:51:33.617Z",
   "reportContract": {
     "command": "WHALES",
     "rule": "Always expose every mandatory section. Empty sections must be shown as NONE or DATA_GAP; never silently omit them. Discovery wallets promoted to Tier A must expose live-surveillance state. WHALES DEEP 6h/24h/72h, net accumulation and CEX flows must be persisted and exposed when available. Unsupported claims must remain DATA_GAP.",
@@ -79,12 +79,12 @@
       }
     },
     "earlyEntry": {
-      "status": "PARTIAL",
-      "generatedAt": "2026-12-05T11:49:30.984Z",
+      "status": "PASS",
+      "generatedAt": "2026-12-05T19:35:01.796Z",
       "cohortSize": 13,
       "buyCandidateCount": 0,
       "earlyWatchCount": 0,
-      "newOnchainSwapBuys": 0,
+      "newOnchainSwapBuys": 6,
       "newOnchainSwapSells": 0
     }
   },
@@ -250,12 +250,12 @@
       }
     },
     "earlyEntry": {
-      "status": "PARTIAL",
-      "generatedAt": "2026-12-05T11:49:30.984Z",
-      "ageMinutes": 280.5,
+      "status": "PASS",
+      "generatedAt": "2026-12-05T19:35:01.796Z",
+      "ageMinutes": 196.5,
       "cohortSize": 13,
       "failedWallets": 0,
-      "txFailures": 2
+      "txFailures": 0
     }
   },
   "coverage": {
@@ -3609,6 +3609,26 @@
       "asset": null,
       "status": "NO_FRESH_CONFIRMED_WHALE_BUYS",
       "reason": "No confirmed buy events in current persisted windows."
+    },
+    {
+      "source": "WHALES_EARLY_ENTRY",
+      "asset": "THICC",
+      "mint": "8c62WBM3tiPLAHA5opCoFwFiFMvrEvoEDwAzqqhLTHiC",
+      "status": "SHARK_BUY_LATE",
+      "action": "DO_NOT_CHASE",
+      "reason": "Net shark accumulation exists, but price acceleration already exceeds the early-entry no-chase threshold.",
+      "pair": "THICC/SOL or THICC/USDC (DEX-dependent)",
+      "dex": "pumpswap",
+      "priceUsd": 0.00002806,
+      "liquidityUsd": 9667.34,
+      "marketCapUsd": 28064,
+      "uniqueBuyWalletCount": 1,
+      "tierAPriorityBuyCount": 1,
+      "firstTouchBuyCount": 1,
+      "avgConfidence": 0.9,
+      "firstBuyAt": "2026-12-05T19:31:17.000Z",
+      "minutesSinceFirstBuy": 3.7,
+      "cabal": null
     }
   ],
   "dataGaps": [
@@ -4817,7 +4837,7 @@
   "netAccumulation": {
     "schemaVersion": "1.1",
     "module": "whalesNetAccumulationLedger",
-    "generatedAt": "2026-12-05T16:29:58.838Z",
+    "generatedAt": "2026-12-05T22:51:33.610Z",
     "status": "PASS",
     "retentionDays": 30,
     "methodology": "Persistent deduplicated ledger of confirmed BUY/SELL classifications. Includes provider-confirmed trades plus high-confidence wallet-first on-chain swap classifications; raw TOKEN_FLOW remains excluded.",
@@ -4826,10 +4846,142 @@
       "base": "PASS",
       "arbitrum": "PASS",
       "solanaTradeFeed": "PASS",
-      "earlyEntryEngine": "PARTIAL"
+      "earlyEntryEngine": "PASS"
     },
-    "eventCount": 226,
+    "eventCount": 223,
     "events": [
+      {
+        "id": "solana:JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN:3SnBEAAKe8bQkFkkJKEv2vUH9NF4UW8vL3ExNcTYztr5GXH6CygRHhPPkC33EzDiu4CJHF3DcLX7E2yN5sR16sWa:BUY:8c62WBM3tiPLAHA5opCoFwFiFMvrEvoEDwAzqqhLTHiC",
+        "chain": "solana",
+        "source": "WHALES_EARLY_ONCHAIN_SWAP_CLASSIFIED",
+        "action": "BUY",
+        "walletLabel": "SOL-WEST",
+        "wallet": "JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN",
+        "assetSymbol": "THICC",
+        "assetKey": "8c62WBM3tiPLAHA5opCoFwFiFMvrEvoEDwAzqqhLTHiC",
+        "tokenAmount": 5576840.601109,
+        "quoteAsset": "SOL",
+        "quoteAmount": 2.014205,
+        "txRef": "3SnBEAAKe8bQkFkkJKEv2vUH9NF4UW8vL3ExNcTYztr5GXH6CygRHhPPkC33EzDiu4CJHF3DcLX7E2yN5sR16sWa",
+        "eventTime": "2026-12-05T19:32:06.000Z",
+        "marketCapUsdAtTrade": 28064,
+        "priceUsdAtTrade": 0.00002806,
+        "confidence": 0.9,
+        "firstTouch": false,
+        "confirmation": "HIGH_CONFIDENCE_ONCHAIN_SWAP_BALANCE_DELTA",
+        "tokenDelta": 5576840.601109,
+        "quoteDelta": -2.014205
+      },
+      {
+        "id": "solana:JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN:2tKvQC3TC8i3VzBSGQvRetupyohR1ASGgNibnoQa1jsq9NRmuuB4gsUfxD6RJ53Gszs3k23f5tboVtZoC9bAXKGR:BUY:8c62WBM3tiPLAHA5opCoFwFiFMvrEvoEDwAzqqhLTHiC",
+        "chain": "solana",
+        "source": "WHALES_EARLY_ONCHAIN_SWAP_CLASSIFIED",
+        "action": "BUY",
+        "walletLabel": "SOL-WEST",
+        "wallet": "JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN",
+        "assetSymbol": "THICC",
+        "assetKey": "8c62WBM3tiPLAHA5opCoFwFiFMvrEvoEDwAzqqhLTHiC",
+        "tokenAmount": 5789267.87609,
+        "quoteAsset": "SOL",
+        "quoteAmount": 2.014205,
+        "txRef": "2tKvQC3TC8i3VzBSGQvRetupyohR1ASGgNibnoQa1jsq9NRmuuB4gsUfxD6RJ53Gszs3k23f5tboVtZoC9bAXKGR",
+        "eventTime": "2026-12-05T19:32:06.000Z",
+        "marketCapUsdAtTrade": 28064,
+        "priceUsdAtTrade": 0.00002806,
+        "confidence": 0.9,
+        "firstTouch": false,
+        "confirmation": "HIGH_CONFIDENCE_ONCHAIN_SWAP_BALANCE_DELTA",
+        "tokenDelta": 5789267.87609,
+        "quoteDelta": -2.014205
+      },
+      {
+        "id": "solana:JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN:5Gg9oTGhPvTovvFQknRwkM2Hd14uK6g1r2k2Y38Z84nQMiAF3GdsKbFLp2n8wweHstz5wC3L4Gx9VwrqvnY1vnrt:BUY:8c62WBM3tiPLAHA5opCoFwFiFMvrEvoEDwAzqqhLTHiC",
+        "chain": "solana",
+        "source": "WHALES_EARLY_ONCHAIN_SWAP_CLASSIFIED",
+        "action": "BUY",
+        "walletLabel": "SOL-WEST",
+        "wallet": "JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN",
+        "assetSymbol": "THICC",
+        "assetKey": "8c62WBM3tiPLAHA5opCoFwFiFMvrEvoEDwAzqqhLTHiC",
+        "tokenAmount": 6684749.767084,
+        "quoteAsset": "SOL",
+        "quoteAmount": 2.014205,
+        "txRef": "5Gg9oTGhPvTovvFQknRwkM2Hd14uK6g1r2k2Y38Z84nQMiAF3GdsKbFLp2n8wweHstz5wC3L4Gx9VwrqvnY1vnrt",
+        "eventTime": "2026-12-05T19:31:48.000Z",
+        "marketCapUsdAtTrade": 28064,
+        "priceUsdAtTrade": 0.00002806,
+        "confidence": 0.9,
+        "firstTouch": false,
+        "confirmation": "HIGH_CONFIDENCE_ONCHAIN_SWAP_BALANCE_DELTA",
+        "tokenDelta": 6684749.767084,
+        "quoteDelta": -2.014205
+      },
+      {
+        "id": "solana:JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN:5H3VQJviYzpdLVzmdmd3G889AnAhq8fXc8PRFzWD8kK45SVu7e9FXTbdKcvmhFfaw3x8zaSEXwTBwFfs2s6J1dWx:BUY:8c62WBM3tiPLAHA5opCoFwFiFMvrEvoEDwAzqqhLTHiC",
+        "chain": "solana",
+        "source": "WHALES_EARLY_ONCHAIN_SWAP_CLASSIFIED",
+        "action": "BUY",
+        "walletLabel": "SOL-WEST",
+        "wallet": "JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN",
+        "assetSymbol": "THICC",
+        "assetKey": "8c62WBM3tiPLAHA5opCoFwFiFMvrEvoEDwAzqqhLTHiC",
+        "tokenAmount": 7066481.34718,
+        "quoteAsset": "SOL",
+        "quoteAmount": 2.014205,
+        "txRef": "5H3VQJviYzpdLVzmdmd3G889AnAhq8fXc8PRFzWD8kK45SVu7e9FXTbdKcvmhFfaw3x8zaSEXwTBwFfs2s6J1dWx",
+        "eventTime": "2026-12-05T19:31:47.000Z",
+        "marketCapUsdAtTrade": 28064,
+        "priceUsdAtTrade": 0.00002806,
+        "confidence": 0.9,
+        "firstTouch": false,
+        "confirmation": "HIGH_CONFIDENCE_ONCHAIN_SWAP_BALANCE_DELTA",
+        "tokenDelta": 7066481.34718,
+        "quoteDelta": -2.014205
+      },
+      {
+        "id": "solana:JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN:2jNqaGGoC4cHpue6b25cMj2vAjJNqB2ouT3h9W2jxwNYtXUoBk9BDWMK4vK5CtCLwN17nJ8KSgCzYeZkQgyThn3Y:BUY:8c62WBM3tiPLAHA5opCoFwFiFMvrEvoEDwAzqqhLTHiC",
+        "chain": "solana",
+        "source": "WHALES_EARLY_ONCHAIN_SWAP_CLASSIFIED",
+        "action": "BUY",
+        "walletLabel": "SOL-WEST",
+        "wallet": "JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN",
+        "assetSymbol": "THICC",
+        "assetKey": "8c62WBM3tiPLAHA5opCoFwFiFMvrEvoEDwAzqqhLTHiC",
+        "tokenAmount": 4252589.78502,
+        "quoteAsset": "SOL",
+        "quoteAmount": 1.009205,
+        "txRef": "2jNqaGGoC4cHpue6b25cMj2vAjJNqB2ouT3h9W2jxwNYtXUoBk9BDWMK4vK5CtCLwN17nJ8KSgCzYeZkQgyThn3Y",
+        "eventTime": "2026-12-05T19:31:17.000Z",
+        "marketCapUsdAtTrade": 28064,
+        "priceUsdAtTrade": 0.00002806,
+        "confidence": 0.9,
+        "firstTouch": true,
+        "confirmation": "HIGH_CONFIDENCE_ONCHAIN_SWAP_BALANCE_DELTA",
+        "tokenDelta": 4252589.78502,
+        "quoteDelta": -1.009205
+      },
+      {
+        "id": "solana:6KgsGB3v5XJcXRgpKvqar5ayopZwqxdGgWtqw3Gkc6ZS:4579YBUxP5286Pvf2UYEtsh2NKVXrgVaFXnANemSM6D4CR1Vde3t36f7G4X2ZBr8G6V1Jo3CAXNf72B4PDybdsrY:BUY:c4fsc8CVSWvzeinVt9NVu3chLvrqm7nX4bHgTrQpump",
+        "chain": "solana",
+        "source": "WHALES_EARLY_ONCHAIN_SWAP_CLASSIFIED",
+        "action": "BUY",
+        "walletLabel": "EARLY-A-6KgsGB",
+        "wallet": "6KgsGB3v5XJcXRgpKvqar5ayopZwqxdGgWtqw3Gkc6ZS",
+        "assetSymbol": "ACR",
+        "assetKey": "c4fsc8CVSWvzeinVt9NVu3chLvrqm7nX4bHgTrQpump",
+        "tokenAmount": 1218.947682,
+        "quoteAsset": "SOL",
+        "quoteAmount": 2.0000169,
+        "txRef": "4579YBUxP5286Pvf2UYEtsh2NKVXrgVaFXnANemSM6D4CR1Vde3t36f7G4X2ZBr8G6V1Jo3CAXNf72B4PDybdsrY",
+        "eventTime": "2026-12-05T19:30:08.000Z",
+        "marketCapUsdAtTrade": 113377359,
+        "priceUsdAtTrade": 0.1133,
+        "confidence": 0.9,
+        "firstTouch": true,
+        "confirmation": "HIGH_CONFIDENCE_ONCHAIN_SWAP_BALANCE_DELTA",
+        "tokenDelta": 1218.947682,
+        "quoteDelta": -2.0000169
+      },
       {
         "id": "solana:9uebtYyLh1WLqdTZbwG76gJEUmPsaQLWkFwwg3eeKyz3:3fECxbAUGGMFqZvu6HdXkBf87zKFwBZ1D9QTUbacDNyZrAB6tkUfyATcquu919JZy3dvzX4LE8184A9gFxiEwF32:BUY:Eeu21aiFmJ3g9YzJ2uSFgDxnxdDn2dRasTiBaJmLDABS",
         "chain": "solana",
@@ -9603,210 +9755,123 @@
         "confirmation": "CONFIRMED_TRADE_CLASSIFICATION",
         "tokenDelta": -20558156.761523,
         "quoteDelta": 52.367659
-      },
-      {
-        "id": "solana:JDTqpP75PWgvZDrt8PS8ZdRjzKanqXX466JMe2H92YwK:33cRQxxtJDMpVovikxvkEJzdt1JoQLT89tKKH4naXc1h2piRZX5YhFok4CoU5kGRy8MFjQF1z5LS6o6WF776fXUy:SELL:G5Y2gvjag43eprpKXMAxmwkEfyucf53FNaSx5LaNQ5S5",
-        "chain": "solana",
-        "source": "WHALES_EARLY_ONCHAIN_SWAP_CLASSIFIED",
-        "action": "SELL",
-        "walletLabel": "EARLY-A-JDTqpP",
-        "wallet": "JDTqpP75PWgvZDrt8PS8ZdRjzKanqXX466JMe2H92YwK",
-        "assetSymbol": "CHATCAT",
-        "assetKey": "G5Y2gvjag43eprpKXMAxmwkEfyucf53FNaSx5LaNQ5S5",
-        "tokenAmount": 24275164.289373,
-        "quoteAsset": "USDC",
-        "quoteAmount": 65.85873,
-        "txRef": "33cRQxxtJDMpVovikxvkEJzdt1JoQLT89tKKH4naXc1h2piRZX5YhFok4CoU5kGRy8MFjQF1z5LS6o6WF776fXUy",
-        "eventTime": "2026-11-05T22:50:39.000Z",
-        "marketCapUsdAtTrade": 2617,
-        "priceUsdAtTrade": 0.000002718,
-        "confidence": 0.96,
-        "firstTouch": false,
-        "confirmation": "CONFIRMED_TRADE_CLASSIFICATION",
-        "tokenDelta": -24275164.289373,
-        "quoteDelta": 65.85873
-      },
-      {
-        "id": "solana:JDTqpP75PWgvZDrt8PS8ZdRjzKanqXX466JMe2H92YwK:39fXCjBbDVA6oG7y86SwRYGj9N89DLEQmrhpZYyG2xWTe4u8B41x7n8oVDSHvvL19RxkYuKkhpqiV4E1tnVvodn7:SELL:pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
-        "chain": "solana",
-        "source": "WHALES_EARLY_ONCHAIN_SWAP_CLASSIFIED",
-        "action": "SELL",
-        "walletLabel": "EARLY-A-JDTqpP",
-        "wallet": "JDTqpP75PWgvZDrt8PS8ZdRjzKanqXX466JMe2H92YwK",
-        "assetSymbol": "PUMP",
-        "assetKey": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
-        "tokenAmount": 1551.339416,
-        "quoteAsset": "USDC",
-        "quoteAmount": 6.072856,
-        "txRef": "39fXCjBbDVA6oG7y86SwRYGj9N89DLEQmrhpZYyG2xWTe4u8B41x7n8oVDSHvvL19RxkYuKkhpqiV4E1tnVvodn7",
-        "eventTime": "2026-11-05T22:48:37.000Z",
-        "marketCapUsdAtTrade": 1797496340,
-        "priceUsdAtTrade": 0.003913,
-        "confidence": 0.96,
-        "firstTouch": false,
-        "confirmation": "CONFIRMED_TRADE_CLASSIFICATION",
-        "tokenDelta": -1551.339416,
-        "quoteDelta": 6.072856
-      },
-      {
-        "id": "solana:JDTqpP75PWgvZDrt8PS8ZdRjzKanqXX466JMe2H92YwK:8iMyB2Ui5Gxx6BCiruUWGeQPS73dmGb81ucfowh5MKWFP6WHXu6B6sK3WAmGzhtpVNseS3Pcd4mtfQGbd8WF9eh:SELL:2uzXZpCj6p9EegRHFA3v4Qg3V6gtcA8dn5QbE9hVpump",
-        "chain": "solana",
-        "source": "WHALES_EARLY_ONCHAIN_SWAP_CLASSIFIED",
-        "action": "SELL",
-        "walletLabel": "EARLY-A-JDTqpP",
-        "wallet": "JDTqpP75PWgvZDrt8PS8ZdRjzKanqXX466JMe2H92YwK",
-        "assetSymbol": "IMEME",
-        "assetKey": "2uzXZpCj6p9EegRHFA3v4Qg3V6gtcA8dn5QbE9hVpump",
-        "tokenAmount": 14061372.891127,
-        "quoteAsset": "USDC",
-        "quoteAmount": 45.635674,
-        "txRef": "8iMyB2Ui5Gxx6BCiruUWGeQPS73dmGb81ucfowh5MKWFP6WHXu6B6sK3WAmGzhtpVNseS3Pcd4mtfQGbd8WF9eh",
-        "eventTime": "2026-11-05T22:47:56.000Z",
-        "marketCapUsdAtTrade": 3251.23,
-        "priceUsdAtTrade": 0.000003251,
-        "confidence": 0.96,
-        "firstTouch": false,
-        "confirmation": "CONFIRMED_TRADE_CLASSIFICATION",
-        "tokenDelta": -14061372.891127,
-        "quoteDelta": 45.635674
-      },
-      {
-        "id": "solana:JDTqpP75PWgvZDrt8PS8ZdRjzKanqXX466JMe2H92YwK:5JEkg4XeJaQUkTkpg7tD8ye8pKScy71xBcZ8c2AHswVmgbYNJXJPH8aEQsnG7PCaFDdBgYoznYh3xA9kMF4rqZxf:SELL:CMdTUnQyxUUu5QrmqBZU8f4Gy3fX1jPoX63BbLzPpump",
-        "chain": "solana",
-        "source": "WHALES_EARLY_ONCHAIN_SWAP_CLASSIFIED",
-        "action": "SELL",
-        "walletLabel": "EARLY-A-JDTqpP",
-        "wallet": "JDTqpP75PWgvZDrt8PS8ZdRjzKanqXX466JMe2H92YwK",
-        "assetSymbol": "WIF",
-        "assetKey": "CMdTUnQyxUUu5QrmqBZU8f4Gy3fX1jPoX63BbLzPpump",
-        "tokenAmount": 25062740.920075,
-        "quoteAsset": "USDC",
-        "quoteAmount": 63.120236,
-        "txRef": "5JEkg4XeJaQUkTkpg7tD8ye8pKScy71xBcZ8c2AHswVmgbYNJXJPH8aEQsnG7PCaFDdBgYoznYh3xA9kMF4rqZxf",
-        "eventTime": "2026-11-05T17:50:46.000Z",
-        "marketCapUsdAtTrade": 2619.07,
-        "priceUsdAtTrade": 0.000002619,
-        "confidence": 0.96,
-        "firstTouch": false,
-        "confirmation": "CONFIRMED_TRADE_CLASSIFICATION",
-        "tokenDelta": -25062740.920075,
-        "quoteDelta": 63.120236
-      },
-      {
-        "id": "solana:JDTqpP75PWgvZDrt8PS8ZdRjzKanqXX466JMe2H92YwK:2i2jqoHwJCzmsQCAmky1pg57Sqtdq1XNtdE5w1PSRftzbnV3rpHDa6PLh4MYku4kvhuwbwLNkT82oTt8zGadvUNM:BUY:CMdTUnQyxUUu5QrmqBZU8f4Gy3fX1jPoX63BbLzPpump",
-        "chain": "solana",
-        "source": "WHALES_EARLY_ONCHAIN_SWAP_CLASSIFIED",
-        "action": "BUY",
-        "walletLabel": "EARLY-A-JDTqpP",
-        "wallet": "JDTqpP75PWgvZDrt8PS8ZdRjzKanqXX466JMe2H92YwK",
-        "assetSymbol": "WIF",
-        "assetKey": "CMdTUnQyxUUu5QrmqBZU8f4Gy3fX1jPoX63BbLzPpump",
-        "tokenAmount": 25062740.920075,
-        "quoteAsset": "USDC",
-        "quoteAmount": 65,
-        "txRef": "2i2jqoHwJCzmsQCAmky1pg57Sqtdq1XNtdE5w1PSRftzbnV3rpHDa6PLh4MYku4kvhuwbwLNkT82oTt8zGadvUNM",
-        "eventTime": "2026-11-05T17:45:22.000Z",
-        "marketCapUsdAtTrade": 2619.07,
-        "priceUsdAtTrade": 0.000002619,
-        "confidence": 0.96,
-        "firstTouch": true,
-        "confirmation": "CONFIRMED_TRADE_CLASSIFICATION",
-        "tokenDelta": 25062740.920075,
-        "quoteDelta": -65
-      },
-      {
-        "id": "solana:JDTqpP75PWgvZDrt8PS8ZdRjzKanqXX466JMe2H92YwK:9eTz5ELpiYu66cH3sbKw2SQC67u4zYt1pEVue5PoZTU3wu8bqH3FGT5jAfrXDzGS1YV9e5z82HLjpryRy72rNf6:BUY:3s89ozuGRgmsoCEyi5oAutEte8swSMNFqNqoQxgNpump",
-        "chain": "solana",
-        "source": "WHALES_EARLY_ONCHAIN_SWAP_CLASSIFIED",
-        "action": "BUY",
-        "walletLabel": "EARLY-A-JDTqpP",
-        "wallet": "JDTqpP75PWgvZDrt8PS8ZdRjzKanqXX466JMe2H92YwK",
-        "assetSymbol": "WIF",
-        "assetKey": "3s89ozuGRgmsoCEyi5oAutEte8swSMNFqNqoQxgNpump",
-        "tokenAmount": 1741211.618843,
-        "quoteAsset": "USDC",
-        "quoteAmount": 15,
-        "txRef": "9eTz5ELpiYu66cH3sbKw2SQC67u4zYt1pEVue5PoZTU3wu8bqH3FGT5jAfrXDzGS1YV9e5z82HLjpryRy72rNf6",
-        "eventTime": "2026-11-05T17:44:55.000Z",
-        "marketCapUsdAtTrade": 7698.95,
-        "priceUsdAtTrade": 0.000007698,
-        "confidence": 0.96,
-        "firstTouch": true,
-        "confirmation": "CONFIRMED_TRADE_CLASSIFICATION",
-        "tokenDelta": 1741211.618843,
-        "quoteDelta": -15
-      },
-      {
-        "id": "solana:MFFpqtHCNRd9pFHfySeFDJzdPbGW72QU3JsaXMSMzDD:2LsHWrMC7EArdQcrjV3kGGqSLw34rm6kUhQ6eM6B7zfcYXPCLbxeMmMhv84ZAL4UjfrvjuQ8458PYpXh3jyoaDfz:BUY:b5RiNorkQjG2hEHiviLBa6tfuVkXL4BbtAy9Djapump",
-        "chain": "solana",
-        "source": "WHALES_EARLY_ONCHAIN_SWAP_CLASSIFIED",
-        "action": "BUY",
-        "walletLabel": "EARLY-B-MFFpqt",
-        "wallet": "MFFpqtHCNRd9pFHfySeFDJzdPbGW72QU3JsaXMSMzDD",
-        "assetSymbol": "MIM",
-        "assetKey": "b5RiNorkQjG2hEHiviLBa6tfuVkXL4BbtAy9Djapump",
-        "tokenAmount": 5260965.007301,
-        "quoteAsset": "SOL",
-        "quoteAmount": 0.00303283,
-        "txRef": "2LsHWrMC7EArdQcrjV3kGGqSLw34rm6kUhQ6eM6B7zfcYXPCLbxeMmMhv84ZAL4UjfrvjuQ8458PYpXh3jyoaDfz",
-        "eventTime": "2026-11-05T17:38:41.000Z",
-        "marketCapUsdAtTrade": 7147,
-        "priceUsdAtTrade": 0.000007146,
-        "confidence": 0.9,
-        "firstTouch": true,
-        "confirmation": "CONFIRMED_TRADE_CLASSIFICATION",
-        "tokenDelta": 5260965.007301,
-        "quoteDelta": -0.00303283
-      },
-      {
-        "id": "solana:JDTqpP75PWgvZDrt8PS8ZdRjzKanqXX466JMe2H92YwK:5r2Y8SV5EdTmTESGnwEJxwxdGFCC6fqtTi3PmxSvvQL8a7d31QnPHQkUmmFsEnKacJTxTkMU5vnFy7UEzM5CwYGh:BUY:A8iVH9ZpvVhXDqtbEpWfrvRd4fvZcQSGH2zmtAqEpump",
-        "chain": "solana",
-        "source": "WHALES_EARLY_ONCHAIN_SWAP_CLASSIFIED",
-        "action": "BUY",
-        "walletLabel": "EARLY-A-JDTqpP",
-        "wallet": "JDTqpP75PWgvZDrt8PS8ZdRjzKanqXX466JMe2H92YwK",
-        "assetSymbol": "WIF",
-        "assetKey": "A8iVH9ZpvVhXDqtbEpWfrvRd4fvZcQSGH2zmtAqEpump",
-        "tokenAmount": 651497.341272,
-        "quoteAsset": "USDC",
-        "quoteAmount": 5,
-        "txRef": "5r2Y8SV5EdTmTESGnwEJxwxdGFCC6fqtTi3PmxSvvQL8a7d31QnPHQkUmmFsEnKacJTxTkMU5vnFy7UEzM5CwYGh",
-        "eventTime": "2026-11-05T17:28:51.000Z",
-        "marketCapUsdAtTrade": 7645,
-        "priceUsdAtTrade": 0.000007656,
-        "confidence": 0.96,
-        "firstTouch": false,
-        "confirmation": "CONFIRMED_TRADE_CLASSIFICATION",
-        "tokenDelta": 651497.341272,
-        "quoteDelta": -5
-      },
-      {
-        "id": "solana:JDTqpP75PWgvZDrt8PS8ZdRjzKanqXX466JMe2H92YwK:5cEMF935ny7FtxASvcTtQMvrv9KXFjjhi4N5Z8pcjoM95CYVPCQAMizuXD5AA1tNg3RhSwdYDqLPSXvyAA2nRcKL:BUY:A8iVH9ZpvVhXDqtbEpWfrvRd4fvZcQSGH2zmtAqEpump",
-        "chain": "solana",
-        "source": "WHALES_EARLY_ONCHAIN_SWAP_CLASSIFIED",
-        "action": "BUY",
-        "walletLabel": "EARLY-A-JDTqpP",
-        "wallet": "JDTqpP75PWgvZDrt8PS8ZdRjzKanqXX466JMe2H92YwK",
-        "assetSymbol": "WIF",
-        "assetKey": "A8iVH9ZpvVhXDqtbEpWfrvRd4fvZcQSGH2zmtAqEpump",
-        "tokenAmount": 9889717.146689,
-        "quoteAsset": "USDC",
-        "quoteAmount": 75,
-        "txRef": "5cEMF935ny7FtxASvcTtQMvrv9KXFjjhi4N5Z8pcjoM95CYVPCQAMizuXD5AA1tNg3RhSwdYDqLPSXvyAA2nRcKL",
-        "eventTime": "2026-11-05T17:27:47.000Z",
-        "marketCapUsdAtTrade": 7645,
-        "priceUsdAtTrade": 0.000007656,
-        "confidence": 0.96,
-        "firstTouch": true,
-        "confirmation": "CONFIRMED_TRADE_CLASSIFICATION",
-        "tokenDelta": 9889717.146689,
-        "quoteDelta": -75
       }
     ],
     "windows": {
-      "6h": [],
-      "24h": [],
-      "72h": [],
+      "6h": [
+        {
+          "chain": "solana",
+          "assetKey": "8c62WBM3tiPLAHA5opCoFwFiFMvrEvoEDwAzqqhLTHiC",
+          "assetSymbol": "THICC",
+          "buyCount": 5,
+          "sellCount": 0,
+          "tokenBought": 29369929.376483,
+          "tokenSold": 0,
+          "netTokenFlow": 29369929.376483,
+          "quoteSpent": 9.066025,
+          "quoteReceived": 0,
+          "wallets": [
+            "SOL-WEST"
+          ],
+          "latestEventAt": "2026-12-05T19:32:06.000Z",
+          "walletCount": 1,
+          "direction": "NET_ACCUMULATION"
+        },
+        {
+          "chain": "solana",
+          "assetKey": "c4fsc8CVSWvzeinVt9NVu3chLvrqm7nX4bHgTrQpump",
+          "assetSymbol": "ACR",
+          "buyCount": 1,
+          "sellCount": 0,
+          "tokenBought": 1218.947682,
+          "tokenSold": 0,
+          "netTokenFlow": 1218.947682,
+          "quoteSpent": 2.0000169,
+          "quoteReceived": 0,
+          "wallets": [
+            "EARLY-A-6KgsGB"
+          ],
+          "latestEventAt": "2026-12-05T19:30:08.000Z",
+          "walletCount": 1,
+          "direction": "NET_ACCUMULATION"
+        }
+      ],
+      "24h": [
+        {
+          "chain": "solana",
+          "assetKey": "8c62WBM3tiPLAHA5opCoFwFiFMvrEvoEDwAzqqhLTHiC",
+          "assetSymbol": "THICC",
+          "buyCount": 5,
+          "sellCount": 0,
+          "tokenBought": 29369929.376483,
+          "tokenSold": 0,
+          "netTokenFlow": 29369929.376483,
+          "quoteSpent": 9.066025,
+          "quoteReceived": 0,
+          "wallets": [
+            "SOL-WEST"
+          ],
+          "latestEventAt": "2026-12-05T19:32:06.000Z",
+          "walletCount": 1,
+          "direction": "NET_ACCUMULATION"
+        },
+        {
+          "chain": "solana",
+          "assetKey": "c4fsc8CVSWvzeinVt9NVu3chLvrqm7nX4bHgTrQpump",
+          "assetSymbol": "ACR",
+          "buyCount": 1,
+          "sellCount": 0,
+          "tokenBought": 1218.947682,
+          "tokenSold": 0,
+          "netTokenFlow": 1218.947682,
+          "quoteSpent": 2.0000169,
+          "quoteReceived": 0,
+          "wallets": [
+            "EARLY-A-6KgsGB"
+          ],
+          "latestEventAt": "2026-12-05T19:30:08.000Z",
+          "walletCount": 1,
+          "direction": "NET_ACCUMULATION"
+        }
+      ],
+      "72h": [
+        {
+          "chain": "solana",
+          "assetKey": "8c62WBM3tiPLAHA5opCoFwFiFMvrEvoEDwAzqqhLTHiC",
+          "assetSymbol": "THICC",
+          "buyCount": 5,
+          "sellCount": 0,
+          "tokenBought": 29369929.376483,
+          "tokenSold": 0,
+          "netTokenFlow": 29369929.376483,
+          "quoteSpent": 9.066025,
+          "quoteReceived": 0,
+          "wallets": [
+            "SOL-WEST"
+          ],
+          "latestEventAt": "2026-12-05T19:32:06.000Z",
+          "walletCount": 1,
+          "direction": "NET_ACCUMULATION"
+        },
+        {
+          "chain": "solana",
+          "assetKey": "c4fsc8CVSWvzeinVt9NVu3chLvrqm7nX4bHgTrQpump",
+          "assetSymbol": "ACR",
+          "buyCount": 1,
+          "sellCount": 0,
+          "tokenBought": 1218.947682,
+          "tokenSold": 0,
+          "netTokenFlow": 1218.947682,
+          "quoteSpent": 2.0000169,
+          "quoteReceived": 0,
+          "wallets": [
+            "EARLY-A-6KgsGB"
+          ],
+          "latestEventAt": "2026-12-05T19:30:08.000Z",
+          "walletCount": 1,
+          "direction": "NET_ACCUMULATION"
+        }
+      ],
       "7d": [
         {
           "chain": "solana",
@@ -9825,6 +9890,24 @@
           "latestEventAt": "2026-11-29T01:12:20.000Z",
           "walletCount": 1,
           "direction": "NET_DISTRIBUTION"
+        },
+        {
+          "chain": "solana",
+          "assetKey": "8c62WBM3tiPLAHA5opCoFwFiFMvrEvoEDwAzqqhLTHiC",
+          "assetSymbol": "THICC",
+          "buyCount": 5,
+          "sellCount": 0,
+          "tokenBought": 29369929.376483,
+          "tokenSold": 0,
+          "netTokenFlow": 29369929.376483,
+          "quoteSpent": 9.066025,
+          "quoteReceived": 0,
+          "wallets": [
+            "SOL-WEST"
+          ],
+          "latestEventAt": "2026-12-05T19:32:06.000Z",
+          "walletCount": 1,
+          "direction": "NET_ACCUMULATION"
         },
         {
           "chain": "solana",
@@ -9985,6 +10068,24 @@
             "EARLY-B-6KgsGB"
           ],
           "latestEventAt": "2026-11-30T04:04:19.000Z",
+          "walletCount": 1,
+          "direction": "NET_ACCUMULATION"
+        },
+        {
+          "chain": "solana",
+          "assetKey": "c4fsc8CVSWvzeinVt9NVu3chLvrqm7nX4bHgTrQpump",
+          "assetSymbol": "ACR",
+          "buyCount": 1,
+          "sellCount": 0,
+          "tokenBought": 1218.947682,
+          "tokenSold": 0,
+          "netTokenFlow": 1218.947682,
+          "quoteSpent": 2.0000169,
+          "quoteReceived": 0,
+          "wallets": [
+            "EARLY-A-6KgsGB"
+          ],
+          "latestEventAt": "2026-12-05T19:30:08.000Z",
           "walletCount": 1,
           "direction": "NET_ACCUMULATION"
         },
@@ -10197,6 +10298,24 @@
         },
         {
           "chain": "solana",
+          "assetKey": "8c62WBM3tiPLAHA5opCoFwFiFMvrEvoEDwAzqqhLTHiC",
+          "assetSymbol": "THICC",
+          "buyCount": 5,
+          "sellCount": 0,
+          "tokenBought": 29369929.376483,
+          "tokenSold": 0,
+          "netTokenFlow": 29369929.376483,
+          "quoteSpent": 9.066025,
+          "quoteReceived": 0,
+          "wallets": [
+            "SOL-WEST"
+          ],
+          "latestEventAt": "2026-12-05T19:32:06.000Z",
+          "walletCount": 1,
+          "direction": "NET_ACCUMULATION"
+        },
+        {
+          "chain": "solana",
           "assetKey": "4AyHjGrXt7DYT6KFEbkoXcj4BX14kwStieME81u9pump",
           "assetSymbol": "BTC",
           "buyCount": 2,
@@ -10300,24 +10419,6 @@
             "SOL-WEST"
           ],
           "latestEventAt": "2026-11-13T18:42:22.000Z",
-          "walletCount": 1,
-          "direction": "NET_DISTRIBUTION"
-        },
-        {
-          "chain": "solana",
-          "assetKey": "G5Y2gvjag43eprpKXMAxmwkEfyucf53FNaSx5LaNQ5S5",
-          "assetSymbol": "CHATCAT",
-          "buyCount": 0,
-          "sellCount": 1,
-          "tokenBought": 0,
-          "tokenSold": 24275164.289373,
-          "netTokenFlow": -24275164.289373,
-          "quoteSpent": 0,
-          "quoteReceived": 65.85873,
-          "wallets": [
-            "EARLY-A-JDTqpP"
-          ],
-          "latestEventAt": "2026-11-05T22:50:39.000Z",
           "walletCount": 1,
           "direction": "NET_DISTRIBUTION"
         },
@@ -10521,24 +10622,6 @@
         },
         {
           "chain": "solana",
-          "assetKey": "2uzXZpCj6p9EegRHFA3v4Qg3V6gtcA8dn5QbE9hVpump",
-          "assetSymbol": "IMEME",
-          "buyCount": 0,
-          "sellCount": 1,
-          "tokenBought": 0,
-          "tokenSold": 14061372.891127,
-          "netTokenFlow": -14061372.891127,
-          "quoteSpent": 0,
-          "quoteReceived": 45.635674,
-          "wallets": [
-            "EARLY-A-JDTqpP"
-          ],
-          "latestEventAt": "2026-11-05T22:47:56.000Z",
-          "walletCount": 1,
-          "direction": "NET_DISTRIBUTION"
-        },
-        {
-          "chain": "solana",
           "assetKey": "34J9VrBeJ2dWActyAMpoNBKvoxZCqQz3SivmnnmSTUds",
           "assetSymbol": "STUDS",
           "buyCount": 4,
@@ -10624,24 +10707,6 @@
             "SOL-WEST"
           ],
           "latestEventAt": "2026-11-11T13:59:17.000Z",
-          "walletCount": 1,
-          "direction": "NET_ACCUMULATION"
-        },
-        {
-          "chain": "solana",
-          "assetKey": "A8iVH9ZpvVhXDqtbEpWfrvRd4fvZcQSGH2zmtAqEpump",
-          "assetSymbol": "WIF",
-          "buyCount": 2,
-          "sellCount": 0,
-          "tokenBought": 10541214.487961,
-          "tokenSold": 0,
-          "netTokenFlow": 10541214.487961,
-          "quoteSpent": 80,
-          "quoteReceived": 0,
-          "wallets": [
-            "EARLY-A-JDTqpP"
-          ],
-          "latestEventAt": "2026-11-05T17:28:51.000Z",
           "walletCount": 1,
           "direction": "NET_ACCUMULATION"
         },
@@ -10737,24 +10802,6 @@
         },
         {
           "chain": "solana",
-          "assetKey": "b5RiNorkQjG2hEHiviLBa6tfuVkXL4BbtAy9Djapump",
-          "assetSymbol": "MIM",
-          "buyCount": 1,
-          "sellCount": 0,
-          "tokenBought": 5260965.007301,
-          "tokenSold": 0,
-          "netTokenFlow": 5260965.007301,
-          "quoteSpent": 0.00303283,
-          "quoteReceived": 0,
-          "wallets": [
-            "EARLY-B-MFFpqt"
-          ],
-          "latestEventAt": "2026-11-05T17:38:41.000Z",
-          "walletCount": 1,
-          "direction": "NET_ACCUMULATION"
-        },
-        {
-          "chain": "solana",
           "assetKey": "7VeS9y6q4wjNL6x9GoaeSBq8ZNJwkmpHDZChyFutpump",
           "assetSymbol": "LISA",
           "buyCount": 0,
@@ -10840,24 +10887,6 @@
             "SOL-WEST"
           ],
           "latestEventAt": "2026-11-11T13:41:53.000Z",
-          "walletCount": 1,
-          "direction": "NET_ACCUMULATION"
-        },
-        {
-          "chain": "solana",
-          "assetKey": "3s89ozuGRgmsoCEyi5oAutEte8swSMNFqNqoQxgNpump",
-          "assetSymbol": "WIF",
-          "buyCount": 1,
-          "sellCount": 0,
-          "tokenBought": 1741211.618843,
-          "tokenSold": 0,
-          "netTokenFlow": 1741211.618843,
-          "quoteSpent": 15,
-          "quoteReceived": 0,
-          "wallets": [
-            "EARLY-A-JDTqpP"
-          ],
-          "latestEventAt": "2026-11-05T17:44:55.000Z",
           "walletCount": 1,
           "direction": "NET_ACCUMULATION"
         },
@@ -11133,21 +11162,21 @@
         },
         {
           "chain": "solana",
-          "assetKey": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
-          "assetSymbol": "PUMP",
-          "buyCount": 0,
-          "sellCount": 1,
-          "tokenBought": 0,
-          "tokenSold": 1551.339416,
-          "netTokenFlow": -1551.339416,
-          "quoteSpent": 0,
-          "quoteReceived": 6.072856,
+          "assetKey": "c4fsc8CVSWvzeinVt9NVu3chLvrqm7nX4bHgTrQpump",
+          "assetSymbol": "ACR",
+          "buyCount": 1,
+          "sellCount": 0,
+          "tokenBought": 1218.947682,
+          "tokenSold": 0,
+          "netTokenFlow": 1218.947682,
+          "quoteSpent": 2.0000169,
+          "quoteReceived": 0,
           "wallets": [
-            "EARLY-A-JDTqpP"
+            "EARLY-A-6KgsGB"
           ],
-          "latestEventAt": "2026-11-05T22:48:37.000Z",
+          "latestEventAt": "2026-12-05T19:30:08.000Z",
           "walletCount": 1,
-          "direction": "NET_DISTRIBUTION"
+          "direction": "NET_ACCUMULATION"
         },
         {
           "chain": "solana",
@@ -11292,29 +11321,85 @@
           "latestEventAt": "2026-11-10T19:09:25.000Z",
           "walletCount": 1,
           "direction": "FLAT"
-        },
-        {
-          "chain": "solana",
-          "assetKey": "CMdTUnQyxUUu5QrmqBZU8f4Gy3fX1jPoX63BbLzPpump",
-          "assetSymbol": "WIF",
-          "buyCount": 1,
-          "sellCount": 1,
-          "tokenBought": 25062740.920075,
-          "tokenSold": 25062740.920075,
-          "netTokenFlow": 0,
-          "quoteSpent": 65,
-          "quoteReceived": 63.120236,
-          "wallets": [
-            "EARLY-A-JDTqpP"
-          ],
-          "latestEventAt": "2026-11-05T17:50:46.000Z",
-          "walletCount": 1,
-          "direction": "FLAT"
         }
       ]
     },
-    "top24h": [],
-    "top72h": [],
+    "top24h": [
+      {
+        "chain": "solana",
+        "assetKey": "8c62WBM3tiPLAHA5opCoFwFiFMvrEvoEDwAzqqhLTHiC",
+        "assetSymbol": "THICC",
+        "buyCount": 5,
+        "sellCount": 0,
+        "tokenBought": 29369929.376483,
+        "tokenSold": 0,
+        "netTokenFlow": 29369929.376483,
+        "quoteSpent": 9.066025,
+        "quoteReceived": 0,
+        "wallets": [
+          "SOL-WEST"
+        ],
+        "latestEventAt": "2026-12-05T19:32:06.000Z",
+        "walletCount": 1,
+        "direction": "NET_ACCUMULATION"
+      },
+      {
+        "chain": "solana",
+        "assetKey": "c4fsc8CVSWvzeinVt9NVu3chLvrqm7nX4bHgTrQpump",
+        "assetSymbol": "ACR",
+        "buyCount": 1,
+        "sellCount": 0,
+        "tokenBought": 1218.947682,
+        "tokenSold": 0,
+        "netTokenFlow": 1218.947682,
+        "quoteSpent": 2.0000169,
+        "quoteReceived": 0,
+        "wallets": [
+          "EARLY-A-6KgsGB"
+        ],
+        "latestEventAt": "2026-12-05T19:30:08.000Z",
+        "walletCount": 1,
+        "direction": "NET_ACCUMULATION"
+      }
+    ],
+    "top72h": [
+      {
+        "chain": "solana",
+        "assetKey": "8c62WBM3tiPLAHA5opCoFwFiFMvrEvoEDwAzqqhLTHiC",
+        "assetSymbol": "THICC",
+        "buyCount": 5,
+        "sellCount": 0,
+        "tokenBought": 29369929.376483,
+        "tokenSold": 0,
+        "netTokenFlow": 29369929.376483,
+        "quoteSpent": 9.066025,
+        "quoteReceived": 0,
+        "wallets": [
+          "SOL-WEST"
+        ],
+        "latestEventAt": "2026-12-05T19:32:06.000Z",
+        "walletCount": 1,
+        "direction": "NET_ACCUMULATION"
+      },
+      {
+        "chain": "solana",
+        "assetKey": "c4fsc8CVSWvzeinVt9NVu3chLvrqm7nX4bHgTrQpump",
+        "assetSymbol": "ACR",
+        "buyCount": 1,
+        "sellCount": 0,
+        "tokenBought": 1218.947682,
+        "tokenSold": 0,
+        "netTokenFlow": 1218.947682,
+        "quoteSpent": 2.0000169,
+        "quoteReceived": 0,
+        "wallets": [
+          "EARLY-A-6KgsGB"
+        ],
+        "latestEventAt": "2026-12-05T19:30:08.000Z",
+        "walletCount": 1,
+        "direction": "NET_ACCUMULATION"
+      }
+    ],
     "top30d": [
       {
         "chain": "solana",
@@ -11451,6 +11536,24 @@
       },
       {
         "chain": "solana",
+        "assetKey": "8c62WBM3tiPLAHA5opCoFwFiFMvrEvoEDwAzqqhLTHiC",
+        "assetSymbol": "THICC",
+        "buyCount": 5,
+        "sellCount": 0,
+        "tokenBought": 29369929.376483,
+        "tokenSold": 0,
+        "netTokenFlow": 29369929.376483,
+        "quoteSpent": 9.066025,
+        "quoteReceived": 0,
+        "wallets": [
+          "SOL-WEST"
+        ],
+        "latestEventAt": "2026-12-05T19:32:06.000Z",
+        "walletCount": 1,
+        "direction": "NET_ACCUMULATION"
+      },
+      {
+        "chain": "solana",
         "assetKey": "4AyHjGrXt7DYT6KFEbkoXcj4BX14kwStieME81u9pump",
         "assetSymbol": "BTC",
         "buyCount": 2,
@@ -11554,24 +11657,6 @@
           "SOL-WEST"
         ],
         "latestEventAt": "2026-11-13T18:42:22.000Z",
-        "walletCount": 1,
-        "direction": "NET_DISTRIBUTION"
-      },
-      {
-        "chain": "solana",
-        "assetKey": "G5Y2gvjag43eprpKXMAxmwkEfyucf53FNaSx5LaNQ5S5",
-        "assetSymbol": "CHATCAT",
-        "buyCount": 0,
-        "sellCount": 1,
-        "tokenBought": 0,
-        "tokenSold": 24275164.289373,
-        "netTokenFlow": -24275164.289373,
-        "quoteSpent": 0,
-        "quoteReceived": 65.85873,
-        "wallets": [
-          "EARLY-A-JDTqpP"
-        ],
-        "latestEventAt": "2026-11-05T22:50:39.000Z",
         "walletCount": 1,
         "direction": "NET_DISTRIBUTION"
       },
@@ -11775,24 +11860,6 @@
       },
       {
         "chain": "solana",
-        "assetKey": "2uzXZpCj6p9EegRHFA3v4Qg3V6gtcA8dn5QbE9hVpump",
-        "assetSymbol": "IMEME",
-        "buyCount": 0,
-        "sellCount": 1,
-        "tokenBought": 0,
-        "tokenSold": 14061372.891127,
-        "netTokenFlow": -14061372.891127,
-        "quoteSpent": 0,
-        "quoteReceived": 45.635674,
-        "wallets": [
-          "EARLY-A-JDTqpP"
-        ],
-        "latestEventAt": "2026-11-05T22:47:56.000Z",
-        "walletCount": 1,
-        "direction": "NET_DISTRIBUTION"
-      },
-      {
-        "chain": "solana",
         "assetKey": "34J9VrBeJ2dWActyAMpoNBKvoxZCqQz3SivmnnmSTUds",
         "assetSymbol": "STUDS",
         "buyCount": 4,
@@ -11878,24 +11945,6 @@
           "SOL-WEST"
         ],
         "latestEventAt": "2026-11-11T13:59:17.000Z",
-        "walletCount": 1,
-        "direction": "NET_ACCUMULATION"
-      },
-      {
-        "chain": "solana",
-        "assetKey": "A8iVH9ZpvVhXDqtbEpWfrvRd4fvZcQSGH2zmtAqEpump",
-        "assetSymbol": "WIF",
-        "buyCount": 2,
-        "sellCount": 0,
-        "tokenBought": 10541214.487961,
-        "tokenSold": 0,
-        "netTokenFlow": 10541214.487961,
-        "quoteSpent": 80,
-        "quoteReceived": 0,
-        "wallets": [
-          "EARLY-A-JDTqpP"
-        ],
-        "latestEventAt": "2026-11-05T17:28:51.000Z",
         "walletCount": 1,
         "direction": "NET_ACCUMULATION"
       },
@@ -11991,24 +12040,6 @@
       },
       {
         "chain": "solana",
-        "assetKey": "b5RiNorkQjG2hEHiviLBa6tfuVkXL4BbtAy9Djapump",
-        "assetSymbol": "MIM",
-        "buyCount": 1,
-        "sellCount": 0,
-        "tokenBought": 5260965.007301,
-        "tokenSold": 0,
-        "netTokenFlow": 5260965.007301,
-        "quoteSpent": 0.00303283,
-        "quoteReceived": 0,
-        "wallets": [
-          "EARLY-B-MFFpqt"
-        ],
-        "latestEventAt": "2026-11-05T17:38:41.000Z",
-        "walletCount": 1,
-        "direction": "NET_ACCUMULATION"
-      },
-      {
-        "chain": "solana",
         "assetKey": "7VeS9y6q4wjNL6x9GoaeSBq8ZNJwkmpHDZChyFutpump",
         "assetSymbol": "LISA",
         "buyCount": 0,
@@ -12094,24 +12125,6 @@
           "SOL-WEST"
         ],
         "latestEventAt": "2026-11-11T13:41:53.000Z",
-        "walletCount": 1,
-        "direction": "NET_ACCUMULATION"
-      },
-      {
-        "chain": "solana",
-        "assetKey": "3s89ozuGRgmsoCEyi5oAutEte8swSMNFqNqoQxgNpump",
-        "assetSymbol": "WIF",
-        "buyCount": 1,
-        "sellCount": 0,
-        "tokenBought": 1741211.618843,
-        "tokenSold": 0,
-        "netTokenFlow": 1741211.618843,
-        "quoteSpent": 15,
-        "quoteReceived": 0,
-        "wallets": [
-          "EARLY-A-JDTqpP"
-        ],
-        "latestEventAt": "2026-11-05T17:44:55.000Z",
         "walletCount": 1,
         "direction": "NET_ACCUMULATION"
       },
@@ -12222,6 +12235,78 @@
         "latestEventAt": "2026-11-27T03:11:04.000Z",
         "walletCount": 1,
         "direction": "NET_ACCUMULATION"
+      },
+      {
+        "chain": "solana",
+        "assetKey": "6hxu7BY4mRChLovDjc1ML3wpizv86dP3fA7Jn5wDZ4SS",
+        "assetSymbol": "HOBBES",
+        "buyCount": 1,
+        "sellCount": 0,
+        "tokenBought": 103957.33751858,
+        "tokenSold": 0,
+        "netTokenFlow": 103957.33751858,
+        "quoteSpent": 0.00589394,
+        "quoteReceived": 0,
+        "wallets": [
+          "EARLY-A-JDTqpP"
+        ],
+        "latestEventAt": "2026-11-08T15:49:59.000Z",
+        "walletCount": 1,
+        "direction": "NET_ACCUMULATION"
+      },
+      {
+        "chain": "solana",
+        "assetKey": "BymAiEbkUQAarfhb761H9j3G9mBxrSJ9s9rekbSgpump",
+        "assetSymbol": "BTC",
+        "buyCount": 3,
+        "sellCount": 0,
+        "tokenBought": 103953.862697,
+        "tokenSold": 0,
+        "netTokenFlow": 103953.862697,
+        "quoteSpent": 0.042765,
+        "quoteReceived": 0,
+        "wallets": [
+          "SOL-WEST"
+        ],
+        "latestEventAt": "2026-11-29T08:53:20.000Z",
+        "walletCount": 1,
+        "direction": "NET_ACCUMULATION"
+      },
+      {
+        "chain": "solana",
+        "assetKey": "AZSMMLQfr7rDLewXN2Z96u8jBYK7cxriAZ3Nv7eLpump",
+        "assetSymbol": "401JK",
+        "buyCount": 1,
+        "sellCount": 0,
+        "tokenBought": 50431.596158,
+        "tokenSold": 0,
+        "netTokenFlow": 50431.596158,
+        "quoteSpent": 0.014255,
+        "quoteReceived": 0,
+        "wallets": [
+          "SOL-WEST"
+        ],
+        "latestEventAt": "2026-11-25T20:02:05.000Z",
+        "walletCount": 1,
+        "direction": "NET_ACCUMULATION"
+      },
+      {
+        "chain": "solana",
+        "assetKey": "sfRryD94dVnvVjvhMp4FVoQAcx4rRq3JNboT1sAiMwu",
+        "assetSymbol": "TAOLF",
+        "buyCount": 0,
+        "sellCount": 1,
+        "tokenBought": 0,
+        "tokenSold": 16846.072881,
+        "netTokenFlow": -16846.072881,
+        "quoteSpent": 0,
+        "quoteReceived": 0.02401787,
+        "wallets": [
+          "SOL-WEST"
+        ],
+        "latestEventAt": "2026-11-08T15:59:10.000Z",
+        "walletCount": 1,
+        "direction": "NET_DISTRIBUTION"
       }
     ]
   },
@@ -12346,8 +12431,8 @@
     "rule": "TOKEN_FLOW_CONTEXT_ONLY is never promoted to BUY/SELL without trade-level evidence. Net accumulation uses confirmed classifications only. CEX labels are context signals and never proof of sale/purchase."
   },
   "earlyEntry": {
-    "status": "PARTIAL",
-    "generatedAt": "2026-12-05T11:49:30.984Z",
+    "status": "PASS",
+    "generatedAt": "2026-12-05T19:35:01.796Z",
     "scheduleTargetMinutes": 5,
     "cohort": {
       "total": 13,
@@ -12356,25 +12441,181 @@
       "dynamicTierB": 4
     },
     "scan": {
-      "newEventCount": 0,
-      "newOnchainSwapBuys": 0,
+      "newEventCount": 10,
+      "newOnchainSwapBuys": 6,
       "newOnchainSwapSells": 0,
-      "newContextOnly": 0,
-      "retainedEventCount": 2,
-      "activeMintCount6h": 0,
-      "signalCount": 0,
+      "newContextOnly": 4,
+      "retainedEventCount": 12,
+      "activeMintCount6h": 2,
+      "signalCount": 2,
       "buyCandidateCount": 0,
       "earlyWatchCount": 0,
-      "netAccumulationSignalCount": 0,
+      "netAccumulationSignalCount": 1,
       "netDistributionSignalCount": 0,
       "roundTripFlatCount": 0,
-      "rawNetAccumulationSignalCount": 0,
+      "rawNetAccumulationSignalCount": 2,
       "microProbeCount": 0,
-      "scoutPositionCount": 0
+      "scoutPositionCount": 1
     },
     "buyCandidates": [],
     "earlyWatches": [],
-    "topCandidates": [],
+    "topCandidates": [
+      {
+        "status": "SHARK_BUY_LATE",
+        "action": "DO_NOT_CHASE",
+        "reason": "Net shark accumulation exists, but price acceleration already exceeds the early-entry no-chase threshold.",
+        "mint": "8c62WBM3tiPLAHA5opCoFwFiFMvrEvoEDwAzqqhLTHiC",
+        "symbol": "THICC",
+        "name": "Thicc",
+        "pair": "THICC/SOL or THICC/USDC (DEX-dependent)",
+        "dex": "pumpswap",
+        "pairAddress": "tGpPEvt9TT4Q6vw9dHYqJDPgej9mKhe78VzgMST68LL",
+        "pairUrl": "https://dexscreener.com/solana/tgppevt9tt4q6vw9dhyqjdpgej9mkhe78vzgmst68ll",
+        "priceUsd": 0.00002806,
+        "liquidityUsd": 9667.34,
+        "marketCapUsd": 28064,
+        "fdvUsd": 28064,
+        "volume24hUsd": 21465.75,
+        "priceChange5mPct": 21.47,
+        "priceChange1hPct": 21.47,
+        "priceChange6hPct": 21.47,
+        "priceChange24hPct": 21.47,
+        "pairCreatedAt": "2026-12-05T19:30:25.000Z",
+        "buyCount": 5,
+        "sellCount": 0,
+        "tokenBought": 29369929.376483,
+        "tokenSold": 0,
+        "netTokenFlow": 29369929.376483,
+        "uniqueBuyWalletCount": 1,
+        "uniqueSellWalletCount": 0,
+        "uniqueBuyWallets": [
+          "JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN"
+        ],
+        "uniqueSellWallets": [],
+        "flatRoundTripWallets": [],
+        "netAccumulatingWalletCount": 1,
+        "tierAPriorityBuyCount": 1,
+        "firstTouchBuyCount": 1,
+        "avgConfidence": 0.9,
+        "whaleScore": 1,
+        "firstBuyAt": "2026-12-05T19:31:17.000Z",
+        "latestBuyAt": "2026-12-05T19:32:06.000Z",
+        "minutesSinceFirstBuy": 3.7,
+        "noChase": true,
+        "liquidityHealthy": false,
+        "marketCapHealthy": true,
+        "marketHealthy": false,
+        "cabal": null,
+        "cabalValidatedForEntry": false,
+        "buyEvidence": [
+          {
+            "walletLabel": "SOL-WEST",
+            "wallet": "JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN",
+            "walletSource": "FIXED_TIER_A",
+            "walletTier": "FIXED_TIER_A",
+            "alphaScore": 100,
+            "firstTouch": true,
+            "confidence": 0.9,
+            "quoteAsset": "SOL",
+            "quoteAmount": 1.009205,
+            "tokenAmount": 4252589.78502,
+            "signature": "2jNqaGGoC4cHpue6b25cMj2vAjJNqB2ouT3h9W2jxwNYtXUoBk9BDWMK4vK5CtCLwN17nJ8KSgCzYeZkQgyThn3Y",
+            "eventTime": "2026-12-05T19:31:17.000Z"
+          },
+          {
+            "walletLabel": "SOL-WEST",
+            "wallet": "JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN",
+            "walletSource": "FIXED_TIER_A",
+            "walletTier": "FIXED_TIER_A",
+            "alphaScore": 100,
+            "firstTouch": false,
+            "confidence": 0.9,
+            "quoteAsset": "SOL",
+            "quoteAmount": 2.014205,
+            "tokenAmount": 7066481.34718,
+            "signature": "5H3VQJviYzpdLVzmdmd3G889AnAhq8fXc8PRFzWD8kK45SVu7e9FXTbdKcvmhFfaw3x8zaSEXwTBwFfs2s6J1dWx",
+            "eventTime": "2026-12-05T19:31:47.000Z"
+          },
+          {
+            "walletLabel": "SOL-WEST",
+            "wallet": "JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN",
+            "walletSource": "FIXED_TIER_A",
+            "walletTier": "FIXED_TIER_A",
+            "alphaScore": 100,
+            "firstTouch": false,
+            "confidence": 0.9,
+            "quoteAsset": "SOL",
+            "quoteAmount": 2.014205,
+            "tokenAmount": 6684749.767084,
+            "signature": "5Gg9oTGhPvTovvFQknRwkM2Hd14uK6g1r2k2Y38Z84nQMiAF3GdsKbFLp2n8wweHstz5wC3L4Gx9VwrqvnY1vnrt",
+            "eventTime": "2026-12-05T19:31:48.000Z"
+          },
+          {
+            "walletLabel": "SOL-WEST",
+            "wallet": "JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN",
+            "walletSource": "FIXED_TIER_A",
+            "walletTier": "FIXED_TIER_A",
+            "alphaScore": 100,
+            "firstTouch": false,
+            "confidence": 0.9,
+            "quoteAsset": "SOL",
+            "quoteAmount": 2.014205,
+            "tokenAmount": 5576840.601109,
+            "signature": "3SnBEAAKe8bQkFkkJKEv2vUH9NF4UW8vL3ExNcTYztr5GXH6CygRHhPPkC33EzDiu4CJHF3DcLX7E2yN5sR16sWa",
+            "eventTime": "2026-12-05T19:32:06.000Z"
+          },
+          {
+            "walletLabel": "SOL-WEST",
+            "wallet": "JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN",
+            "walletSource": "FIXED_TIER_A",
+            "walletTier": "FIXED_TIER_A",
+            "alphaScore": 100,
+            "firstTouch": false,
+            "confidence": 0.9,
+            "quoteAsset": "SOL",
+            "quoteAmount": 2.014205,
+            "tokenAmount": 5789267.87609,
+            "signature": "2tKvQC3TC8i3VzBSGQvRetupyohR1ASGgNibnoQa1jsq9NRmuuB4gsUfxD6RJ53Gszs3k23f5tboVtZoC9bAXKGR",
+            "eventTime": "2026-12-05T19:32:06.000Z"
+          }
+        ],
+        "sellEvidence": [],
+        "dataQuality": "PASS",
+        "positionSizing": {
+          "ruleVersion": "SHARK_SIZE_FILTER_V1_2026-09-13",
+          "strongestTier": "MEANINGFUL_SIZE",
+          "meaningfulWalletCount": 1,
+          "priorityMeaningfulWalletCount": 1,
+          "minActionable": {
+            "sol": 5,
+            "stableUsd": 500
+          },
+          "strongConviction": {
+            "sol": 10,
+            "stableUsd": 1000
+          },
+          "minRetentionRatio": 0.5,
+          "perWallet": [
+            {
+              "wallet": "JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN",
+              "walletLabel": "SOL-WEST",
+              "walletTier": "FIXED_TIER_A",
+              "walletSource": "FIXED_TIER_A",
+              "quoteSizing": {
+                "tier": "MEANINGFUL_SIZE",
+                "sol": 9.066025,
+                "stableUsd": 0,
+                "byAsset": {
+                  "SOL": 9.066025
+                }
+              },
+              "retentionRatio": 1,
+              "meaningful": true
+            }
+          ]
+        }
+      }
+    ],
     "health": {
       "rpcMode": "RESILIENT_PUBLIC_RPC_FAILOVER",
       "rpcProviders": [
@@ -12383,25 +12624,18 @@
       ],
       "providerStats": {
         "https://solana-rpc.publicnode.com": {
-          "calls": 19,
-          "successes": 15,
-          "failures": 4,
+          "calls": 29,
+          "successes": 29,
+          "failures": 0,
           "recoveredFallbacks": 0,
-          "lastError": "getTransaction:{\"code\":-32015,\"message\":\"Transaction version (1) is not supported by the requesting client. Please try the request again with the following configuration parameter: \\\"maxSupportedTransactionVersion\\\": 1\"}"
-        },
-        "https://api.mainnet-beta.solana.com": {
-          "calls": 4,
-          "successes": 0,
-          "failures": 4,
-          "recoveredFallbacks": 0,
-          "lastError": "getTransaction:{\"code\":-32015,\"message\":\"Transaction version (1) is not supported by the requesting client. Please try the request again with the following configuration parameter: \\\"maxSupportedTransactionVersion\\\": 1\"}"
+          "lastError": null
         }
       },
       "failedWallets": 0,
-      "txFailures": 2,
+      "txFailures": 0,
       "fallbackRecoveries": 0,
-      "walletsPass": 12,
-      "walletsPartial": 1,
+      "walletsPass": 13,
+      "walletsPartial": 0,
       "walletsError": 0
     },
     "dataGaps": [
