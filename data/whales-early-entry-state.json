@@ -2,7 +2,7 @@
   "schemaVersion": "1.0",
   "module": "whalesEarlyEntryEngine",
   "version": "WHALES_EARLY_ENTRY_V1_2026-09-13",
-  "generatedAt": "2026-12-04T21:40:31.413Z",
+  "generatedAt": "2026-12-05T03:07:11.567Z",
   "runStatus": "PARTIAL",
   "purpose": "Wallet-first early-entry detection. Start from shark wallets, classify real on-chain swap direction, resolve the token/pair and only then use CABAL as secondary confirmation.",
   "executionPolicy": "SURVEILLANCE_ONLY_NO_AUTO_TRADE",
@@ -10,10 +10,10 @@
   "lookbackMinutes": 25,
   "retentionHours": 72,
   "cohort": {
-    "total": 12,
+    "total": 13,
     "fixedTierA": 6,
     "discoveryTierA": 3,
-    "dynamicTierB": 3,
+    "dynamicTierB": 4,
     "maxCohort": 30,
     "wallets": [
       {
@@ -75,9 +75,9 @@
         "address": "6KgsGB3v5XJcXRgpKvqar5ayopZwqxdGgWtqw3Gkc6ZS",
         "sourceType": "DISCOVERY_TIER_A",
         "tier": "TIER_A",
-        "alphaScore": 93.75,
-        "winRate": 0.6,
-        "ageDays": 4.92
+        "alphaScore": 94.4,
+        "winRate": 0.6207,
+        "ageDays": 5.25
       },
       {
         "label": "EARLY-A-9uebtY",
@@ -86,7 +86,7 @@
         "tier": "TIER_A",
         "alphaScore": 87.47,
         "winRate": 0.88,
-        "ageDays": 4.91
+        "ageDays": 5.24
       },
       {
         "label": "EARLY-A-7DyQpq",
@@ -95,16 +95,7 @@
         "tier": "TIER_A",
         "alphaScore": 86.41,
         "winRate": 0.8846,
-        "ageDays": 2.95
-      },
-      {
-        "label": "EARLY-B-FQpWCW",
-        "address": "FQpWCWG5Ev6dqQ3pnnuFGUhFsrxtTdgEm1JZnz19q4bL",
-        "sourceType": "DISCOVERY_TIER_B_DYNAMIC",
-        "tier": "TIER_B",
-        "alphaScore": 83.7,
-        "winRate": 0.7692,
-        "ageDays": 6.91
+        "ageDays": 3.28
       },
       {
         "label": "EARLY-B-5BnJEn",
@@ -113,7 +104,16 @@
         "tier": "TIER_B",
         "alphaScore": 81.38,
         "winRate": 0.9167,
-        "ageDays": 5.21
+        "ageDays": 5.54
+      },
+      {
+        "label": "EARLY-B-FQpWCW",
+        "address": "FQpWCWG5Ev6dqQ3pnnuFGUhFsrxtTdgEm1JZnz19q4bL",
+        "sourceType": "DISCOVERY_TIER_B_DYNAMIC",
+        "tier": "TIER_B",
+        "alphaScore": 78.7,
+        "winRate": 0.7692,
+        "ageDays": 7.23
       },
       {
         "label": "EARLY-B-5G14ME",
@@ -122,7 +122,16 @@
         "tier": "TIER_B",
         "alphaScore": 78.06,
         "winRate": 0.6818,
-        "ageDays": 0.61
+        "ageDays": 0.94
+      },
+      {
+        "label": "EARLY-B-ALk1gE",
+        "address": "ALk1gEijT8f2wgprQcVjVQJGXQmHTn5L34vNBvPqh4Ex",
+        "sourceType": "DISCOVERY_TIER_B_DYNAMIC",
+        "tier": "TIER_B",
+        "alphaScore": 75.46,
+        "winRate": 0.6471,
+        "ageDays": 0.06
       }
     ]
   },
@@ -134,25 +143,25 @@
     ],
     "providerStats": {
       "https://solana-rpc.publicnode.com": {
-        "calls": 18,
-        "successes": 16,
-        "failures": 2,
+        "calls": 25,
+        "successes": 17,
+        "failures": 8,
         "recoveredFallbacks": 0,
         "lastError": "getTransaction:{\"code\":-32015,\"message\":\"Transaction version (1) is not supported by the requesting client. Please try the request again with the following configuration parameter: \\\"maxSupportedTransactionVersion\\\": 1\"}"
       },
       "https://api.mainnet-beta.solana.com": {
-        "calls": 2,
+        "calls": 8,
         "successes": 0,
-        "failures": 2,
+        "failures": 8,
         "recoveredFallbacks": 0,
         "lastError": "getTransaction:{\"code\":-32015,\"message\":\"Transaction version (1) is not supported by the requesting client. Please try the request again with the following configuration parameter: \\\"maxSupportedTransactionVersion\\\": 1\"}"
       }
     },
     "failedWallets": 0,
-    "txFailures": 1,
+    "txFailures": 4,
     "fallbackRecoveries": 0,
     "walletsPass": 11,
-    "walletsPartial": 1,
+    "walletsPartial": 2,
     "walletsError": 0
   },
   "scan": {
@@ -160,7 +169,7 @@
     "newOnchainSwapBuys": 0,
     "newOnchainSwapSells": 0,
     "newContextOnly": 0,
-    "retainedEventCount": 4,
+    "retainedEventCount": 2,
     "activeMintCount6h": 0,
     "signalCount": 0,
     "buyCandidateCount": 0,
@@ -218,10 +227,10 @@
       "alphaScore": 100,
       "winRate": null,
       "ageDays": null,
-      "status": "PASS",
+      "status": "PARTIAL",
       "rpcProvider": "https://solana-rpc.publicnode.com",
-      "signaturesSeen": 0,
-      "newSignatures": 0,
+      "signaturesSeen": 2,
+      "newSignatures": 2,
       "classifiedEvents": 0
     },
     {
@@ -234,8 +243,8 @@
       "ageDays": null,
       "status": "PASS",
       "rpcProvider": "https://solana-rpc.publicnode.com",
-      "signaturesSeen": 0,
-      "newSignatures": 0,
+      "signaturesSeen": 1,
+      "newSignatures": 1,
       "classifiedEvents": 0
     },
     {
@@ -246,10 +255,10 @@
       "alphaScore": 100,
       "winRate": null,
       "ageDays": null,
-      "status": "PASS",
+      "status": "PARTIAL",
       "rpcProvider": "https://solana-rpc.publicnode.com",
-      "signaturesSeen": 0,
-      "newSignatures": 0,
+      "signaturesSeen": 3,
+      "newSignatures": 3,
       "classifiedEvents": 0
     },
     {
@@ -262,8 +271,8 @@
       "ageDays": null,
       "status": "PASS",
       "rpcProvider": "https://solana-rpc.publicnode.com",
-      "signaturesSeen": 2,
-      "newSignatures": 2,
+      "signaturesSeen": 0,
+      "newSignatures": 0,
       "classifiedEvents": 0
     },
     {
@@ -271,9 +280,9 @@
       "address": "6KgsGB3v5XJcXRgpKvqar5ayopZwqxdGgWtqw3Gkc6ZS",
       "sourceType": "DISCOVERY_TIER_A",
       "discoveryTier": "TIER_A",
-      "alphaScore": 93.75,
-      "winRate": 0.6,
-      "ageDays": 4.92,
+      "alphaScore": 94.4,
+      "winRate": 0.6207,
+      "ageDays": 5.25,
       "status": "PASS",
       "rpcProvider": "https://solana-rpc.publicnode.com",
       "signaturesSeen": 0,
@@ -287,7 +296,7 @@
       "discoveryTier": "TIER_A",
       "alphaScore": 87.47,
       "winRate": 0.88,
-      "ageDays": 4.91,
+      "ageDays": 5.24,
       "status": "PASS",
       "rpcProvider": "https://solana-rpc.publicnode.com",
       "signaturesSeen": 0,
@@ -301,21 +310,7 @@
       "discoveryTier": "TIER_A",
       "alphaScore": 86.41,
       "winRate": 0.8846,
-      "ageDays": 2.95,
-      "status": "PASS",
-      "rpcProvider": "https://solana-rpc.publicnode.com",
-      "signaturesSeen": 0,
-      "newSignatures": 0,
-      "classifiedEvents": 0
-    },
-    {
-      "label": "EARLY-B-FQpWCW",
-      "address": "FQpWCWG5Ev6dqQ3pnnuFGUhFsrxtTdgEm1JZnz19q4bL",
-      "sourceType": "DISCOVERY_TIER_B_DYNAMIC",
-      "discoveryTier": "TIER_B",
-      "alphaScore": 83.7,
-      "winRate": 0.7692,
-      "ageDays": 6.91,
+      "ageDays": 3.28,
       "status": "PASS",
       "rpcProvider": "https://solana-rpc.publicnode.com",
       "signaturesSeen": 0,
@@ -329,7 +324,21 @@
       "discoveryTier": "TIER_B",
       "alphaScore": 81.38,
       "winRate": 0.9167,
-      "ageDays": 5.21,
+      "ageDays": 5.54,
+      "status": "PASS",
+      "rpcProvider": "https://solana-rpc.publicnode.com",
+      "signaturesSeen": 0,
+      "newSignatures": 0,
+      "classifiedEvents": 0
+    },
+    {
+      "label": "EARLY-B-FQpWCW",
+      "address": "FQpWCWG5Ev6dqQ3pnnuFGUhFsrxtTdgEm1JZnz19q4bL",
+      "sourceType": "DISCOVERY_TIER_B_DYNAMIC",
+      "discoveryTier": "TIER_B",
+      "alphaScore": 78.7,
+      "winRate": 0.7692,
+      "ageDays": 7.23,
       "status": "PASS",
       "rpcProvider": "https://solana-rpc.publicnode.com",
       "signaturesSeen": 0,
@@ -343,11 +352,25 @@
       "discoveryTier": "TIER_B",
       "alphaScore": 78.06,
       "winRate": 0.6818,
-      "ageDays": 0.61,
-      "status": "PARTIAL",
+      "ageDays": 0.94,
+      "status": "PASS",
       "rpcProvider": "https://solana-rpc.publicnode.com",
-      "signaturesSeen": 1,
-      "newSignatures": 1,
+      "signaturesSeen": 0,
+      "newSignatures": 0,
+      "classifiedEvents": 0
+    },
+    {
+      "label": "EARLY-B-ALk1gE",
+      "address": "ALk1gEijT8f2wgprQcVjVQJGXQmHTn5L34vNBvPqh4Ex",
+      "sourceType": "DISCOVERY_TIER_B_DYNAMIC",
+      "discoveryTier": "TIER_B",
+      "alphaScore": 75.46,
+      "winRate": 0.6471,
+      "ageDays": 0.06,
+      "status": "PASS",
+      "rpcProvider": "https://solana-rpc.publicnode.com",
+      "signaturesSeen": 0,
+      "newSignatures": 0,
       "classifiedEvents": 0
     }
   ],
@@ -408,62 +431,6 @@
       "eventTime": "2026-12-03T00:47:37.000Z",
       "firstTouch": false,
       "rpcProvider": "https://solana-rpc.publicnode.com"
-    },
-    {
-      "chain": "solana",
-      "action": "CONTEXT",
-      "classification": "TOKEN_FLOW_CONTEXT_ONLY",
-      "confidence": 0,
-      "walletLabel": "SOL-WEST",
-      "wallet": "JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN",
-      "walletSource": "FIXED_TIER_A",
-      "walletTier": "FIXED_TIER_A",
-      "alphaScore": 100,
-      "winRate": null,
-      "walletWeight": 1,
-      "mint": null,
-      "tokenAmount": null,
-      "tokenFlows": [
-        {
-          "mint": "Xs6B6zawENwAbWVi7w92rjazLuAr5Az59qgWKcNb45x",
-          "delta": 0.03104381
-        }
-      ],
-      "quoteAsset": null,
-      "quoteAmount": null,
-      "signature": "36QPYtYcQkczrA1Y94K4tfjsrnsheExCtfFHLUg51HWnNGCBrZtbRSduu52sWC7ZrJHeTWeLYTkMhBa7tSg9xoZL",
-      "blockTime": 1796179356,
-      "eventTime": "2026-12-02T02:42:36.000Z",
-      "firstTouch": false,
-      "rpcProvider": "https://solana-rpc.publicnode.com"
-    },
-    {
-      "chain": "solana",
-      "action": "CONTEXT",
-      "classification": "TOKEN_FLOW_CONTEXT_ONLY",
-      "confidence": 0,
-      "walletLabel": "SOL-WEST",
-      "wallet": "JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN",
-      "walletSource": "FIXED_TIER_A",
-      "walletTier": "FIXED_TIER_A",
-      "alphaScore": 100,
-      "winRate": null,
-      "walletWeight": 1,
-      "mint": null,
-      "tokenAmount": null,
-      "tokenFlows": [
-        {
-          "mint": "Xs6B6zawENwAbWVi7w92rjazLuAr5Az59qgWKcNb45x",
-          "delta": 0.01383322
-        }
-      ],
-      "quoteAsset": null,
-      "quoteAmount": null,
-      "signature": "47JvSppPQvUYKw7JdWSGEquBXG6hkGQkttSANDDwvLzeRjKHC9FtHiXyZUkBhMySZQwXZMsZPmhs1SfYkPU7eCVM",
-      "blockTime": 1796178385,
-      "eventTime": "2026-12-02T02:26:25.000Z",
-      "firstTouch": false,
-      "rpcProvider": "https://solana-rpc.publicnode.com"
     }
   ],
   "signals": [],
@@ -471,10 +438,6 @@
   "buyCandidates": [],
   "earlyWatches": [],
   "processedSignatures": [
-    "4ushUSksExXWc9fjQbGUUAsPsjBavu6z5sLVzBJxT77y4oUSEp5bm2xDUr6hhy3DjFc6dVi61V6skaGjCKgtUUVX",
-    "5BYungahHpBZwpuxtsk57AyrYu3bbPdgsQ4bVcrBWgDjfrP3rsDQuTAVE4YeXd3qQffbeyy6a7x8DDY4N9VButPd",
-    "4r3RgtM1cFz7yCjpp8p6kTV269CrAK1Z96H6rYgb1GhCurwhxP41J7pYbdk1Xg9MMEAeUCouaqUr4Ts7PHVnwgDP",
-    "5jqgZPz4gtZgVSQs7vwoY4kBgWNrAQemhiMwJyCYemADFHDJ3Krju1LtNFwfXogFkaNfHvRAR8AEzUbQUpMMLjPp",
     "5xUnMyZkFPowYqyhD74r8JAGrAtQ6eEs4oiGNxsPEvxyqXBCNJv5Y2jFGH9jakysefN3RRuMsgy6a7dNmkEtgcDy",
     "2dF6UMg8iPA4k6eL7Z99gQVxtiksDZvDoFWefQabY2tJX5KKx3daS1jUS2JB3s3T6mDxw1rg2eis6Pp1tUAUBCnh",
     "56rWgrtfNZ63PvbtGdKNgKsBy13xUHKP4tbXd8E3UD2Ge51Fwf6S3SPEgeAC24uaz5iULT3KGB2DgFNFnXkf3uKP",
@@ -2970,7 +2933,11 @@
     "bXSbdSuLFzzwxsMWd8UgE7ktzPESLuWdhkreLQTfVcCqSbNtcRtnsqognLKiQapK1fTZMgD7dPiWPdBowTHzn17",
     "zMK8wL65PApQpzGr5Bg15LwMmRonTeUhKqwACkjR4kiuWcssLKRDJzNKYjPej7qqJs9VEGx4NaGTBazz2krbpQr",
     "2Aiwh3w4gXSn3Yv4xf3nDoDmeSBStpF1YZdohBSiN9jXHhAozSzVrqhzf4hK9RrEc4csZcgy53d99wGA1THJjSZf",
-    "4c74GKRtzBxqfJmp7kV3w1xuoaDtirHJWi5eqZ7FCMcX1Yb8K48T98t94wqb3baVs5t5oPCQDrdQT7JuMJ4i8ieM"
+    "4c74GKRtzBxqfJmp7kV3w1xuoaDtirHJWi5eqZ7FCMcX1Yb8K48T98t94wqb3baVs5t5oPCQDrdQT7JuMJ4i8ieM",
+    "4VX6jYCS35fasSAwrT16W6F9JCHxjeBf11Urj1ksuRTpBcYo5WyTU43FfpnNoMQwxod2QZy3mTmW5gxdAaQqvqSz",
+    "4oXqKfDTsnWrSWMr5GowL373a8ASuToiKXUivsoXFdNgJGEWz5XkAqNdxe7xm5WAgiDcrRkPn8SBhkPGhwEPRgyW",
+    "42okczz9ahATL7yZv3XCwBEgUVreGARgpnnSV5p78aVTsoXTgRpSALP7EbkdBkjTDSUV4nssQSRRm15cSV4qEpqk",
+    "23ADW7TQi3NGB7AVgrKjFsAKLnzQ5hVDfsKcWMUG56VdtdRNvsn4G6RahCuBdz2sAEB4hKFgzyjtNi2gifN5bPw5"
   ],
   "walletMintHistory": {
     "F3MsrweASYcZcAN9mg6o76hef1Xzh7P7qv6BM9acSMJP:ApS8Sb3oXpFV5zcok9ii83PhCo2DSUV3N5UMzcYcWhHs": {
@@ -51221,7 +51188,7 @@
   ],
   "reconciliation": {
     "applied": true,
-    "generatedAt": "2026-12-04T21:40:31.488Z",
+    "generatedAt": "2026-12-05T03:07:11.652Z",
     "version": "EARLY_ENTRY_RECONCILE_V1_2026-09-13",
     "rules": [
       "BUY signals require positive net token accumulation after offsetting classified sells.",
@@ -51233,7 +51200,7 @@
   },
   "sizeFilter": {
     "applied": true,
-    "generatedAt": "2026-12-04T21:40:31.562Z",
+    "generatedAt": "2026-12-05T03:07:11.732Z",
     "version": "SHARK_SIZE_FILTER_V1_2026-09-13",
     "thresholds": {
       "microProbeBelow": {
