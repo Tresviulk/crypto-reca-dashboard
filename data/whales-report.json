@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.0",
   "module": "whalesCanonicalReport",
-  "generatedAt": "2026-12-17T02:50:33.843Z",
+  "generatedAt": "2026-12-17T06:12:47.245Z",
   "reportContract": {
     "command": "WHALES",
     "rule": "Always expose every mandatory section. Empty sections must be shown as NONE or DATA_GAP; never silently omit them. Discovery wallets promoted to Tier A must expose live-surveillance state. WHALES DEEP 6h/24h/72h, net accumulation and CEX flows must be persisted and exposed when available. Unsupported claims must remain DATA_GAP.",
@@ -73,7 +73,7 @@
       "deposits": 0,
       "withdrawals": 0,
       "chains": {
-        "ethereum": "PARTIAL",
+        "ethereum": "PASS",
         "base": "PARTIAL",
         "arbitrum": "PASS"
       }
@@ -92,54 +92,54 @@
     "freshness": [
       {
         "module": "multichain",
-        "generatedAt": "2026-12-16T22:24:56.710Z",
-        "ageMinutes": 117.5,
+        "generatedAt": "2026-12-17T02:38:56.103Z",
+        "ageMinutes": 211.8,
         "maxMinutes": 25,
         "freshness": "STALE"
       },
       {
         "module": "ethereumWorker",
-        "generatedAt": "2026-12-16T21:38:45.868722Z",
-        "ageMinutes": 161.3,
+        "generatedAt": "2026-12-17T02:12:38.432352Z",
+        "ageMinutes": 236.7,
         "maxMinutes": 25,
         "freshness": "STALE"
       },
       {
         "module": "solanaFixedFeed",
-        "generatedAt": "2026-12-16T22:41:41.434Z",
-        "ageMinutes": 98.4,
+        "generatedAt": "2026-12-17T02:52:45.204Z",
+        "ageMinutes": 196.6,
         "maxMinutes": 35,
         "freshness": "STALE"
       },
       {
         "module": "discovery",
-        "generatedAt": "2026-12-16T21:39:35.094Z",
-        "ageMinutes": 160.5,
+        "generatedAt": "2026-12-17T02:14:39.073Z",
+        "ageMinutes": 234.7,
         "maxMinutes": 75,
         "freshness": "STALE"
       },
       {
         "module": "cabal",
-        "generatedAt": "2026-12-16T18:27:33.197253Z",
-        "ageMinutes": 352.6,
+        "generatedAt": "2026-12-17T00:28:05.046554Z",
+        "ageMinutes": 341.3,
         "maxMinutes": 30,
         "freshness": "STALE"
       },
       {
         "module": "positions",
         "generatedAt": "2026-09-28T16:15:00+02:00",
-        "ageMinutes": 114367.4,
+        "ageMinutes": 114715.7,
         "maxMinutes": 1440,
         "freshness": "STALE"
       }
     ],
-    "multichainOverall": "PARTIAL_SOLANA_RPC",
+    "multichainOverall": "PASS",
     "chainStatus": {
       "ethereum": "PASS",
       "base": "PASS",
       "arbitrum": "PASS",
       "hyperliquid": "PASS",
-      "solana": "PARTIAL"
+      "solana": "PASS"
     },
     "fixedSolanaFeed": {
       "provider": "MadeOnSol public KOL feed",
@@ -151,60 +151,53 @@
       "errors": []
     },
     "discoveryStatus": "PASS",
-    "solanaOperationalMeaning": "Solana wallets are configured and monitored with provider failover; one or more wallet/transaction calls still failed across the provider pool.",
+    "solanaOperationalMeaning": "All enabled multichain monitors passed, including resilient Solana RPC.",
     "solanaResilience": {
       "solanaRpcFailoverEnabled": true,
       "providersConfigured": 2,
       "fallbackRecoveries": 0,
       "failedWallets": 0,
-      "txFailures": 22
+      "txFailures": 0
     },
     "promotedDiscoveryLive": {
       "status": "PASS",
-      "generatedAt": "2026-12-16T18:51:13.451Z",
-      "ageMinutes": 331.2,
+      "generatedAt": "2026-12-17T00:39:23.497Z",
+      "ageMinutes": 331.3,
       "promotedWalletCount": 1,
       "failedWallets": 0
     },
     "whalesDeep": {
       "status": "PASS",
       "generatedAt": "2026-09-16T08:06:09.029Z",
-      "ageMinutes": 132016.3,
+      "ageMinutes": 132364.6,
       "freshness": "STALE",
       "persistedResultsAvailable": true
     },
     "netAccumulation": {
       "status": "PASS",
-      "generatedAt": "2026-12-17T00:20:06.696Z"
+      "generatedAt": "2026-12-17T06:09:21.240Z"
     },
     "cexFlowLabeler": {
       "status": "PARTIAL",
-      "generatedAt": "2026-12-17T00:28:18.896Z",
+      "generatedAt": "2026-12-17T06:12:47.191Z",
       "chainHealth": {
         "ethereum": {
-          "status": "PARTIAL",
+          "status": "PASS",
           "rpcProviders": 4,
           "chunkSize": 50,
           "lookbackBlocks": 1800,
           "batchedWalletCount": 11,
           "chunkQueries": 74,
-          "successfulChunks": 2,
-          "failedChunks": 72,
+          "successfulChunks": 74,
+          "failedChunks": 0,
           "transferLogs": 0,
           "cexMatches": 0,
           "providersUsed": {
+            "https://cloudflare-eth.com": 40,
+            "https://1rpc.io/eth": 32,
             "https://ethereum-rpc.publicnode.com": 2
           },
-          "lastErrors": [
-            "26646042-26646091:-32602:block range extends beyond current head block",
-            "26646092-26646141:-32602:block range extends beyond current head block",
-            "26646142-26646191:-32602:block range extends beyond current head block",
-            "26646192-26646241:-32602:block range extends beyond current head block",
-            "26646242-26646291:-32602:block range extends beyond current head block",
-            "26646292-26646341:-32602:block range extends beyond current head block",
-            "26646342-26646391:-32602:block range extends beyond current head block",
-            "26646392-26646441:-32602:block range extends beyond current head block"
-          ]
+          "lastErrors": []
         },
         "base": {
           "status": "PARTIAL",
@@ -221,14 +214,14 @@
             "https://base-rpc.publicnode.com": 2
           },
           "lastErrors": [
-            "71381401-71382400:HTTP_403",
-            "71382401-71383400:HTTP_403",
-            "71383401-71384400:HTTP_403",
-            "71379401-71380400:HTTP_403",
-            "71380401-71381400:HTTP_403",
-            "71381401-71382400:HTTP_403",
-            "71382401-71383400:HTTP_403",
-            "71383401-71384400:HTTP_403"
+            "71484835-71485834:-32602:eth_getLogs is limited to 0 - 50 blocks range",
+            "71485835-71486834:-32602:eth_getLogs is limited to 0 - 50 blocks range",
+            "71486835-71487834:-32602:eth_getLogs is limited to 0 - 50 blocks range",
+            "71482835-71483834:-32602:eth_getLogs is limited to 0 - 50 blocks range",
+            "71483835-71484834:-32602:eth_getLogs is limited to 0 - 50 blocks range",
+            "71484835-71485834:-32602:eth_getLogs is limited to 0 - 50 blocks range",
+            "71485835-71486834:-32602:eth_getLogs is limited to 0 - 50 blocks range",
+            "71486835-71487834:-32602:eth_getLogs is limited to 0 - 50 blocks range"
           ]
         },
         "arbitrum": {
@@ -252,7 +245,7 @@
     "earlyEntry": {
       "status": "PASS",
       "generatedAt": "2026-12-17T02:47:22.142Z",
-      "ageMinutes": 3.2,
+      "ageMinutes": 205.4,
       "cohortSize": 10,
       "failedWallets": 0,
       "txFailures": 0
@@ -323,7 +316,7 @@
     "schemaVersion": "1.0",
     "module": "whalesDiscovery",
     "version": "WHALES_DISCOVERY_V1_2026-09-12",
-    "generatedAt": "2026-12-16T21:39:35.094Z",
+    "generatedAt": "2026-12-17T02:14:39.073Z",
     "runStatus": "PASS",
     "source": {
       "provider": "MadeOnSol",
@@ -396,9 +389,9 @@
     "universe": {
       "uniqueWallets": 242,
       "tierA": 1,
-      "tierB": 10,
-      "watch": 83,
-      "discovered": 148,
+      "tierB": 9,
+      "watch": 82,
+      "discovered": 150,
       "promotedForSurveillance": 1
     },
     "topWallets": [
@@ -423,10 +416,10 @@
         "totalSolBought": 229.933357,
         "totalSolSold": 497.319069,
         "lastSeen": "2026-11-29T15:52:47+00:00",
-        "ageDays": 17.24,
+        "ageDays": 17.43,
         "ranks": {
           "pnl": 4,
-          "roi": 58
+          "roi": 56
         },
         "leaderboardAppearances": 2,
         "source": "MADEONSOL_ALPHA_FIRST20_BUYERS_30D",
@@ -453,7 +446,7 @@
         "totalSolBought": 35.490843,
         "totalSolSold": 214.161614,
         "lastSeen": "2026-11-17T04:21:41+00:00",
-        "ageDays": 29.72,
+        "ageDays": 29.91,
         "ranks": {
           "win_rate": 11,
           "pnl": 7,
@@ -484,9 +477,9 @@
         "totalSolBought": 6.017501,
         "totalSolSold": 16.282893,
         "lastSeen": "2026-12-16T10:05:52+00:00",
-        "ageDays": 0.48,
+        "ageDays": 0.67,
         "ranks": {
-          "roi": 30
+          "roi": 29
         },
         "leaderboardAppearances": 1,
         "source": "MADEONSOL_ALPHA_FIRST20_BUYERS_30D",
@@ -513,10 +506,10 @@
         "totalSolBought": 72.016124,
         "totalSolSold": 231.171193,
         "lastSeen": "2026-12-10T06:08:02+00:00",
-        "ageDays": 6.65,
+        "ageDays": 6.84,
         "ranks": {
           "pnl": 8,
-          "roi": 17
+          "roi": 16
         },
         "leaderboardAppearances": 2,
         "source": "MADEONSOL_ALPHA_FIRST20_BUYERS_30D",
@@ -543,7 +536,7 @@
         "totalSolBought": 81.22081,
         "totalSolSold": 129.977444,
         "lastSeen": "2026-12-16T12:37:51+00:00",
-        "ageDays": 0.38,
+        "ageDays": 0.57,
         "ranks": {
           "pnl": 23
         },
@@ -572,7 +565,7 @@
         "totalSolBought": 434.203338,
         "totalSolSold": 771.68365,
         "lastSeen": "2026-12-07T16:01:05+00:00",
-        "ageDays": 9.24,
+        "ageDays": 9.43,
         "ranks": {
           "pnl": 2
         },
@@ -601,7 +594,7 @@
         "totalSolBought": 28.37611,
         "totalSolSold": 51.399531,
         "lastSeen": "2026-11-18T04:19:27+00:00",
-        "ageDays": 28.72,
+        "ageDays": 28.91,
         "ranks": {
           "win_rate": 12,
           "pnl": 47
@@ -631,10 +624,10 @@
         "totalSolBought": 44.501375,
         "totalSolSold": 124.804879,
         "lastSeen": "2026-12-01T23:05:26+00:00",
-        "ageDays": 14.94,
+        "ageDays": 15.13,
         "ranks": {
           "pnl": 15,
-          "roi": 28
+          "roi": 27
         },
         "leaderboardAppearances": 2,
         "source": "MADEONSOL_ALPHA_FIRST20_BUYERS_30D",
@@ -661,7 +654,7 @@
         "totalSolBought": 9.02414,
         "totalSolSold": 70.33474,
         "lastSeen": "2026-12-10T17:55:00+00:00",
-        "ageDays": 6.16,
+        "ageDays": 6.35,
         "ranks": {
           "pnl": 18,
           "roi": 2
@@ -691,10 +684,10 @@
         "totalSolBought": 15.823468,
         "totalSolSold": 34.592977,
         "lastSeen": "2026-12-13T23:53:28+00:00",
-        "ageDays": 2.91,
+        "ageDays": 3.1,
         "ranks": {
           "pnl": 58,
-          "roi": 55
+          "roi": 53
         },
         "leaderboardAppearances": 2,
         "source": "MADEONSOL_ALPHA_FIRST20_BUYERS_30D",
@@ -721,7 +714,7 @@
         "totalSolBought": 0.660954,
         "totalSolSold": 2.347354,
         "lastSeen": "2026-12-01T15:11:32+00:00",
-        "ageDays": 15.27,
+        "ageDays": 15.46,
         "ranks": {
           "win_rate": 4,
           "roi": 13
@@ -751,10 +744,10 @@
         "totalSolBought": 216.054383,
         "totalSolSold": 517.151428,
         "lastSeen": "2026-11-27T08:07:47+00:00",
-        "ageDays": 19.56,
+        "ageDays": 19.75,
         "ranks": {
           "pnl": 3,
-          "roi": 43
+          "roi": 42
         },
         "leaderboardAppearances": 2,
         "source": "MADEONSOL_ALPHA_FIRST20_BUYERS_30D",
@@ -781,11 +774,11 @@
         "totalSolBought": 11.286839,
         "totalSolSold": 22.622461,
         "lastSeen": "2026-11-27T16:20:03+00:00",
-        "ageDays": 19.22,
+        "ageDays": 19.41,
         "ranks": {
           "win_rate": 17,
-          "pnl": 99,
-          "roi": 72
+          "pnl": 98,
+          "roi": 70
         },
         "leaderboardAppearances": 3,
         "source": "MADEONSOL_ALPHA_FIRST20_BUYERS_30D",
@@ -812,10 +805,10 @@
         "totalSolBought": 12.715947,
         "totalSolSold": 37.923252,
         "lastSeen": "2026-12-07T16:16:10+00:00",
-        "ageDays": 9.22,
+        "ageDays": 9.42,
         "ranks": {
           "pnl": 42,
-          "roi": 21
+          "roi": 20
         },
         "leaderboardAppearances": 2,
         "source": "MADEONSOL_ALPHA_FIRST20_BUYERS_30D",
@@ -842,10 +835,10 @@
         "totalSolBought": 177.436453,
         "totalSolSold": 437.952204,
         "lastSeen": "2026-11-21T05:01:34+00:00",
-        "ageDays": 25.69,
+        "ageDays": 25.88,
         "ranks": {
           "pnl": 5,
-          "roi": 40
+          "roi": 39
         },
         "leaderboardAppearances": 2,
         "source": "MADEONSOL_ALPHA_FIRST20_BUYERS_30D",
@@ -872,40 +865,10 @@
         "totalSolBought": 5.518822,
         "totalSolSold": 14.260561,
         "lastSeen": "2026-12-16T02:05:32+00:00",
-        "ageDays": 0.82,
+        "ageDays": 1.01,
         "ranks": {
-          "win_rate": 57,
-          "roi": 35
-        },
-        "leaderboardAppearances": 2,
-        "source": "MADEONSOL_ALPHA_FIRST20_BUYERS_30D",
-        "surveillanceOnly": true
-      },
-      {
-        "wallet": "DVW1ks77x7tF6HwTWLDXQXDQmfxt17PLAzG67cqy1bDL",
-        "tier": "TIER_B",
-        "alphaScore": 77.63,
-        "scoreBreakdown": {
-          "alphaDataset": 15,
-          "winRate": 21.87,
-          "roi": 20,
-          "pnl": 5.75,
-          "sample": 5,
-          "recency": 10
-        },
-        "winRate": 0.7,
-        "roi": 1.0121,
-        "netPnlSol": 4.8671,
-        "tokensTraded": 10,
-        "wins": 7,
-        "losses": 3,
-        "totalSolBought": 4.808842,
-        "totalSolSold": 9.675976,
-        "lastSeen": "2026-12-10T01:38:23+00:00",
-        "ageDays": 6.83,
-        "ranks": {
-          "win_rate": 42,
-          "roi": 71
+          "win_rate": 56,
+          "roi": 34
         },
         "leaderboardAppearances": 2,
         "source": "MADEONSOL_ALPHA_FIRST20_BUYERS_30D",
@@ -932,10 +895,10 @@
         "totalSolBought": 14.605094,
         "totalSolSold": 28.400252,
         "lastSeen": "2026-12-15T22:28:23+00:00",
-        "ageDays": 0.97,
+        "ageDays": 1.16,
         "ranks": {
           "pnl": 77,
-          "roi": 81
+          "roi": 79
         },
         "leaderboardAppearances": 2,
         "source": "MADEONSOL_ALPHA_FIRST20_BUYERS_30D",
@@ -962,9 +925,9 @@
         "totalSolBought": 7.109472,
         "totalSolSold": 16.071446,
         "lastSeen": "2026-12-07T05:18:26+00:00",
-        "ageDays": 9.68,
+        "ageDays": 9.87,
         "ranks": {
-          "roi": 50
+          "roi": 48
         },
         "leaderboardAppearances": 1,
         "source": "MADEONSOL_ALPHA_FIRST20_BUYERS_30D",
@@ -991,7 +954,7 @@
         "totalSolBought": 8.835197,
         "totalSolSold": 33.537357,
         "lastSeen": "2026-12-02T21:25:27+00:00",
-        "ageDays": 14.01,
+        "ageDays": 14.2,
         "ranks": {
           "pnl": 43,
           "roi": 11
@@ -1021,12 +984,13 @@
         "totalSolBought": 16.247597,
         "totalSolSold": 29.797941,
         "lastSeen": "2026-11-29T08:57:05+00:00",
-        "ageDays": 17.53,
+        "ageDays": 17.72,
         "ranks": {
           "win_rate": 2,
-          "pnl": 79
+          "pnl": 79,
+          "roi": 99
         },
-        "leaderboardAppearances": 2,
+        "leaderboardAppearances": 3,
         "source": "MADEONSOL_ALPHA_FIRST20_BUYERS_30D",
         "surveillanceOnly": true
       },
@@ -1051,10 +1015,10 @@
         "totalSolBought": 36.27518,
         "totalSolSold": 90.073767,
         "lastSeen": "2026-11-18T20:39:13+00:00",
-        "ageDays": 28.04,
+        "ageDays": 28.23,
         "ranks": {
           "pnl": 21,
-          "roi": 39
+          "roi": 38
         },
         "leaderboardAppearances": 2,
         "source": "MADEONSOL_ALPHA_FIRST20_BUYERS_30D",
@@ -1081,10 +1045,10 @@
         "totalSolBought": 49.785152,
         "totalSolSold": 126.833861,
         "lastSeen": "2026-12-02T03:07:24+00:00",
-        "ageDays": 14.77,
+        "ageDays": 14.96,
         "ranks": {
           "pnl": 17,
-          "roi": 36
+          "roi": 35
         },
         "leaderboardAppearances": 2,
         "source": "MADEONSOL_ALPHA_FIRST20_BUYERS_30D",
@@ -1111,40 +1075,10 @@
         "totalSolBought": 47.138783,
         "totalSolSold": 88.996864,
         "lastSeen": "2026-12-16T06:37:15+00:00",
-        "ageDays": 0.63,
+        "ageDays": 0.82,
         "ranks": {
           "pnl": 26,
-          "roi": 88
-        },
-        "leaderboardAppearances": 2,
-        "source": "MADEONSOL_ALPHA_FIRST20_BUYERS_30D",
-        "surveillanceOnly": true
-      },
-      {
-        "wallet": "JEGwRJ1sFBk7h8G9bpfA7QM18rZiSamBQPZEtybEpa3R",
-        "tier": "WATCH",
-        "alphaScore": 75.97,
-        "scoreBreakdown": {
-          "alphaDataset": 15,
-          "winRate": 11.91,
-          "roi": 20,
-          "pnl": 8.57,
-          "sample": 10.5,
-          "recency": 10
-        },
-        "winRate": 0.381,
-        "roi": 1.3678,
-        "netPnlSol": 12.9528,
-        "tokensTraded": 21,
-        "wins": 8,
-        "losses": 13,
-        "totalSolBought": 9.469618,
-        "totalSolSold": 22.422375,
-        "lastSeen": "2026-12-16T19:20:00+00:00",
-        "ageDays": 0.1,
-        "ranks": {
-          "pnl": 85,
-          "roi": 45
+          "roi": 86
         },
         "leaderboardAppearances": 2,
         "source": "MADEONSOL_ALPHA_FIRST20_BUYERS_30D",
@@ -1171,9 +1105,9 @@
         "totalSolBought": 1.877104,
         "totalSolSold": 9.049656,
         "lastSeen": "2026-12-12T14:42:23+00:00",
-        "ageDays": 4.29,
+        "ageDays": 4.48,
         "ranks": {
-          "win_rate": 90,
+          "win_rate": 89,
           "roi": 7
         },
         "leaderboardAppearances": 2,
@@ -1201,9 +1135,9 @@
         "totalSolBought": 4.663618,
         "totalSolSold": 10.06682,
         "lastSeen": "2026-12-10T21:35:13+00:00",
-        "ageDays": 6,
+        "ageDays": 6.19,
         "ranks": {
-          "roi": 60
+          "roi": 58
         },
         "leaderboardAppearances": 1,
         "source": "MADEONSOL_ALPHA_FIRST20_BUYERS_30D",
@@ -1230,10 +1164,10 @@
         "totalSolBought": 8.319405,
         "totalSolSold": 24.305329,
         "lastSeen": "2026-12-13T19:56:48+00:00",
-        "ageDays": 3.07,
+        "ageDays": 3.26,
         "ranks": {
           "pnl": 68,
-          "roi": 22
+          "roi": 21
         },
         "leaderboardAppearances": 2,
         "source": "MADEONSOL_ALPHA_FIRST20_BUYERS_30D",
@@ -1260,11 +1194,11 @@
         "totalSolBought": 25.839752,
         "totalSolSold": 57.912652,
         "lastSeen": "2026-12-02T15:41:55+00:00",
-        "ageDays": 14.25,
+        "ageDays": 14.44,
         "ranks": {
-          "win_rate": 89,
+          "win_rate": 88,
           "pnl": 33,
-          "roi": 52
+          "roi": 50
         },
         "leaderboardAppearances": 3,
         "source": "MADEONSOL_ALPHA_FIRST20_BUYERS_30D",
@@ -1291,7 +1225,7 @@
         "totalSolBought": 19.979392,
         "totalSolSold": 36.520859,
         "lastSeen": "2026-11-23T04:46:59+00:00",
-        "ageDays": 23.7,
+        "ageDays": 23.89,
         "ranks": {
           "win_rate": 1,
           "pnl": 67
@@ -1321,10 +1255,10 @@
         "totalSolBought": 2.946807,
         "totalSolSold": 6.755297,
         "lastSeen": "2026-11-24T08:42:04+00:00",
-        "ageDays": 22.54,
+        "ageDays": 22.73,
         "ranks": {
           "win_rate": 7,
-          "roi": 49
+          "roi": 47
         },
         "leaderboardAppearances": 2,
         "source": "MADEONSOL_ALPHA_FIRST20_BUYERS_30D",
@@ -1351,40 +1285,10 @@
         "totalSolBought": 10.094367,
         "totalSolSold": 29.347307,
         "lastSeen": "2026-12-14T06:21:08+00:00",
-        "ageDays": 2.64,
+        "ageDays": 2.83,
         "ranks": {
           "pnl": 57,
-          "roi": 24
-        },
-        "leaderboardAppearances": 2,
-        "source": "MADEONSOL_ALPHA_FIRST20_BUYERS_30D",
-        "surveillanceOnly": true
-      },
-      {
-        "wallet": "Fkerhx3NXHtxMbEtaxYd8bytweNPfU843Y8Zm2T9Wbhb",
-        "tier": "WATCH",
-        "alphaScore": 74.27,
-        "scoreBreakdown": {
-          "alphaDataset": 15,
-          "winRate": 23.44,
-          "roi": 20,
-          "pnl": 6.83,
-          "sample": 4,
-          "recency": 5
-        },
-        "winRate": 0.75,
-        "roi": 2.3133,
-        "netPnlSol": 7.1821,
-        "tokensTraded": 8,
-        "wins": 6,
-        "losses": 2,
-        "totalSolBought": 3.104612,
-        "totalSolSold": 10.286664,
-        "lastSeen": "2026-11-16T22:45:08+00:00",
-        "ageDays": 29.95,
-        "ranks": {
-          "win_rate": 20,
-          "roi": 15
+          "roi": 23
         },
         "leaderboardAppearances": 2,
         "source": "MADEONSOL_ALPHA_FIRST20_BUYERS_30D",
@@ -1411,7 +1315,7 @@
         "totalSolBought": 33.091311,
         "totalSolSold": 782.026789,
         "lastSeen": "2026-11-29T05:04:00+00:00",
-        "ageDays": 17.69,
+        "ageDays": 17.88,
         "ranks": {
           "pnl": 1,
           "roi": 1
@@ -1441,10 +1345,10 @@
         "totalSolBought": 8.889402,
         "totalSolSold": 28.745267,
         "lastSeen": "2026-12-14T23:40:21+00:00",
-        "ageDays": 1.92,
+        "ageDays": 2.11,
         "ranks": {
           "pnl": 56,
-          "roi": 16
+          "roi": 15
         },
         "leaderboardAppearances": 2,
         "source": "MADEONSOL_ALPHA_FIRST20_BUYERS_30D",
@@ -1471,10 +1375,10 @@
         "totalSolBought": 7.492961,
         "totalSolSold": 13.983125,
         "lastSeen": "2026-11-22T13:28:15+00:00",
-        "ageDays": 24.34,
+        "ageDays": 24.53,
         "ranks": {
           "win_rate": 13,
-          "roi": 93
+          "roi": 91
         },
         "leaderboardAppearances": 2,
         "source": "MADEONSOL_ALPHA_FIRST20_BUYERS_30D",
@@ -1501,10 +1405,40 @@
         "totalSolBought": 42.748432,
         "totalSolSold": 60.545696,
         "lastSeen": "2026-11-18T15:53:59+00:00",
-        "ageDays": 28.24,
+        "ageDays": 28.43,
         "ranks": {
-          "win_rate": 87,
+          "win_rate": 86,
           "pnl": 62
+        },
+        "leaderboardAppearances": 2,
+        "source": "MADEONSOL_ALPHA_FIRST20_BUYERS_30D",
+        "surveillanceOnly": true
+      },
+      {
+        "wallet": "DVW1ks77x7tF6HwTWLDXQXDQmfxt17PLAzG67cqy1bDL",
+        "tier": "WATCH",
+        "alphaScore": 72.63,
+        "scoreBreakdown": {
+          "alphaDataset": 15,
+          "winRate": 21.87,
+          "roi": 20,
+          "pnl": 5.75,
+          "sample": 5,
+          "recency": 5
+        },
+        "winRate": 0.7,
+        "roi": 1.0121,
+        "netPnlSol": 4.8671,
+        "tokensTraded": 10,
+        "wins": 7,
+        "losses": 3,
+        "totalSolBought": 4.808842,
+        "totalSolSold": 9.675976,
+        "lastSeen": "2026-12-10T01:38:23+00:00",
+        "ageDays": 7.03,
+        "ranks": {
+          "win_rate": 41,
+          "roi": 69
         },
         "leaderboardAppearances": 2,
         "source": "MADEONSOL_ALPHA_FIRST20_BUYERS_30D",
@@ -1531,10 +1465,10 @@
         "totalSolBought": 32.534876,
         "totalSolSold": 91.956393,
         "lastSeen": "2026-11-17T06:08:20+00:00",
-        "ageDays": 29.65,
+        "ageDays": 29.84,
         "ranks": {
           "pnl": 20,
-          "roi": 26
+          "roi": 25
         },
         "leaderboardAppearances": 2,
         "source": "MADEONSOL_ALPHA_FIRST20_BUYERS_30D",
@@ -1560,11 +1494,11 @@
         "losses": 2,
         "totalSolBought": 19.20864,
         "totalSolSold": 30.483646,
-        "lastSeen": "2026-12-16T20:56:28+00:00",
-        "ageDays": 0.03,
+        "lastSeen": "2026-12-16T23:25:54+00:00",
+        "ageDays": 0.12,
         "ranks": {
           "win_rate": 19,
-          "pnl": 100
+          "pnl": 99
         },
         "leaderboardAppearances": 2,
         "source": "MADEONSOL_ALPHA_FIRST20_BUYERS_30D",
@@ -1591,7 +1525,7 @@
         "totalSolBought": 11.077352,
         "totalSolSold": 41.80627,
         "lastSeen": "2026-11-23T21:16:49+00:00",
-        "ageDays": 23.02,
+        "ageDays": 23.21,
         "ranks": {
           "pnl": 35,
           "roi": 12
@@ -1621,10 +1555,10 @@
         "totalSolBought": 2.618445,
         "totalSolSold": 6.61078,
         "lastSeen": "2026-12-09T20:39:27+00:00",
-        "ageDays": 7.04,
+        "ageDays": 7.23,
         "ranks": {
-          "win_rate": 43,
-          "roi": 37
+          "win_rate": 42,
+          "roi": 36
         },
         "leaderboardAppearances": 2,
         "source": "MADEONSOL_ALPHA_FIRST20_BUYERS_30D",
@@ -1651,10 +1585,10 @@
         "totalSolBought": 136.854444,
         "totalSolSold": 255.270285,
         "lastSeen": "2026-12-01T05:14:34+00:00",
-        "ageDays": 15.68,
+        "ageDays": 15.88,
         "ranks": {
           "pnl": 12,
-          "roi": 94
+          "roi": 92
         },
         "leaderboardAppearances": 2,
         "source": "MADEONSOL_ALPHA_FIRST20_BUYERS_30D",
@@ -1681,9 +1615,9 @@
         "totalSolBought": 27.947888,
         "totalSolSold": 40.191768,
         "lastSeen": "2026-12-15T20:34:04+00:00",
-        "ageDays": 1.05,
+        "ageDays": 1.24,
         "ranks": {
-          "pnl": 92
+          "pnl": 91
         },
         "leaderboardAppearances": 1,
         "source": "MADEONSOL_ALPHA_FIRST20_BUYERS_30D",
@@ -1710,7 +1644,7 @@
         "totalSolBought": 195.295624,
         "totalSolSold": 332.201239,
         "lastSeen": "2026-11-21T05:01:25+00:00",
-        "ageDays": 25.69,
+        "ageDays": 25.88,
         "ranks": {
           "pnl": 10
         },
@@ -1739,7 +1673,7 @@
         "totalSolBought": 6.241706,
         "totalSolSold": 26.995493,
         "lastSeen": "2026-12-02T02:32:41+00:00",
-        "ageDays": 14.8,
+        "ageDays": 14.99,
         "ranks": {
           "pnl": 51,
           "roi": 8
@@ -1769,10 +1703,10 @@
         "totalSolBought": 11.756613,
         "totalSolSold": 22.365325,
         "lastSeen": "2026-11-18T07:34:11+00:00",
-        "ageDays": 28.59,
+        "ageDays": 28.78,
         "ranks": {
-          "win_rate": 54,
-          "roi": 86
+          "win_rate": 53,
+          "roi": 84
         },
         "leaderboardAppearances": 2,
         "source": "MADEONSOL_ALPHA_FIRST20_BUYERS_30D",
@@ -1799,10 +1733,10 @@
         "totalSolBought": 27.456022,
         "totalSolSold": 63.91133,
         "lastSeen": "2026-11-20T06:07:37+00:00",
-        "ageDays": 26.65,
+        "ageDays": 26.84,
         "ranks": {
           "pnl": 29,
-          "roi": 47
+          "roi": 45
         },
         "leaderboardAppearances": 2,
         "source": "MADEONSOL_ALPHA_FIRST20_BUYERS_30D",
@@ -1829,9 +1763,9 @@
         "totalSolBought": 22.301215,
         "totalSolSold": 32.951321,
         "lastSeen": "2026-12-06T17:16:57+00:00",
-        "ageDays": 10.18,
+        "ageDays": 10.37,
         "ranks": {
-          "win_rate": 50
+          "win_rate": 49
         },
         "leaderboardAppearances": 1,
         "source": "MADEONSOL_ALPHA_FIRST20_BUYERS_30D",
@@ -1858,10 +1792,10 @@
         "totalSolBought": 1.146686,
         "totalSolSold": 3.347442,
         "lastSeen": "2026-12-09T15:53:45+00:00",
-        "ageDays": 7.24,
+        "ageDays": 7.43,
         "ranks": {
-          "win_rate": 24,
-          "roi": 23
+          "win_rate": 23,
+          "roi": 22
         },
         "leaderboardAppearances": 2,
         "source": "MADEONSOL_ALPHA_FIRST20_BUYERS_30D",
@@ -1888,9 +1822,67 @@
         "totalSolBought": 1.597127,
         "totalSolSold": 2.633618,
         "lastSeen": "2026-12-16T06:11:49+00:00",
-        "ageDays": 0.64,
+        "ageDays": 0.84,
         "ranks": {
-          "win_rate": 45
+          "win_rate": 44
+        },
+        "leaderboardAppearances": 1,
+        "source": "MADEONSOL_ALPHA_FIRST20_BUYERS_30D",
+        "surveillanceOnly": true
+      },
+      {
+        "wallet": "7x9gkwtCWQeek4u548W6JnGts7uhDAeVLpFM3Tfi3K2m",
+        "tier": "WATCH",
+        "alphaScore": 71.13,
+        "scoreBreakdown": {
+          "alphaDataset": 15,
+          "winRate": 20.83,
+          "roi": 13.68,
+          "pnl": 7.62,
+          "sample": 9,
+          "recency": 5
+        },
+        "winRate": 0.6667,
+        "roi": 0.684,
+        "netPnlSol": 9.4239,
+        "tokensTraded": 18,
+        "wins": 10,
+        "losses": 5,
+        "totalSolBought": 13.77836,
+        "totalSolSold": 23.202255,
+        "lastSeen": "2026-11-18T18:55:40+00:00",
+        "ageDays": 28.3,
+        "ranks": {
+          "win_rate": 54
+        },
+        "leaderboardAppearances": 1,
+        "source": "MADEONSOL_ALPHA_FIRST20_BUYERS_30D",
+        "surveillanceOnly": true
+      },
+      {
+        "wallet": "BSuKpFS6Dqv26Hhc8nHqz5mC3G33rQawaMdGKZVFqMWA",
+        "tier": "WATCH",
+        "alphaScore": 70.82,
+        "scoreBreakdown": {
+          "alphaDataset": 15,
+          "winRate": 22.73,
+          "roi": 15.47,
+          "pnl": 2.12,
+          "sample": 5.5,
+          "recency": 10
+        },
+        "winRate": 0.7273,
+        "roi": 0.7734,
+        "netPnlSol": 0.9226,
+        "tokensTraded": 11,
+        "wins": 8,
+        "losses": 3,
+        "totalSolBought": 1.193002,
+        "totalSolSold": 2.115619,
+        "lastSeen": "2026-12-16T20:08:23+00:00",
+        "ageDays": 0.25,
+        "ranks": {
+          "win_rate": 38
         },
         "leaderboardAppearances": 1,
         "source": "MADEONSOL_ALPHA_FIRST20_BUYERS_30D",
@@ -1919,10 +1911,10 @@
         "totalSolBought": 229.933357,
         "totalSolSold": 497.319069,
         "lastSeen": "2026-11-29T15:52:47+00:00",
-        "ageDays": 17.24,
+        "ageDays": 17.43,
         "ranks": {
           "pnl": 4,
-          "roi": 58
+          "roi": 56
         },
         "leaderboardAppearances": 2,
         "source": "MADEONSOL_ALPHA_FIRST20_BUYERS_30D",
@@ -1951,7 +1943,7 @@
         "totalSolBought": 35.490843,
         "totalSolSold": 214.161614,
         "lastSeen": "2026-11-17T04:21:41+00:00",
-        "ageDays": 29.72,
+        "ageDays": 29.91,
         "ranks": {
           "win_rate": 11,
           "pnl": 7,
@@ -1982,9 +1974,9 @@
         "totalSolBought": 6.017501,
         "totalSolSold": 16.282893,
         "lastSeen": "2026-12-16T10:05:52+00:00",
-        "ageDays": 0.48,
+        "ageDays": 0.67,
         "ranks": {
-          "roi": 30
+          "roi": 29
         },
         "leaderboardAppearances": 1,
         "source": "MADEONSOL_ALPHA_FIRST20_BUYERS_30D",
@@ -2011,7 +2003,7 @@
         "totalSolBought": 81.22081,
         "totalSolSold": 129.977444,
         "lastSeen": "2026-12-16T12:37:51+00:00",
-        "ageDays": 0.38,
+        "ageDays": 0.57,
         "ranks": {
           "pnl": 23
         },
@@ -2040,7 +2032,7 @@
         "totalSolBought": 28.37611,
         "totalSolSold": 51.399531,
         "lastSeen": "2026-11-18T04:19:27+00:00",
-        "ageDays": 28.72,
+        "ageDays": 28.91,
         "ranks": {
           "win_rate": 12,
           "pnl": 47
@@ -2070,7 +2062,7 @@
         "totalSolBought": 0.660954,
         "totalSolSold": 2.347354,
         "lastSeen": "2026-12-01T15:11:32+00:00",
-        "ageDays": 15.27,
+        "ageDays": 15.46,
         "ranks": {
           "win_rate": 4,
           "roi": 13
@@ -2100,43 +2092,13 @@
         "totalSolBought": 11.286839,
         "totalSolSold": 22.622461,
         "lastSeen": "2026-11-27T16:20:03+00:00",
-        "ageDays": 19.22,
+        "ageDays": 19.41,
         "ranks": {
           "win_rate": 17,
-          "pnl": 99,
-          "roi": 72
+          "pnl": 98,
+          "roi": 70
         },
         "leaderboardAppearances": 3,
-        "source": "MADEONSOL_ALPHA_FIRST20_BUYERS_30D",
-        "surveillanceOnly": true
-      },
-      {
-        "wallet": "DVW1ks77x7tF6HwTWLDXQXDQmfxt17PLAzG67cqy1bDL",
-        "tier": "TIER_B",
-        "alphaScore": 77.63,
-        "scoreBreakdown": {
-          "alphaDataset": 15,
-          "winRate": 21.87,
-          "roi": 20,
-          "pnl": 5.75,
-          "sample": 5,
-          "recency": 10
-        },
-        "winRate": 0.7,
-        "roi": 1.0121,
-        "netPnlSol": 4.8671,
-        "tokensTraded": 10,
-        "wins": 7,
-        "losses": 3,
-        "totalSolBought": 4.808842,
-        "totalSolSold": 9.675976,
-        "lastSeen": "2026-12-10T01:38:23+00:00",
-        "ageDays": 6.83,
-        "ranks": {
-          "win_rate": 42,
-          "roi": 71
-        },
-        "leaderboardAppearances": 2,
         "source": "MADEONSOL_ALPHA_FIRST20_BUYERS_30D",
         "surveillanceOnly": true
       },
@@ -2161,7 +2123,7 @@
         "totalSolBought": 8.835197,
         "totalSolSold": 33.537357,
         "lastSeen": "2026-12-02T21:25:27+00:00",
-        "ageDays": 14.01,
+        "ageDays": 14.2,
         "ranks": {
           "pnl": 43,
           "roi": 11
@@ -2191,12 +2153,13 @@
         "totalSolBought": 16.247597,
         "totalSolSold": 29.797941,
         "lastSeen": "2026-11-29T08:57:05+00:00",
-        "ageDays": 17.53,
+        "ageDays": 17.72,
         "ranks": {
           "win_rate": 2,
-          "pnl": 79
+          "pnl": 79,
+          "roi": 99
         },
-        "leaderboardAppearances": 2,
+        "leaderboardAppearances": 3,
         "source": "MADEONSOL_ALPHA_FIRST20_BUYERS_30D",
         "surveillanceOnly": true
       },
@@ -2221,9 +2184,9 @@
         "totalSolBought": 4.663618,
         "totalSolSold": 10.06682,
         "lastSeen": "2026-12-10T21:35:13+00:00",
-        "ageDays": 6,
+        "ageDays": 6.19,
         "ranks": {
-          "roi": 60
+          "roi": 58
         },
         "leaderboardAppearances": 1,
         "source": "MADEONSOL_ALPHA_FIRST20_BUYERS_30D",
@@ -2252,10 +2215,10 @@
         "totalSolBought": 72.016124,
         "totalSolSold": 231.171193,
         "lastSeen": "2026-12-10T06:08:02+00:00",
-        "ageDays": 6.65,
+        "ageDays": 6.84,
         "ranks": {
           "pnl": 8,
-          "roi": 17
+          "roi": 16
         },
         "leaderboardAppearances": 2,
         "source": "MADEONSOL_ALPHA_FIRST20_BUYERS_30D",
@@ -2282,7 +2245,7 @@
         "totalSolBought": 434.203338,
         "totalSolSold": 771.68365,
         "lastSeen": "2026-12-07T16:01:05+00:00",
-        "ageDays": 9.24,
+        "ageDays": 9.43,
         "ranks": {
           "pnl": 2
         },
@@ -2311,10 +2274,10 @@
         "totalSolBought": 44.501375,
         "totalSolSold": 124.804879,
         "lastSeen": "2026-12-01T23:05:26+00:00",
-        "ageDays": 14.94,
+        "ageDays": 15.13,
         "ranks": {
           "pnl": 15,
-          "roi": 28
+          "roi": 27
         },
         "leaderboardAppearances": 2,
         "source": "MADEONSOL_ALPHA_FIRST20_BUYERS_30D",
@@ -2341,7 +2304,7 @@
         "totalSolBought": 9.02414,
         "totalSolSold": 70.33474,
         "lastSeen": "2026-12-10T17:55:00+00:00",
-        "ageDays": 6.16,
+        "ageDays": 6.35,
         "ranks": {
           "pnl": 18,
           "roi": 2
@@ -2371,10 +2334,10 @@
         "totalSolBought": 15.823468,
         "totalSolSold": 34.592977,
         "lastSeen": "2026-12-13T23:53:28+00:00",
-        "ageDays": 2.91,
+        "ageDays": 3.1,
         "ranks": {
           "pnl": 58,
-          "roi": 55
+          "roi": 53
         },
         "leaderboardAppearances": 2,
         "source": "MADEONSOL_ALPHA_FIRST20_BUYERS_30D",
@@ -2401,10 +2364,10 @@
         "totalSolBought": 216.054383,
         "totalSolSold": 517.151428,
         "lastSeen": "2026-11-27T08:07:47+00:00",
-        "ageDays": 19.56,
+        "ageDays": 19.75,
         "ranks": {
           "pnl": 3,
-          "roi": 43
+          "roi": 42
         },
         "leaderboardAppearances": 2,
         "source": "MADEONSOL_ALPHA_FIRST20_BUYERS_30D",
@@ -2431,10 +2394,10 @@
         "totalSolBought": 12.715947,
         "totalSolSold": 37.923252,
         "lastSeen": "2026-12-07T16:16:10+00:00",
-        "ageDays": 9.22,
+        "ageDays": 9.42,
         "ranks": {
           "pnl": 42,
-          "roi": 21
+          "roi": 20
         },
         "leaderboardAppearances": 2,
         "source": "MADEONSOL_ALPHA_FIRST20_BUYERS_30D",
@@ -2461,10 +2424,10 @@
         "totalSolBought": 177.436453,
         "totalSolSold": 437.952204,
         "lastSeen": "2026-11-21T05:01:34+00:00",
-        "ageDays": 25.69,
+        "ageDays": 25.88,
         "ranks": {
           "pnl": 5,
-          "roi": 40
+          "roi": 39
         },
         "leaderboardAppearances": 2,
         "source": "MADEONSOL_ALPHA_FIRST20_BUYERS_30D",
@@ -2491,10 +2454,10 @@
         "totalSolBought": 5.518822,
         "totalSolSold": 14.260561,
         "lastSeen": "2026-12-16T02:05:32+00:00",
-        "ageDays": 0.82,
+        "ageDays": 1.01,
         "ranks": {
-          "win_rate": 57,
-          "roi": 35
+          "win_rate": 56,
+          "roi": 34
         },
         "leaderboardAppearances": 2,
         "source": "MADEONSOL_ALPHA_FIRST20_BUYERS_30D",
@@ -2521,10 +2484,10 @@
         "totalSolBought": 14.605094,
         "totalSolSold": 28.400252,
         "lastSeen": "2026-12-15T22:28:23+00:00",
-        "ageDays": 0.97,
+        "ageDays": 1.16,
         "ranks": {
           "pnl": 77,
-          "roi": 81
+          "roi": 79
         },
         "leaderboardAppearances": 2,
         "source": "MADEONSOL_ALPHA_FIRST20_BUYERS_30D",
@@ -2551,9 +2514,9 @@
         "totalSolBought": 7.109472,
         "totalSolSold": 16.071446,
         "lastSeen": "2026-12-07T05:18:26+00:00",
-        "ageDays": 9.68,
+        "ageDays": 9.87,
         "ranks": {
-          "roi": 50
+          "roi": 48
         },
         "leaderboardAppearances": 1,
         "source": "MADEONSOL_ALPHA_FIRST20_BUYERS_30D",
@@ -2580,10 +2543,10 @@
         "totalSolBought": 36.27518,
         "totalSolSold": 90.073767,
         "lastSeen": "2026-11-18T20:39:13+00:00",
-        "ageDays": 28.04,
+        "ageDays": 28.23,
         "ranks": {
           "pnl": 21,
-          "roi": 39
+          "roi": 38
         },
         "leaderboardAppearances": 2,
         "source": "MADEONSOL_ALPHA_FIRST20_BUYERS_30D",
@@ -2610,10 +2573,10 @@
         "totalSolBought": 49.785152,
         "totalSolSold": 126.833861,
         "lastSeen": "2026-12-02T03:07:24+00:00",
-        "ageDays": 14.77,
+        "ageDays": 14.96,
         "ranks": {
           "pnl": 17,
-          "roi": 36
+          "roi": 35
         },
         "leaderboardAppearances": 2,
         "source": "MADEONSOL_ALPHA_FIRST20_BUYERS_30D",
@@ -2640,40 +2603,10 @@
         "totalSolBought": 47.138783,
         "totalSolSold": 88.996864,
         "lastSeen": "2026-12-16T06:37:15+00:00",
-        "ageDays": 0.63,
+        "ageDays": 0.82,
         "ranks": {
           "pnl": 26,
-          "roi": 88
-        },
-        "leaderboardAppearances": 2,
-        "source": "MADEONSOL_ALPHA_FIRST20_BUYERS_30D",
-        "surveillanceOnly": true
-      },
-      {
-        "wallet": "JEGwRJ1sFBk7h8G9bpfA7QM18rZiSamBQPZEtybEpa3R",
-        "tier": "WATCH",
-        "alphaScore": 75.97,
-        "scoreBreakdown": {
-          "alphaDataset": 15,
-          "winRate": 11.91,
-          "roi": 20,
-          "pnl": 8.57,
-          "sample": 10.5,
-          "recency": 10
-        },
-        "winRate": 0.381,
-        "roi": 1.3678,
-        "netPnlSol": 12.9528,
-        "tokensTraded": 21,
-        "wins": 8,
-        "losses": 13,
-        "totalSolBought": 9.469618,
-        "totalSolSold": 22.422375,
-        "lastSeen": "2026-12-16T19:20:00+00:00",
-        "ageDays": 0.1,
-        "ranks": {
-          "pnl": 85,
-          "roi": 45
+          "roi": 86
         },
         "leaderboardAppearances": 2,
         "source": "MADEONSOL_ALPHA_FIRST20_BUYERS_30D",
@@ -2700,9 +2633,9 @@
         "totalSolBought": 1.877104,
         "totalSolSold": 9.049656,
         "lastSeen": "2026-12-12T14:42:23+00:00",
-        "ageDays": 4.29,
+        "ageDays": 4.48,
         "ranks": {
-          "win_rate": 90,
+          "win_rate": 89,
           "roi": 7
         },
         "leaderboardAppearances": 2,
@@ -2730,10 +2663,10 @@
         "totalSolBought": 8.319405,
         "totalSolSold": 24.305329,
         "lastSeen": "2026-12-13T19:56:48+00:00",
-        "ageDays": 3.07,
+        "ageDays": 3.26,
         "ranks": {
           "pnl": 68,
-          "roi": 22
+          "roi": 21
         },
         "leaderboardAppearances": 2,
         "source": "MADEONSOL_ALPHA_FIRST20_BUYERS_30D",
@@ -2760,11 +2693,11 @@
         "totalSolBought": 25.839752,
         "totalSolSold": 57.912652,
         "lastSeen": "2026-12-02T15:41:55+00:00",
-        "ageDays": 14.25,
+        "ageDays": 14.44,
         "ranks": {
-          "win_rate": 89,
+          "win_rate": 88,
           "pnl": 33,
-          "roi": 52
+          "roi": 50
         },
         "leaderboardAppearances": 3,
         "source": "MADEONSOL_ALPHA_FIRST20_BUYERS_30D",
@@ -2791,7 +2724,7 @@
         "totalSolBought": 19.979392,
         "totalSolSold": 36.520859,
         "lastSeen": "2026-11-23T04:46:59+00:00",
-        "ageDays": 23.7,
+        "ageDays": 23.89,
         "ranks": {
           "win_rate": 1,
           "pnl": 67
@@ -2821,10 +2754,10 @@
         "totalSolBought": 2.946807,
         "totalSolSold": 6.755297,
         "lastSeen": "2026-11-24T08:42:04+00:00",
-        "ageDays": 22.54,
+        "ageDays": 22.73,
         "ranks": {
           "win_rate": 7,
-          "roi": 49
+          "roi": 47
         },
         "leaderboardAppearances": 2,
         "source": "MADEONSOL_ALPHA_FIRST20_BUYERS_30D",
@@ -2851,40 +2784,10 @@
         "totalSolBought": 10.094367,
         "totalSolSold": 29.347307,
         "lastSeen": "2026-12-14T06:21:08+00:00",
-        "ageDays": 2.64,
+        "ageDays": 2.83,
         "ranks": {
           "pnl": 57,
-          "roi": 24
-        },
-        "leaderboardAppearances": 2,
-        "source": "MADEONSOL_ALPHA_FIRST20_BUYERS_30D",
-        "surveillanceOnly": true
-      },
-      {
-        "wallet": "Fkerhx3NXHtxMbEtaxYd8bytweNPfU843Y8Zm2T9Wbhb",
-        "tier": "WATCH",
-        "alphaScore": 74.27,
-        "scoreBreakdown": {
-          "alphaDataset": 15,
-          "winRate": 23.44,
-          "roi": 20,
-          "pnl": 6.83,
-          "sample": 4,
-          "recency": 5
-        },
-        "winRate": 0.75,
-        "roi": 2.3133,
-        "netPnlSol": 7.1821,
-        "tokensTraded": 8,
-        "wins": 6,
-        "losses": 2,
-        "totalSolBought": 3.104612,
-        "totalSolSold": 10.286664,
-        "lastSeen": "2026-11-16T22:45:08+00:00",
-        "ageDays": 29.95,
-        "ranks": {
-          "win_rate": 20,
-          "roi": 15
+          "roi": 23
         },
         "leaderboardAppearances": 2,
         "source": "MADEONSOL_ALPHA_FIRST20_BUYERS_30D",
@@ -2911,7 +2814,7 @@
         "totalSolBought": 33.091311,
         "totalSolSold": 782.026789,
         "lastSeen": "2026-11-29T05:04:00+00:00",
-        "ageDays": 17.69,
+        "ageDays": 17.88,
         "ranks": {
           "pnl": 1,
           "roi": 1
@@ -2941,10 +2844,10 @@
         "totalSolBought": 8.889402,
         "totalSolSold": 28.745267,
         "lastSeen": "2026-12-14T23:40:21+00:00",
-        "ageDays": 1.92,
+        "ageDays": 2.11,
         "ranks": {
           "pnl": 56,
-          "roi": 16
+          "roi": 15
         },
         "leaderboardAppearances": 2,
         "source": "MADEONSOL_ALPHA_FIRST20_BUYERS_30D",
@@ -2971,10 +2874,10 @@
         "totalSolBought": 7.492961,
         "totalSolSold": 13.983125,
         "lastSeen": "2026-11-22T13:28:15+00:00",
-        "ageDays": 24.34,
+        "ageDays": 24.53,
         "ranks": {
           "win_rate": 13,
-          "roi": 93
+          "roi": 91
         },
         "leaderboardAppearances": 2,
         "source": "MADEONSOL_ALPHA_FIRST20_BUYERS_30D",
@@ -3001,10 +2904,40 @@
         "totalSolBought": 42.748432,
         "totalSolSold": 60.545696,
         "lastSeen": "2026-11-18T15:53:59+00:00",
-        "ageDays": 28.24,
+        "ageDays": 28.43,
         "ranks": {
-          "win_rate": 87,
+          "win_rate": 86,
           "pnl": 62
+        },
+        "leaderboardAppearances": 2,
+        "source": "MADEONSOL_ALPHA_FIRST20_BUYERS_30D",
+        "surveillanceOnly": true
+      },
+      {
+        "wallet": "DVW1ks77x7tF6HwTWLDXQXDQmfxt17PLAzG67cqy1bDL",
+        "tier": "WATCH",
+        "alphaScore": 72.63,
+        "scoreBreakdown": {
+          "alphaDataset": 15,
+          "winRate": 21.87,
+          "roi": 20,
+          "pnl": 5.75,
+          "sample": 5,
+          "recency": 5
+        },
+        "winRate": 0.7,
+        "roi": 1.0121,
+        "netPnlSol": 4.8671,
+        "tokensTraded": 10,
+        "wins": 7,
+        "losses": 3,
+        "totalSolBought": 4.808842,
+        "totalSolSold": 9.675976,
+        "lastSeen": "2026-12-10T01:38:23+00:00",
+        "ageDays": 7.03,
+        "ranks": {
+          "win_rate": 41,
+          "roi": 69
         },
         "leaderboardAppearances": 2,
         "source": "MADEONSOL_ALPHA_FIRST20_BUYERS_30D",
@@ -3031,10 +2964,10 @@
         "totalSolBought": 32.534876,
         "totalSolSold": 91.956393,
         "lastSeen": "2026-11-17T06:08:20+00:00",
-        "ageDays": 29.65,
+        "ageDays": 29.84,
         "ranks": {
           "pnl": 20,
-          "roi": 26
+          "roi": 25
         },
         "leaderboardAppearances": 2,
         "source": "MADEONSOL_ALPHA_FIRST20_BUYERS_30D",
@@ -3060,11 +2993,11 @@
         "losses": 2,
         "totalSolBought": 19.20864,
         "totalSolSold": 30.483646,
-        "lastSeen": "2026-12-16T20:56:28+00:00",
-        "ageDays": 0.03,
+        "lastSeen": "2026-12-16T23:25:54+00:00",
+        "ageDays": 0.12,
         "ranks": {
           "win_rate": 19,
-          "pnl": 100
+          "pnl": 99
         },
         "leaderboardAppearances": 2,
         "source": "MADEONSOL_ALPHA_FIRST20_BUYERS_30D",
@@ -3091,7 +3024,7 @@
         "totalSolBought": 11.077352,
         "totalSolSold": 41.80627,
         "lastSeen": "2026-11-23T21:16:49+00:00",
-        "ageDays": 23.02,
+        "ageDays": 23.21,
         "ranks": {
           "pnl": 35,
           "roi": 12
@@ -3121,10 +3054,40 @@
         "totalSolBought": 2.618445,
         "totalSolSold": 6.61078,
         "lastSeen": "2026-12-09T20:39:27+00:00",
-        "ageDays": 7.04,
+        "ageDays": 7.23,
         "ranks": {
-          "win_rate": 43,
-          "roi": 37
+          "win_rate": 42,
+          "roi": 36
+        },
+        "leaderboardAppearances": 2,
+        "source": "MADEONSOL_ALPHA_FIRST20_BUYERS_30D",
+        "surveillanceOnly": true
+      },
+      {
+        "wallet": "AYKtk4jXLveXiyYBnMyrRyj6TzMpHLBt7nGsNi8aA21d",
+        "tier": "WATCH",
+        "alphaScore": 71.93,
+        "scoreBreakdown": {
+          "alphaDataset": 15,
+          "winRate": 15.63,
+          "roi": 17.31,
+          "pnl": 15,
+          "sample": 4,
+          "recency": 5
+        },
+        "winRate": 0.5,
+        "roi": 0.8653,
+        "netPnlSol": 118.4158,
+        "tokensTraded": 8,
+        "wins": 4,
+        "losses": 4,
+        "totalSolBought": 136.854444,
+        "totalSolSold": 255.270285,
+        "lastSeen": "2026-12-01T05:14:34+00:00",
+        "ageDays": 15.88,
+        "ranks": {
+          "pnl": 12,
+          "roi": 92
         },
         "leaderboardAppearances": 2,
         "source": "MADEONSOL_ALPHA_FIRST20_BUYERS_30D",
@@ -3197,21 +3160,351 @@
     "rawTokenFlowsContextOnly": [
       {
         "chain": "solana",
-        "walletLabel": "SOL-GAKE",
-        "wallet": "DNfuF1L62WWyW3pNakVkyGGFzVVhj4Yr52jSmdTyeBHm",
+        "walletLabel": "SOL-WEST",
+        "wallet": "JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN",
         "classification": "TOKEN_FLOW",
-        "signature": "SqqNjgUr7tTXCZaxuP6eyDjFBtEaNxARDWapURcGqxiCPKUk5AXnkUhRPsryVLNkjRVYuDi7JAmik6ZJBNnE1h4",
-        "blockTime": 1797453134,
+        "signature": "5A55V1g5bBEockuYpBDy737xD2FwiG1LoasWCyrdCiNG631fW55UBLa3PiaZKFQJboHRPpXYs2BXwwUy16C666AM",
+        "blockTime": 1797469066,
         "tokenFlows": [
           {
-            "mint": "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh",
-            "delta": 0.000009450000000000257
+            "mint": "kZjgqzWBACBpNgPgVSKe5cBSDEG4ix9yvugXRgtpump",
+            "delta": 41774.28229299933
+          }
+        ],
+        "rpcProvider": "https://solana-rpc.publicnode.com"
+      },
+      {
+        "chain": "solana",
+        "walletLabel": "SOL-WEST",
+        "wallet": "JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN",
+        "classification": "TOKEN_FLOW",
+        "signature": "LUgFvZvAyrSqa2D45zXL1AbXjaVmzKfEMQzvZfD2zCBKinXZqjdnmyVk1xupv4m9s12ari33DfVUy6dyBiFgdyv",
+        "blockTime": 1797467943,
+        "tokenFlows": [
+          {
+            "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+            "delta": 6.170859000000007
+          }
+        ],
+        "rpcProvider": "https://solana-rpc.publicnode.com"
+      },
+      {
+        "chain": "solana",
+        "walletLabel": "SOL-WEST",
+        "wallet": "JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN",
+        "classification": "TOKEN_FLOW",
+        "signature": "3hcaBDPGztaUZFi3RJb72rJhLwvwpfmHBceuG3W2fRZVUwcKjCqtHqH3gojSR43bDGmTmpE2g9iV6A5MCEHQ6MAq",
+        "blockTime": 1797466968,
+        "tokenFlows": [
+          {
+            "mint": "kZjgqzWBACBpNgPgVSKe5cBSDEG4ix9yvugXRgtpump",
+            "delta": 21237.457529999316
+          }
+        ],
+        "rpcProvider": "https://solana-rpc.publicnode.com"
+      },
+      {
+        "chain": "solana",
+        "walletLabel": "SOL-WEST",
+        "wallet": "JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN",
+        "classification": "TOKEN_FLOW",
+        "signature": "3HgZxPfnMoKSPJgcqhiiDuWZmFbFhjaybr6b16GTNdASHJh6u6BJWXZzgyVCjsSocNw3pmPwdbaFzo4xBUJmhGVs",
+        "blockTime": 1797465761,
+        "tokenFlows": [
+          {
+            "mint": "eZBKg3P5nBxnDtC3AAWbM33iDp2p1HNtizyS5jupump",
+            "delta": -35724638.391853
+          }
+        ],
+        "rpcProvider": "https://solana-rpc.publicnode.com"
+      },
+      {
+        "chain": "solana",
+        "walletLabel": "SOL-WEST",
+        "wallet": "JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN",
+        "classification": "TOKEN_FLOW",
+        "signature": "5pFq7dvDDEMDYNk4HpELtwMbrQY3LvcEUouwvCaBxZnhAFUG2EhfNDXLE5CUdcGib1iq2FDVrmTnR2kg26gPKZnB",
+        "blockTime": 1797465761,
+        "tokenFlows": [
+          {
+            "mint": "eZBKg3P5nBxnDtC3AAWbM33iDp2p1HNtizyS5jupump",
+            "delta": -1880244.1258860007
+          }
+        ],
+        "rpcProvider": "https://solana-rpc.publicnode.com"
+      },
+      {
+        "chain": "solana",
+        "walletLabel": "SOL-WEST",
+        "wallet": "JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN",
+        "classification": "TOKEN_FLOW",
+        "signature": "2JNNQRhuxH5PRiieEngCZkBY1rMLk5rT6tH1pspPLs5thKvoZzxiv5f6RNjKEScr7G7tB1u1s4H7rSzjt2eu52me",
+        "blockTime": 1797465736,
+        "tokenFlows": [
+          {
+            "mint": "eZBKg3P5nBxnDtC3AAWbM33iDp2p1HNtizyS5jupump",
+            "delta": 16408.79930499941
+          }
+        ],
+        "rpcProvider": "https://solana-rpc.publicnode.com"
+      },
+      {
+        "chain": "solana",
+        "walletLabel": "SOL-WEST",
+        "wallet": "JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN",
+        "classification": "TOKEN_FLOW",
+        "signature": "2FVx9BuWcTzhAZ5g3DUznPF1JcvHXFhNaSHzNdc9r9TsywetktjYsmBLAGST3qnCrCb1FGuz6NaitGiAo6Du2RLj",
+        "blockTime": 1797465736,
+        "tokenFlows": [
+          {
+            "mint": "eZBKg3P5nBxnDtC3AAWbM33iDp2p1HNtizyS5jupump",
+            "delta": 16370.543954998255
+          }
+        ],
+        "rpcProvider": "https://solana-rpc.publicnode.com"
+      },
+      {
+        "chain": "solana",
+        "walletLabel": "SOL-WEST",
+        "wallet": "JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN",
+        "classification": "TOKEN_FLOW",
+        "signature": "8ryy5SgX6CGeFsgsMc7vNEK2S3m2go3EzDW5kjGapWk7jdfwQmPXw2PKK3TBX6ZgxiD8GYum3Mwo4agZ4X54phZ",
+        "blockTime": 1797465736,
+        "tokenFlows": [
+          {
+            "mint": "eZBKg3P5nBxnDtC3AAWbM33iDp2p1HNtizyS5jupump",
+            "delta": 16372.809088997543
+          }
+        ],
+        "rpcProvider": "https://solana-rpc.publicnode.com"
+      },
+      {
+        "chain": "solana",
+        "walletLabel": "SOL-WEST",
+        "wallet": "JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN",
+        "classification": "TOKEN_FLOW",
+        "signature": "4NhcwcgrKaLEuwmcpRk3aKNvqSQd3hN2rUHhuGQz3vdMwt1KmhzMEJLDCXC6yaFqUrMXXmfbcmU3feoHA7b68Kyi",
+        "blockTime": 1797465729,
+        "tokenFlows": [
+          {
+            "mint": "eZBKg3P5nBxnDtC3AAWbM33iDp2p1HNtizyS5jupump",
+            "delta": 3075385.218918003
+          }
+        ],
+        "rpcProvider": "https://solana-rpc.publicnode.com"
+      },
+      {
+        "chain": "solana",
+        "walletLabel": "SOL-WEST",
+        "wallet": "JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN",
+        "classification": "TOKEN_FLOW",
+        "signature": "594JkafjJCKcn42m2uHJeApfpKPxE5zj7BK8drdshGRiJ751g1iU6exYTkk6SCFBBDBJf51RJuWuoovTc8WP3V5Z",
+        "blockTime": 1797465728,
+        "tokenFlows": [
+          {
+            "mint": "eZBKg3P5nBxnDtC3AAWbM33iDp2p1HNtizyS5jupump",
+            "delta": 3159559.936276
+          }
+        ],
+        "rpcProvider": "https://solana-rpc.publicnode.com"
+      },
+      {
+        "chain": "solana",
+        "walletLabel": "SOL-WEST",
+        "wallet": "JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN",
+        "classification": "TOKEN_FLOW",
+        "signature": "2uNQEiG2HCsCgRyDqR9xpYQRSeJh1h67AJm9guBjmoxgfd7HeZrWVYiyjY71wuHwhoGnN8aQWLxmXjFG9JJueEUu",
+        "blockTime": 1797465728,
+        "tokenFlows": [
+          {
+            "mint": "eZBKg3P5nBxnDtC3AAWbM33iDp2p1HNtizyS5jupump",
+            "delta": 3185660.298138
+          }
+        ],
+        "rpcProvider": "https://solana-rpc.publicnode.com"
+      },
+      {
+        "chain": "solana",
+        "walletLabel": "SOL-WEST",
+        "wallet": "JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN",
+        "classification": "TOKEN_FLOW",
+        "signature": "vtTUWTe3YH5mDXWmekczK8zrMxZ21dRahcsbCnjdDkY4z2CYgR2KWfXaPjS72duEP733vEBiYWN2eqSu6a8rkJb",
+        "blockTime": 1797465715,
+        "tokenFlows": [
+          {
+            "mint": "eZBKg3P5nBxnDtC3AAWbM33iDp2p1HNtizyS5jupump",
+            "delta": 2859683.7178179994
+          }
+        ],
+        "rpcProvider": "https://solana-rpc.publicnode.com"
+      },
+      {
+        "chain": "solana",
+        "walletLabel": "SOL-WEST",
+        "wallet": "JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN",
+        "classification": "TOKEN_FLOW",
+        "signature": "3qDdNtoX2pm6BvZpPju8VQtUtZx7X6GpJonaWH71uQUeja9CD4FdwrAM4ZUA6Ucf1N8VfgE26GzwPBLRGvb5XweR",
+        "blockTime": 1797465715,
+        "tokenFlows": [
+          {
+            "mint": "eZBKg3P5nBxnDtC3AAWbM33iDp2p1HNtizyS5jupump",
+            "delta": 2950454.410971999
+          }
+        ],
+        "rpcProvider": "https://solana-rpc.publicnode.com"
+      },
+      {
+        "chain": "solana",
+        "walletLabel": "SOL-WEST",
+        "wallet": "JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN",
+        "classification": "TOKEN_FLOW",
+        "signature": "4FqNjGmWuB9ycHKGTMpA6WgT7j3M2fR8AUg8YouHMjBvNpWEJ1aevmg85FppTfrcD8oBmHMvt17FvVdQUmS6U596",
+        "blockTime": 1797465715,
+        "tokenFlows": [
+          {
+            "mint": "eZBKg3P5nBxnDtC3AAWbM33iDp2p1HNtizyS5jupump",
+            "delta": 3024509.3990290016
+          }
+        ],
+        "rpcProvider": "https://solana-rpc.publicnode.com"
+      },
+      {
+        "chain": "solana",
+        "walletLabel": "SOL-WEST",
+        "wallet": "JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN",
+        "classification": "TOKEN_FLOW",
+        "signature": "2vmZ6AWi7ZK6dNuDb73FLTaJS6NdFNz4qeTKc24jpodsk3CeSEiG4gmuTYqMaNgt5BwabJD64iVMsbnXPCgwb1n1",
+        "blockTime": 1797465714,
+        "tokenFlows": [
+          {
+            "mint": "eZBKg3P5nBxnDtC3AAWbM33iDp2p1HNtizyS5jupump",
+            "delta": 19300477.384239
+          }
+        ],
+        "rpcProvider": "https://solana-rpc.publicnode.com"
+      },
+      {
+        "chain": "solana",
+        "walletLabel": "SOL-WEST",
+        "wallet": "JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN",
+        "classification": "TOKEN_FLOW",
+        "signature": "21LxKnL1DFGVLCLwbp3bSgR32MZiDBVYgrGUZsP2skTT2nzK2K5Re1dCr6W34aC8fSEvpwi4ZUCyMZu3NYLT5ypg",
+        "blockTime": 1797465279,
+        "tokenFlows": [
+          {
+            "mint": "H3suh4YhZxUtPTRBmRnJh36c6sLRo2PAKJk4PsNApump",
+            "delta": -7657187.759406
+          }
+        ],
+        "rpcProvider": "https://solana-rpc.publicnode.com"
+      },
+      {
+        "chain": "solana",
+        "walletLabel": "SOL-WEST",
+        "wallet": "JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN",
+        "classification": "TOKEN_FLOW",
+        "signature": "3U31KAdCcRrVGhguANFqrhfjofYZiadS2mSHEmevy8U3HRRLbRRGP7KoC69NNR8xvMMoxkaovH9sxSaviDnH3U6k",
+        "blockTime": 1797465278,
+        "tokenFlows": [
+          {
+            "mint": "H3suh4YhZxUtPTRBmRnJh36c6sLRo2PAKJk4PsNApump",
+            "delta": -2552395.9198010005
+          }
+        ],
+        "rpcProvider": "https://solana-rpc.publicnode.com"
+      },
+      {
+        "chain": "solana",
+        "walletLabel": "SOL-WEST",
+        "wallet": "JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN",
+        "classification": "TOKEN_FLOW",
+        "signature": "3VriK43kymrgCJ1mSVSBFpUuJ74LjmoQ7oNUvixWozWUdX5DVjGoV5JGhT7AEkQSK924GpcK26tgw5EZXXSRwBjB",
+        "blockTime": 1797465278,
+        "tokenFlows": [
+          {
+            "mint": "H3suh4YhZxUtPTRBmRnJh36c6sLRo2PAKJk4PsNApump",
+            "delta": -3403194.5597349983
+          }
+        ],
+        "rpcProvider": "https://solana-rpc.publicnode.com"
+      },
+      {
+        "chain": "solana",
+        "walletLabel": "SOL-WEST",
+        "wallet": "JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN",
+        "classification": "TOKEN_FLOW",
+        "signature": "5LE493C3dCPLYxALAqVfWCuJqQmu8i6gs6mEkfX8PzkLkiULRQe3zC2EvqPRUzYkdqD4xR4RHn5UxRmDZMcJrur8",
+        "blockTime": 1797465188,
+        "tokenFlows": [
+          {
+            "mint": "kZjgqzWBACBpNgPgVSKe5cBSDEG4ix9yvugXRgtpump",
+            "delta": 57101.37903900072
+          }
+        ],
+        "rpcProvider": "https://solana-rpc.publicnode.com"
+      },
+      {
+        "chain": "solana",
+        "walletLabel": "SOL-WEST",
+        "wallet": "JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN",
+        "classification": "TOKEN_FLOW",
+        "signature": "1QWNwDvrLv5bDR2UK2Bh7uK9eb6ZZ5Faok7FQ9m5EhY2WBxZcjcem9LFju2rcYzpvSmEqq5qvc18vaRL2P1Gwae",
+        "blockTime": 1797465188,
+        "tokenFlows": [
+          {
+            "mint": "kZjgqzWBACBpNgPgVSKe5cBSDEG4ix9yvugXRgtpump",
+            "delta": 57111.951750997454
+          }
+        ],
+        "rpcProvider": "https://solana-rpc.publicnode.com"
+      },
+      {
+        "chain": "solana",
+        "walletLabel": "SOL-WEST",
+        "wallet": "JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN",
+        "classification": "TOKEN_FLOW",
+        "signature": "3yw8JKPTJ8wMouTaa6mzgGSyeFEJ4oJgUiR7UH8SJSGCXm5KzFJc3Scrb2ox6yCsyzNC3JukXhzuXSUmzZXbcToN",
+        "blockTime": 1797464887,
+        "tokenFlows": [
+          {
+            "mint": "H3suh4YhZxUtPTRBmRnJh36c6sLRo2PAKJk4PsNApump",
+            "delta": 325007.8489549998
+          }
+        ],
+        "rpcProvider": "https://solana-rpc.publicnode.com"
+      },
+      {
+        "chain": "solana",
+        "walletLabel": "SOL-WEST",
+        "wallet": "JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN",
+        "classification": "TOKEN_FLOW",
+        "signature": "3fJfqux6hw6h2ov8d7v1kfxJVCEiYmNVhiSMv5TgC8fCENnZqs27r7qcnEdyYVeN156vGBFgupJ2FC26WDYrYMsU",
+        "blockTime": 1797464814,
+        "tokenFlows": [
+          {
+            "mint": "H3suh4YhZxUtPTRBmRnJh36c6sLRo2PAKJk4PsNApump",
+            "delta": 683436.0079459995
+          }
+        ],
+        "rpcProvider": "https://solana-rpc.publicnode.com"
+      },
+      {
+        "chain": "solana",
+        "walletLabel": "SOL-WEST",
+        "wallet": "JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN",
+        "classification": "TOKEN_FLOW",
+        "signature": "2ApNKUMBmwPSdVUCqPtbLbd9Jx9fcNvUbSJfaNEaZ9rr1drHjR48X5NFj66W1ZwfDhCA2xkfM2MEJQ652kuihRTs",
+        "blockTime": 1797464813,
+        "tokenFlows": [
+          {
+            "mint": "H3suh4YhZxUtPTRBmRnJh36c6sLRo2PAKJk4PsNApump",
+            "delta": 695257.5161390007
           }
         ],
         "rpcProvider": "https://solana-rpc.publicnode.com"
       }
     ],
-    "rpcStatus": "PARTIAL",
+    "rpcStatus": "PASS",
     "rpcFailedWallets": 0,
     "feedStatus": "PASS"
   },
@@ -3224,7 +3517,7 @@
   "actionableConvergence": [],
   "cabalCross": {
     "cabal": {
-      "generatedAt": "2026-12-16T18:27:33.197253Z",
+      "generatedAt": "2026-12-17T00:28:05.046554Z",
       "ok": true,
       "coverage": {
         "bucketA": "PASS",
@@ -3233,19 +3526,19 @@
         "bucketD": "EXTERNAL_STAGE0_REQUIRED",
         "bucketE": "PASS",
         "preAccum": "PASS",
-        "broadUniverseCount": 577,
+        "broadUniverseCount": 578,
         "preAccum250kTo2mUniverseCount": 203,
-        "mainEligibleUniverseCount": 577,
-        "mainScannedCount": 531,
-        "mainScanSuccessRatio": 0.9203,
-        "executionUniverseCount": 577,
-        "executionVisibleCount": 30,
+        "mainEligibleUniverseCount": 578,
+        "mainScannedCount": 533,
+        "mainScanSuccessRatio": 0.9221,
+        "executionUniverseCount": 578,
+        "executionVisibleCount": 34,
         "buyCandidateCount": 0,
-        "watchCandidateCount": 30,
+        "watchCandidateCount": 34,
         "preAccumShortlistCount": 60,
         "preAccumSub2mShortlistCount": 55,
-        "preAccumDeepLiteCompleted": 54,
-        "preAccumDeepLiteSuccessRatio": 0.9,
+        "preAccumDeepLiteCompleted": 53,
+        "preAccumDeepLiteSuccessRatio": 0.8833,
         "coreRequiredAssets": [
           "AVAX",
           "BTC",
@@ -3265,245 +3558,245 @@
           "XRP"
         ],
         "coreMissingAssets": [],
-        "executionPoolCount": 30,
+        "executionPoolCount": 34,
         "venueCoverage": {
           "Bybit": "FAIL",
           "KuCoin": "PASS",
           "GateFallback": "PASS"
         }
       },
-      "stageACount": 392,
+      "stageACount": 395,
       "deepValidatedCount": 30,
       "btcReference": {
         "venue": "KuCoin Spot",
-        "price": 42694.6,
-        "p1": -0.42075801749271724,
-        "p4": -2.52908516428324,
-        "timestamp": 1797440400000
+        "price": 44038.4,
+        "p1": 0.2666132377684649,
+        "p4": 0.5617413067107613,
+        "timestamp": 1797462000000
       },
       "leaders": [
         {
-          "asset": "ETH",
-          "price": 1320.42,
-          "stageAScore": 14.4014,
-          "classification": "CHURN-DISTRIBUTION RISK",
-          "executionSignal": "OBSERVE",
-          "urgency": "NORMAL",
-          "rvol1h": 2.1287,
-          "rvol4h": 2.8297,
-          "priceChange1hPct": 0.2308,
-          "priceChange4hPct": -3.993,
-          "priceChange24hPct": -5.459,
-          "secondLegWatch": false,
-          "secondLegTrigger": false
-        },
-        {
-          "asset": "ONDO",
-          "price": 0.19574,
-          "stageAScore": 11.556,
+          "asset": "AVAX",
+          "price": 5.687,
+          "stageAScore": 15.1561,
           "classification": "PRE-ACCUMULATION WATCH",
           "executionSignal": "OBSERVE",
           "urgency": "NORMAL",
-          "rvol1h": 1.3037,
-          "rvol4h": 0.8456,
-          "priceChange1hPct": -0.3959,
-          "priceChange4hPct": -0.6128,
-          "priceChange24hPct": -1.973,
+          "rvol1h": 1.1202,
+          "rvol4h": 1.6008,
+          "priceChange1hPct": 0.353,
+          "priceChange4hPct": 1.6449,
+          "priceChange24hPct": 3.3636,
           "secondLegWatch": false,
           "secondLegTrigger": false
         },
         {
           "asset": "SOL",
-          "price": 53.16,
-          "stageAScore": 6.6493,
-          "classification": "CHURN-DISTRIBUTION RISK",
+          "price": 54.17,
+          "stageAScore": 12.9354,
+          "classification": "PRE-ACCUMULATION WATCH",
           "executionSignal": "OBSERVE",
           "urgency": "NORMAL",
-          "rvol1h": 1.7433,
-          "rvol4h": 1.7332,
-          "priceChange1hPct": -1.283,
-          "priceChange4hPct": -3.5779,
-          "priceChange24hPct": -4.0831,
+          "rvol1h": 0.598,
+          "rvol4h": 1.5964,
+          "priceChange1hPct": -0.3859,
+          "priceChange4hPct": 0.6872,
+          "priceChange24hPct": -1.2928,
+          "secondLegWatch": false,
+          "secondLegTrigger": false
+        },
+        {
+          "asset": "ETH",
+          "price": 1363.72,
+          "stageAScore": 11.4375,
+          "classification": "PRE-ACCUMULATION WATCH",
+          "executionSignal": "OBSERVE",
+          "urgency": "NORMAL",
+          "rvol1h": 0.7077,
+          "rvol4h": 0.7797,
+          "priceChange1hPct": 0.3837,
+          "priceChange4hPct": 0.6182,
+          "priceChange24hPct": -1.4908,
           "secondLegWatch": false,
           "secondLegTrigger": false
         },
         {
           "asset": "BTC",
-          "price": 42659.8,
-          "stageAScore": 5.7835,
-          "classification": "CHURN-DISTRIBUTION RISK",
+          "price": 44178.9,
+          "stageAScore": 11.3587,
+          "classification": "PRE-ACCUMULATION WATCH",
           "executionSignal": "OBSERVE",
           "urgency": "NORMAL",
-          "rvol1h": 1.3855,
-          "rvol4h": 1.964,
-          "priceChange1hPct": -0.4208,
-          "priceChange4hPct": -2.5291,
-          "priceChange24hPct": -5.1676,
+          "rvol1h": 0.7996,
+          "rvol4h": 1.094,
+          "priceChange1hPct": 0.2666,
+          "priceChange4hPct": 0.5617,
+          "priceChange24hPct": -0.5995,
           "secondLegWatch": false,
           "secondLegTrigger": false
         },
         {
-          "asset": "AVAX",
-          "price": 5.488,
-          "stageAScore": 3.0064,
-          "classification": "NO SETUP",
+          "asset": "ONDO",
+          "price": 0.19879,
+          "stageAScore": 10.0301,
+          "classification": "PRE-ACCUMULATION WATCH",
           "executionSignal": "OBSERVE",
           "urgency": "NORMAL",
-          "rvol1h": 1.3281,
-          "rvol4h": 1.2451,
-          "priceChange1hPct": -0.1639,
-          "priceChange4hPct": -2.2115,
-          "priceChange24hPct": -0.8858,
+          "rvol1h": 0.5446,
+          "rvol4h": 0.6994,
+          "priceChange1hPct": 0.015,
+          "priceChange4hPct": -0.1701,
+          "priceChange24hPct": -0.4392,
           "secondLegWatch": false,
           "secondLegTrigger": false
         },
         {
           "asset": "XRP",
-          "price": 0.71737,
-          "stageAScore": 1.7802,
-          "classification": "PRE-MOVE",
-          "executionSignal": "WAIT_CONFIRMATION",
+          "price": 0.732,
+          "stageAScore": 0.1771,
+          "classification": "NO SETUP",
+          "executionSignal": "OBSERVE",
           "urgency": "NORMAL",
-          "rvol1h": 0.623,
-          "rvol4h": 1.4451,
-          "priceChange1hPct": -0.8589,
-          "priceChange4hPct": -2.2315,
-          "priceChange24hPct": -4.0661,
+          "rvol1h": 0.3452,
+          "rvol4h": 0.4128,
+          "priceChange1hPct": -0.0776,
+          "priceChange4hPct": 0.2213,
+          "priceChange24hPct": -1.0641,
           "secondLegWatch": false,
           "secondLegTrigger": false
         },
         {
           "asset": "HBAR",
-          "price": 0.0441,
-          "stageAScore": 0.6286,
+          "price": 0.04403,
+          "stageAScore": 0.1623,
           "classification": "NO SETUP",
           "executionSignal": "OBSERVE",
           "urgency": "NORMAL",
-          "rvol1h": 0.4172,
-          "rvol4h": 1.1012,
-          "priceChange1hPct": -0.2716,
-          "priceChange4hPct": -1.1886,
-          "priceChange24hPct": -2.4574,
+          "rvol1h": 0.1784,
+          "rvol4h": 0.5249,
+          "priceChange1hPct": -0.0899,
+          "priceChange4hPct": 0.2028,
+          "priceChange24hPct": -1.178,
           "secondLegWatch": false,
           "secondLegTrigger": false
         },
         {
-          "asset": "WLD",
-          "price": 0.198,
-          "stageAScore": 90.6201,
+          "asset": "LUNC",
+          "price": 0.00003631,
+          "stageAScore": 88.1972,
+          "classification": "PRE-ACCUMULATION WATCH",
+          "executionSignal": "OBSERVE",
+          "urgency": "NORMAL",
+          "rvol1h": 20.3701,
+          "rvol4h": 11.1916,
+          "priceChange1hPct": 0.6557,
+          "priceChange4hPct": 5.3776,
+          "priceChange24hPct": 4.1855,
+          "secondLegWatch": false,
+          "secondLegTrigger": false
+        },
+        {
+          "asset": "BAND",
+          "price": 0.1169,
+          "stageAScore": 85.4583,
+          "classification": "PRE-ACCUMULATION WATCH",
+          "executionSignal": "OBSERVE",
+          "urgency": "NORMAL",
+          "rvol1h": 8.7491,
+          "rvol4h": 7.9597,
+          "priceChange1hPct": 0,
+          "priceChange4hPct": 4.843,
+          "priceChange24hPct": 10.1791,
+          "secondLegWatch": false,
+          "secondLegTrigger": false
+        },
+        {
+          "asset": "ETHFI",
+          "price": 0.356,
+          "stageAScore": 82,
+          "classification": "PRE-ACCUMULATION WATCH",
+          "executionSignal": "OBSERVE",
+          "urgency": "NORMAL",
+          "rvol1h": 20.9779,
+          "rvol4h": 41.6567,
+          "priceChange1hPct": -0.1403,
+          "priceChange4hPct": -0.5031,
+          "priceChange24hPct": 3.5787,
+          "secondLegWatch": false,
+          "secondLegTrigger": false
+        },
+        {
+          "asset": "USTC",
+          "price": 0.00293,
+          "stageAScore": 78.8942,
           "classification": "PRE-ACCUMULATION TRIGGER",
           "executionSignal": "WAIT_CONFIRMATION",
           "urgency": "HIGH",
-          "rvol1h": 27.9278,
-          "rvol4h": 3.0416,
-          "priceChange1hPct": 3.4733,
-          "priceChange4hPct": 5.8324,
-          "priceChange24hPct": 4.7219,
+          "rvol1h": 8.6047,
+          "rvol4h": 3.8856,
+          "priceChange1hPct": 1.0345,
+          "priceChange4hPct": 1.3841,
+          "priceChange24hPct": 2.4476,
           "secondLegWatch": false,
           "secondLegTrigger": false
         },
         {
-          "asset": "RLUSD",
-          "price": 1.0012,
-          "stageAScore": 87.6321,
-          "classification": "PRE-ACCUMULATION WATCH",
-          "executionSignal": "OBSERVE",
-          "urgency": "NORMAL",
-          "rvol1h": 50,
-          "rvol4h": 18.2737,
-          "priceChange1hPct": -0.01,
-          "priceChange4hPct": 0.02,
-          "priceChange24hPct": 0.03,
-          "secondLegWatch": false,
-          "secondLegTrigger": false
-        },
-        {
-          "asset": "FLOKI",
-          "price": 0.00001511,
-          "stageAScore": 83.0789,
-          "classification": "PRE-ACCUMULATION WATCH",
+          "asset": "WCT",
+          "price": 0.02185,
+          "stageAScore": 76.9664,
+          "classification": "PRE-ACCUMULATION TRIGGER",
           "executionSignal": "WAIT_CONFIRMATION",
-          "urgency": "NORMAL",
-          "rvol1h": 26.58,
-          "rvol4h": 10.8782,
-          "priceChange1hPct": -0.9229,
-          "priceChange4hPct": 1.3486,
-          "priceChange24hPct": 9.9488,
+          "urgency": "HIGH",
+          "rvol1h": 16.6092,
+          "rvol4h": 2.3309,
+          "priceChange1hPct": 1.532,
+          "priceChange4hPct": 2.1008,
+          "priceChange24hPct": -3.1444,
           "secondLegWatch": false,
           "secondLegTrigger": false
         },
         {
-          "asset": "XYO",
-          "price": 0.002047,
-          "stageAScore": 82.8023,
-          "classification": "PRE-ACCUMULATION WATCH",
-          "executionSignal": "OBSERVE",
-          "urgency": "NORMAL",
-          "rvol1h": 29.4007,
-          "rvol4h": 13.0397,
-          "priceChange1hPct": 0.0489,
-          "priceChange4hPct": -1.7763,
-          "priceChange24hPct": -4.3031,
+          "asset": "JST",
+          "price": 0.1593,
+          "stageAScore": 72.2435,
+          "classification": "PRE-ACCUMULATION TRIGGER",
+          "executionSignal": "WAIT_CONFIRMATION",
+          "urgency": "HIGH",
+          "rvol1h": 30.1928,
+          "rvol4h": 2.4831,
+          "priceChange1hPct": 0.2139,
+          "priceChange4hPct": 1.1043,
+          "priceChange24hPct": 0.989,
           "secondLegWatch": false,
           "secondLegTrigger": false
         },
         {
-          "asset": "ARB",
-          "price": 0.0973,
-          "stageAScore": 82.1705,
-          "classification": "PRE-ACCUMULATION WATCH",
-          "executionSignal": "OBSERVE",
-          "urgency": "NORMAL",
-          "rvol1h": 27.0605,
-          "rvol4h": 22.9567,
-          "priceChange1hPct": -0.3071,
-          "priceChange4hPct": -2.4048,
-          "priceChange24hPct": -0.5107,
+          "asset": "ONE",
+          "price": 0.000776,
+          "stageAScore": 68.7069,
+          "classification": "PRE-ACCUMULATION TRIGGER",
+          "executionSignal": "WAIT_CONFIRMATION",
+          "urgency": "HIGH",
+          "rvol1h": 5.6526,
+          "rvol4h": 4.549,
+          "priceChange1hPct": 1.5707,
+          "priceChange4hPct": 1.4379,
+          "priceChange24hPct": -1.3977,
           "secondLegWatch": false,
           "secondLegTrigger": false
         },
         {
-          "asset": "AERO",
-          "price": 0.3164,
-          "stageAScore": 74.8973,
-          "classification": "PRE-ACCUMULATION WATCH",
-          "executionSignal": "OBSERVE",
-          "urgency": "NORMAL",
-          "rvol1h": 16.0213,
-          "rvol4h": 7.2197,
-          "priceChange1hPct": -0.4084,
-          "priceChange4hPct": -1.7054,
-          "priceChange24hPct": -1.0612,
-          "secondLegWatch": false,
-          "secondLegTrigger": false
-        },
-        {
-          "asset": "ZIG",
-          "price": 0.02423,
-          "stageAScore": 70.1868,
-          "classification": "PRE-ACCUMULATION WATCH",
-          "executionSignal": "OBSERVE",
-          "urgency": "NORMAL",
-          "rvol1h": 8.9536,
-          "rvol4h": 5.1144,
-          "priceChange1hPct": 0.625,
-          "priceChange4hPct": 1.428,
-          "priceChange24hPct": 1.0038,
-          "secondLegWatch": false,
-          "secondLegTrigger": false
-        },
-        {
-          "asset": "XCH",
-          "price": 0.858,
-          "stageAScore": 68.8478,
-          "classification": "PRE-ACCUMULATION WATCH",
-          "executionSignal": "OBSERVE",
-          "urgency": "NORMAL",
-          "rvol1h": 17.291,
-          "rvol4h": 2.3137,
-          "priceChange1hPct": 3.5971,
-          "priceChange4hPct": 0.4651,
-          "priceChange24hPct": 1.0526,
+          "asset": "TEA",
+          "price": 0.00002548,
+          "stageAScore": 68.67,
+          "classification": "PRE-ACCUMULATION TRIGGER",
+          "executionSignal": "WAIT_CONFIRMATION",
+          "urgency": "HIGH",
+          "rvol1h": 50,
+          "rvol4h": 1.4435,
+          "priceChange1hPct": 0.1965,
+          "priceChange4hPct": 1.8785,
+          "priceChange24hPct": 1.7971,
           "secondLegWatch": false,
           "secondLegTrigger": false
         }
@@ -3536,7 +3829,6 @@
     "No automatic EVM/Base/Arbitrum discovery in V1; current discovery engine is Solana first-20-buyer focused.",
     "No automatic insider/deployer-link graph yet beyond provider bot filtering.",
     "Historical alpha score is a surveillance ranking, not a BUY signal.",
-    "SOLANA_RPC_PARTIAL",
     "BITCOIN_ONCHAIN_WHALE_TRACKING_NOT_IMPLEMENTED",
     "EVM_AUTOMATIC_NEW_WALLET_DISCOVERY_NOT_IMPLEMENTED_V1",
     "INSIDER_DEPLOYER_LINK_GRAPH_NOT_IMPLEMENTED",
@@ -3549,17 +3841,17 @@
     "EARLY_ENTRY_INSIDER_DEPLOYER_SYBIL_GRAPH_PARTIAL"
   ],
   "sourceTimestamps": {
-    "multichain": "2026-12-16T22:24:56.710Z",
-    "ethereum": "2026-12-16T21:38:45.868722Z",
-    "solanaFixed": "2026-12-16T22:41:41.434Z",
-    "discovery": "2026-12-16T21:39:35.094Z",
-    "cabal": "2026-12-16T18:27:33.197253Z",
+    "multichain": "2026-12-17T02:38:56.103Z",
+    "ethereum": "2026-12-17T02:12:38.432352Z",
+    "solanaFixed": "2026-12-17T02:52:45.204Z",
+    "discovery": "2026-12-17T02:14:39.073Z",
+    "cabal": "2026-12-17T00:28:05.046554Z",
     "positions": "2026-09-28T16:15:00+02:00"
   },
   "promotedDiscoveryLive": {
     "schemaVersion": "1.0",
     "module": "whalesPromotedSolanaMonitor",
-    "generatedAt": "2026-12-16T18:51:13.451Z",
+    "generatedAt": "2026-12-17T00:39:23.497Z",
     "status": "PASS",
     "rpcUrl": "https://api.mainnet-beta.solana.com",
     "lookbackMinutes": 180,
@@ -3585,9 +3877,9 @@
     "scope": "Wallets come from a first-20-buyer alpha dataset; this is an early-entry universe, not a generic rich-wallet leaderboard.",
     "uniqueWallets": 242,
     "tierA": 1,
-    "tierB": 10,
-    "watch": 83,
-    "discovered": 148,
+    "tierB": 9,
+    "watch": 82,
+    "discovered": 150,
     "promotedForSurveillance": 1,
     "promotedWallets": [
       {
@@ -3612,7 +3904,7 @@
   "deepValidation": {
     "status": "PASS",
     "generatedAt": "2026-09-16T08:06:09.029Z",
-    "ageMinutes": 132016.3,
+    "ageMinutes": 132364.6,
     "freshness": "STALE",
     "source": "CABAL_WORKER_EMBEDDED_WHALES_DEEP",
     "sourceGeneratedAt": "2026-09-16T08:06:14.793Z",
@@ -4694,15 +4986,345 @@
     "contextualTokenFlows": [
       {
         "chain": "solana",
-        "walletLabel": "SOL-GAKE",
-        "wallet": "DNfuF1L62WWyW3pNakVkyGGFzVVhj4Yr52jSmdTyeBHm",
+        "walletLabel": "SOL-WEST",
+        "wallet": "JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN",
         "classification": "TOKEN_FLOW",
-        "signature": "SqqNjgUr7tTXCZaxuP6eyDjFBtEaNxARDWapURcGqxiCPKUk5AXnkUhRPsryVLNkjRVYuDi7JAmik6ZJBNnE1h4",
-        "blockTime": 1797453134,
+        "signature": "5A55V1g5bBEockuYpBDy737xD2FwiG1LoasWCyrdCiNG631fW55UBLa3PiaZKFQJboHRPpXYs2BXwwUy16C666AM",
+        "blockTime": 1797469066,
         "tokenFlows": [
           {
-            "mint": "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh",
-            "delta": 0.000009450000000000257
+            "mint": "kZjgqzWBACBpNgPgVSKe5cBSDEG4ix9yvugXRgtpump",
+            "delta": 41774.28229299933
+          }
+        ],
+        "rpcProvider": "https://solana-rpc.publicnode.com"
+      },
+      {
+        "chain": "solana",
+        "walletLabel": "SOL-WEST",
+        "wallet": "JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN",
+        "classification": "TOKEN_FLOW",
+        "signature": "LUgFvZvAyrSqa2D45zXL1AbXjaVmzKfEMQzvZfD2zCBKinXZqjdnmyVk1xupv4m9s12ari33DfVUy6dyBiFgdyv",
+        "blockTime": 1797467943,
+        "tokenFlows": [
+          {
+            "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+            "delta": 6.170859000000007
+          }
+        ],
+        "rpcProvider": "https://solana-rpc.publicnode.com"
+      },
+      {
+        "chain": "solana",
+        "walletLabel": "SOL-WEST",
+        "wallet": "JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN",
+        "classification": "TOKEN_FLOW",
+        "signature": "3hcaBDPGztaUZFi3RJb72rJhLwvwpfmHBceuG3W2fRZVUwcKjCqtHqH3gojSR43bDGmTmpE2g9iV6A5MCEHQ6MAq",
+        "blockTime": 1797466968,
+        "tokenFlows": [
+          {
+            "mint": "kZjgqzWBACBpNgPgVSKe5cBSDEG4ix9yvugXRgtpump",
+            "delta": 21237.457529999316
+          }
+        ],
+        "rpcProvider": "https://solana-rpc.publicnode.com"
+      },
+      {
+        "chain": "solana",
+        "walletLabel": "SOL-WEST",
+        "wallet": "JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN",
+        "classification": "TOKEN_FLOW",
+        "signature": "3HgZxPfnMoKSPJgcqhiiDuWZmFbFhjaybr6b16GTNdASHJh6u6BJWXZzgyVCjsSocNw3pmPwdbaFzo4xBUJmhGVs",
+        "blockTime": 1797465761,
+        "tokenFlows": [
+          {
+            "mint": "eZBKg3P5nBxnDtC3AAWbM33iDp2p1HNtizyS5jupump",
+            "delta": -35724638.391853
+          }
+        ],
+        "rpcProvider": "https://solana-rpc.publicnode.com"
+      },
+      {
+        "chain": "solana",
+        "walletLabel": "SOL-WEST",
+        "wallet": "JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN",
+        "classification": "TOKEN_FLOW",
+        "signature": "5pFq7dvDDEMDYNk4HpELtwMbrQY3LvcEUouwvCaBxZnhAFUG2EhfNDXLE5CUdcGib1iq2FDVrmTnR2kg26gPKZnB",
+        "blockTime": 1797465761,
+        "tokenFlows": [
+          {
+            "mint": "eZBKg3P5nBxnDtC3AAWbM33iDp2p1HNtizyS5jupump",
+            "delta": -1880244.1258860007
+          }
+        ],
+        "rpcProvider": "https://solana-rpc.publicnode.com"
+      },
+      {
+        "chain": "solana",
+        "walletLabel": "SOL-WEST",
+        "wallet": "JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN",
+        "classification": "TOKEN_FLOW",
+        "signature": "2JNNQRhuxH5PRiieEngCZkBY1rMLk5rT6tH1pspPLs5thKvoZzxiv5f6RNjKEScr7G7tB1u1s4H7rSzjt2eu52me",
+        "blockTime": 1797465736,
+        "tokenFlows": [
+          {
+            "mint": "eZBKg3P5nBxnDtC3AAWbM33iDp2p1HNtizyS5jupump",
+            "delta": 16408.79930499941
+          }
+        ],
+        "rpcProvider": "https://solana-rpc.publicnode.com"
+      },
+      {
+        "chain": "solana",
+        "walletLabel": "SOL-WEST",
+        "wallet": "JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN",
+        "classification": "TOKEN_FLOW",
+        "signature": "2FVx9BuWcTzhAZ5g3DUznPF1JcvHXFhNaSHzNdc9r9TsywetktjYsmBLAGST3qnCrCb1FGuz6NaitGiAo6Du2RLj",
+        "blockTime": 1797465736,
+        "tokenFlows": [
+          {
+            "mint": "eZBKg3P5nBxnDtC3AAWbM33iDp2p1HNtizyS5jupump",
+            "delta": 16370.543954998255
+          }
+        ],
+        "rpcProvider": "https://solana-rpc.publicnode.com"
+      },
+      {
+        "chain": "solana",
+        "walletLabel": "SOL-WEST",
+        "wallet": "JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN",
+        "classification": "TOKEN_FLOW",
+        "signature": "8ryy5SgX6CGeFsgsMc7vNEK2S3m2go3EzDW5kjGapWk7jdfwQmPXw2PKK3TBX6ZgxiD8GYum3Mwo4agZ4X54phZ",
+        "blockTime": 1797465736,
+        "tokenFlows": [
+          {
+            "mint": "eZBKg3P5nBxnDtC3AAWbM33iDp2p1HNtizyS5jupump",
+            "delta": 16372.809088997543
+          }
+        ],
+        "rpcProvider": "https://solana-rpc.publicnode.com"
+      },
+      {
+        "chain": "solana",
+        "walletLabel": "SOL-WEST",
+        "wallet": "JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN",
+        "classification": "TOKEN_FLOW",
+        "signature": "4NhcwcgrKaLEuwmcpRk3aKNvqSQd3hN2rUHhuGQz3vdMwt1KmhzMEJLDCXC6yaFqUrMXXmfbcmU3feoHA7b68Kyi",
+        "blockTime": 1797465729,
+        "tokenFlows": [
+          {
+            "mint": "eZBKg3P5nBxnDtC3AAWbM33iDp2p1HNtizyS5jupump",
+            "delta": 3075385.218918003
+          }
+        ],
+        "rpcProvider": "https://solana-rpc.publicnode.com"
+      },
+      {
+        "chain": "solana",
+        "walletLabel": "SOL-WEST",
+        "wallet": "JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN",
+        "classification": "TOKEN_FLOW",
+        "signature": "594JkafjJCKcn42m2uHJeApfpKPxE5zj7BK8drdshGRiJ751g1iU6exYTkk6SCFBBDBJf51RJuWuoovTc8WP3V5Z",
+        "blockTime": 1797465728,
+        "tokenFlows": [
+          {
+            "mint": "eZBKg3P5nBxnDtC3AAWbM33iDp2p1HNtizyS5jupump",
+            "delta": 3159559.936276
+          }
+        ],
+        "rpcProvider": "https://solana-rpc.publicnode.com"
+      },
+      {
+        "chain": "solana",
+        "walletLabel": "SOL-WEST",
+        "wallet": "JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN",
+        "classification": "TOKEN_FLOW",
+        "signature": "2uNQEiG2HCsCgRyDqR9xpYQRSeJh1h67AJm9guBjmoxgfd7HeZrWVYiyjY71wuHwhoGnN8aQWLxmXjFG9JJueEUu",
+        "blockTime": 1797465728,
+        "tokenFlows": [
+          {
+            "mint": "eZBKg3P5nBxnDtC3AAWbM33iDp2p1HNtizyS5jupump",
+            "delta": 3185660.298138
+          }
+        ],
+        "rpcProvider": "https://solana-rpc.publicnode.com"
+      },
+      {
+        "chain": "solana",
+        "walletLabel": "SOL-WEST",
+        "wallet": "JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN",
+        "classification": "TOKEN_FLOW",
+        "signature": "vtTUWTe3YH5mDXWmekczK8zrMxZ21dRahcsbCnjdDkY4z2CYgR2KWfXaPjS72duEP733vEBiYWN2eqSu6a8rkJb",
+        "blockTime": 1797465715,
+        "tokenFlows": [
+          {
+            "mint": "eZBKg3P5nBxnDtC3AAWbM33iDp2p1HNtizyS5jupump",
+            "delta": 2859683.7178179994
+          }
+        ],
+        "rpcProvider": "https://solana-rpc.publicnode.com"
+      },
+      {
+        "chain": "solana",
+        "walletLabel": "SOL-WEST",
+        "wallet": "JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN",
+        "classification": "TOKEN_FLOW",
+        "signature": "3qDdNtoX2pm6BvZpPju8VQtUtZx7X6GpJonaWH71uQUeja9CD4FdwrAM4ZUA6Ucf1N8VfgE26GzwPBLRGvb5XweR",
+        "blockTime": 1797465715,
+        "tokenFlows": [
+          {
+            "mint": "eZBKg3P5nBxnDtC3AAWbM33iDp2p1HNtizyS5jupump",
+            "delta": 2950454.410971999
+          }
+        ],
+        "rpcProvider": "https://solana-rpc.publicnode.com"
+      },
+      {
+        "chain": "solana",
+        "walletLabel": "SOL-WEST",
+        "wallet": "JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN",
+        "classification": "TOKEN_FLOW",
+        "signature": "4FqNjGmWuB9ycHKGTMpA6WgT7j3M2fR8AUg8YouHMjBvNpWEJ1aevmg85FppTfrcD8oBmHMvt17FvVdQUmS6U596",
+        "blockTime": 1797465715,
+        "tokenFlows": [
+          {
+            "mint": "eZBKg3P5nBxnDtC3AAWbM33iDp2p1HNtizyS5jupump",
+            "delta": 3024509.3990290016
+          }
+        ],
+        "rpcProvider": "https://solana-rpc.publicnode.com"
+      },
+      {
+        "chain": "solana",
+        "walletLabel": "SOL-WEST",
+        "wallet": "JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN",
+        "classification": "TOKEN_FLOW",
+        "signature": "2vmZ6AWi7ZK6dNuDb73FLTaJS6NdFNz4qeTKc24jpodsk3CeSEiG4gmuTYqMaNgt5BwabJD64iVMsbnXPCgwb1n1",
+        "blockTime": 1797465714,
+        "tokenFlows": [
+          {
+            "mint": "eZBKg3P5nBxnDtC3AAWbM33iDp2p1HNtizyS5jupump",
+            "delta": 19300477.384239
+          }
+        ],
+        "rpcProvider": "https://solana-rpc.publicnode.com"
+      },
+      {
+        "chain": "solana",
+        "walletLabel": "SOL-WEST",
+        "wallet": "JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN",
+        "classification": "TOKEN_FLOW",
+        "signature": "21LxKnL1DFGVLCLwbp3bSgR32MZiDBVYgrGUZsP2skTT2nzK2K5Re1dCr6W34aC8fSEvpwi4ZUCyMZu3NYLT5ypg",
+        "blockTime": 1797465279,
+        "tokenFlows": [
+          {
+            "mint": "H3suh4YhZxUtPTRBmRnJh36c6sLRo2PAKJk4PsNApump",
+            "delta": -7657187.759406
+          }
+        ],
+        "rpcProvider": "https://solana-rpc.publicnode.com"
+      },
+      {
+        "chain": "solana",
+        "walletLabel": "SOL-WEST",
+        "wallet": "JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN",
+        "classification": "TOKEN_FLOW",
+        "signature": "3U31KAdCcRrVGhguANFqrhfjofYZiadS2mSHEmevy8U3HRRLbRRGP7KoC69NNR8xvMMoxkaovH9sxSaviDnH3U6k",
+        "blockTime": 1797465278,
+        "tokenFlows": [
+          {
+            "mint": "H3suh4YhZxUtPTRBmRnJh36c6sLRo2PAKJk4PsNApump",
+            "delta": -2552395.9198010005
+          }
+        ],
+        "rpcProvider": "https://solana-rpc.publicnode.com"
+      },
+      {
+        "chain": "solana",
+        "walletLabel": "SOL-WEST",
+        "wallet": "JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN",
+        "classification": "TOKEN_FLOW",
+        "signature": "3VriK43kymrgCJ1mSVSBFpUuJ74LjmoQ7oNUvixWozWUdX5DVjGoV5JGhT7AEkQSK924GpcK26tgw5EZXXSRwBjB",
+        "blockTime": 1797465278,
+        "tokenFlows": [
+          {
+            "mint": "H3suh4YhZxUtPTRBmRnJh36c6sLRo2PAKJk4PsNApump",
+            "delta": -3403194.5597349983
+          }
+        ],
+        "rpcProvider": "https://solana-rpc.publicnode.com"
+      },
+      {
+        "chain": "solana",
+        "walletLabel": "SOL-WEST",
+        "wallet": "JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN",
+        "classification": "TOKEN_FLOW",
+        "signature": "5LE493C3dCPLYxALAqVfWCuJqQmu8i6gs6mEkfX8PzkLkiULRQe3zC2EvqPRUzYkdqD4xR4RHn5UxRmDZMcJrur8",
+        "blockTime": 1797465188,
+        "tokenFlows": [
+          {
+            "mint": "kZjgqzWBACBpNgPgVSKe5cBSDEG4ix9yvugXRgtpump",
+            "delta": 57101.37903900072
+          }
+        ],
+        "rpcProvider": "https://solana-rpc.publicnode.com"
+      },
+      {
+        "chain": "solana",
+        "walletLabel": "SOL-WEST",
+        "wallet": "JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN",
+        "classification": "TOKEN_FLOW",
+        "signature": "1QWNwDvrLv5bDR2UK2Bh7uK9eb6ZZ5Faok7FQ9m5EhY2WBxZcjcem9LFju2rcYzpvSmEqq5qvc18vaRL2P1Gwae",
+        "blockTime": 1797465188,
+        "tokenFlows": [
+          {
+            "mint": "kZjgqzWBACBpNgPgVSKe5cBSDEG4ix9yvugXRgtpump",
+            "delta": 57111.951750997454
+          }
+        ],
+        "rpcProvider": "https://solana-rpc.publicnode.com"
+      },
+      {
+        "chain": "solana",
+        "walletLabel": "SOL-WEST",
+        "wallet": "JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN",
+        "classification": "TOKEN_FLOW",
+        "signature": "3yw8JKPTJ8wMouTaa6mzgGSyeFEJ4oJgUiR7UH8SJSGCXm5KzFJc3Scrb2ox6yCsyzNC3JukXhzuXSUmzZXbcToN",
+        "blockTime": 1797464887,
+        "tokenFlows": [
+          {
+            "mint": "H3suh4YhZxUtPTRBmRnJh36c6sLRo2PAKJk4PsNApump",
+            "delta": 325007.8489549998
+          }
+        ],
+        "rpcProvider": "https://solana-rpc.publicnode.com"
+      },
+      {
+        "chain": "solana",
+        "walletLabel": "SOL-WEST",
+        "wallet": "JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN",
+        "classification": "TOKEN_FLOW",
+        "signature": "3fJfqux6hw6h2ov8d7v1kfxJVCEiYmNVhiSMv5TgC8fCENnZqs27r7qcnEdyYVeN156vGBFgupJ2FC26WDYrYMsU",
+        "blockTime": 1797464814,
+        "tokenFlows": [
+          {
+            "mint": "H3suh4YhZxUtPTRBmRnJh36c6sLRo2PAKJk4PsNApump",
+            "delta": 683436.0079459995
+          }
+        ],
+        "rpcProvider": "https://solana-rpc.publicnode.com"
+      },
+      {
+        "chain": "solana",
+        "walletLabel": "SOL-WEST",
+        "wallet": "JDd3hy3gQn2V982mi1zqhNqUw1GfV2UL6g76STojCJPN",
+        "classification": "TOKEN_FLOW",
+        "signature": "2ApNKUMBmwPSdVUCqPtbLbd9Jx9fcNvUbSJfaNEaZ9rr1drHjR48X5NFj66W1ZwfDhCA2xkfM2MEJQ652kuihRTs",
+        "blockTime": 1797464813,
+        "tokenFlows": [
+          {
+            "mint": "H3suh4YhZxUtPTRBmRnJh36c6sLRo2PAKJk4PsNApump",
+            "delta": 695257.5161390007
           }
         ],
         "rpcProvider": "https://solana-rpc.publicnode.com"
@@ -4713,7 +5335,7 @@
   "netAccumulation": {
     "schemaVersion": "1.1",
     "module": "whalesNetAccumulationLedger",
-    "generatedAt": "2026-12-17T02:50:33.839Z",
+    "generatedAt": "2026-12-17T06:12:47.241Z",
     "status": "PASS",
     "retentionDays": 30,
     "methodology": "Persistent deduplicated ledger of confirmed BUY/SELL classifications. Includes provider-confirmed trades plus high-confidence wallet-first on-chain swap classifications; raw TOKEN_FLOW remains excluded.",
@@ -10087,7 +10709,7 @@
   },
   "cexFlows": {
     "status": "PARTIAL",
-    "generatedAt": "2026-12-17T00:28:18.896Z",
+    "generatedAt": "2026-12-17T06:12:47.191Z",
     "provider": {
       "name": "eth-labels.com",
       "provenance": "Public Etherscan-derived EVM label dataset",
@@ -10109,29 +10731,22 @@
     "withdrawals": [],
     "chainHealth": {
       "ethereum": {
-        "status": "PARTIAL",
+        "status": "PASS",
         "rpcProviders": 4,
         "chunkSize": 50,
         "lookbackBlocks": 1800,
         "batchedWalletCount": 11,
         "chunkQueries": 74,
-        "successfulChunks": 2,
-        "failedChunks": 72,
+        "successfulChunks": 74,
+        "failedChunks": 0,
         "transferLogs": 0,
         "cexMatches": 0,
         "providersUsed": {
+          "https://cloudflare-eth.com": 40,
+          "https://1rpc.io/eth": 32,
           "https://ethereum-rpc.publicnode.com": 2
         },
-        "lastErrors": [
-          "26646042-26646091:-32602:block range extends beyond current head block",
-          "26646092-26646141:-32602:block range extends beyond current head block",
-          "26646142-26646191:-32602:block range extends beyond current head block",
-          "26646192-26646241:-32602:block range extends beyond current head block",
-          "26646242-26646291:-32602:block range extends beyond current head block",
-          "26646292-26646341:-32602:block range extends beyond current head block",
-          "26646342-26646391:-32602:block range extends beyond current head block",
-          "26646392-26646441:-32602:block range extends beyond current head block"
-        ]
+        "lastErrors": []
       },
       "base": {
         "status": "PARTIAL",
@@ -10148,14 +10763,14 @@
           "https://base-rpc.publicnode.com": 2
         },
         "lastErrors": [
-          "71381401-71382400:HTTP_403",
-          "71382401-71383400:HTTP_403",
-          "71383401-71384400:HTTP_403",
-          "71379401-71380400:HTTP_403",
-          "71380401-71381400:HTTP_403",
-          "71381401-71382400:HTTP_403",
-          "71382401-71383400:HTTP_403",
-          "71383401-71384400:HTTP_403"
+          "71484835-71485834:-32602:eth_getLogs is limited to 0 - 50 blocks range",
+          "71485835-71486834:-32602:eth_getLogs is limited to 0 - 50 blocks range",
+          "71486835-71487834:-32602:eth_getLogs is limited to 0 - 50 blocks range",
+          "71482835-71483834:-32602:eth_getLogs is limited to 0 - 50 blocks range",
+          "71483835-71484834:-32602:eth_getLogs is limited to 0 - 50 blocks range",
+          "71484835-71485834:-32602:eth_getLogs is limited to 0 - 50 blocks range",
+          "71485835-71486834:-32602:eth_getLogs is limited to 0 - 50 blocks range",
+          "71486835-71487834:-32602:eth_getLogs is limited to 0 - 50 blocks range"
         ]
       },
       "arbitrum": {
