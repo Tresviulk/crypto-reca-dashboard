@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.0",
   "module": "whalesCanonicalReport",
-  "generatedAt": "2026-12-17T06:12:47.245Z",
+  "generatedAt": "2026-12-17T09:18:33.033Z",
   "reportContract": {
     "command": "WHALES",
     "rule": "Always expose every mandatory section. Empty sections must be shown as NONE or DATA_GAP; never silently omit them. Discovery wallets promoted to Tier A must expose live-surveillance state. WHALES DEEP 6h/24h/72h, net accumulation and CEX flows must be persisted and exposed when available. Unsupported claims must remain DATA_GAP.",
@@ -79,9 +79,9 @@
       }
     },
     "earlyEntry": {
-      "status": "PASS",
-      "generatedAt": "2026-12-17T02:47:22.142Z",
-      "cohortSize": 10,
+      "status": "PARTIAL",
+      "generatedAt": "2026-12-17T08:57:09.146Z",
+      "cohortSize": 11,
       "buyCandidateCount": 0,
       "earlyWatchCount": 0,
       "newOnchainSwapBuys": 0,
@@ -243,12 +243,12 @@
       }
     },
     "earlyEntry": {
-      "status": "PASS",
-      "generatedAt": "2026-12-17T02:47:22.142Z",
-      "ageMinutes": 205.4,
-      "cohortSize": 10,
+      "status": "PARTIAL",
+      "generatedAt": "2026-12-17T08:57:09.146Z",
+      "ageMinutes": 21.4,
+      "cohortSize": 11,
       "failedWallets": 0,
-      "txFailures": 0
+      "txFailures": 5
     }
   },
   "coverage": {
@@ -5335,7 +5335,7 @@
   "netAccumulation": {
     "schemaVersion": "1.1",
     "module": "whalesNetAccumulationLedger",
-    "generatedAt": "2026-12-17T06:12:47.241Z",
+    "generatedAt": "2026-12-17T09:18:33.028Z",
     "status": "PASS",
     "retentionDays": 30,
     "methodology": "Persistent deduplicated ledger of confirmed BUY/SELL classifications. Includes provider-confirmed trades plus high-confidence wallet-first on-chain swap classifications; raw TOKEN_FLOW remains excluded.",
@@ -5344,7 +5344,7 @@
       "base": "PASS",
       "arbitrum": "PASS",
       "solanaTradeFeed": "PASS",
-      "earlyEntryEngine": "PASS"
+      "earlyEntryEngine": "PARTIAL"
     },
     "eventCount": 156,
     "events": [
@@ -10821,14 +10821,14 @@
     "rule": "TOKEN_FLOW_CONTEXT_ONLY is never promoted to BUY/SELL without trade-level evidence. Net accumulation uses confirmed classifications only. CEX labels are context signals and never proof of sale/purchase."
   },
   "earlyEntry": {
-    "status": "PASS",
-    "generatedAt": "2026-12-17T02:47:22.142Z",
+    "status": "PARTIAL",
+    "generatedAt": "2026-12-17T08:57:09.146Z",
     "scheduleTargetMinutes": 5,
     "cohort": {
-      "total": 10,
+      "total": 11,
       "fixedTierA": 6,
       "discoveryTierA": 1,
-      "dynamicTierB": 3
+      "dynamicTierB": 4
     },
     "scan": {
       "newEventCount": 0,
@@ -10858,18 +10858,25 @@
       ],
       "providerStats": {
         "https://solana-rpc.publicnode.com": {
-          "calls": 10,
-          "successes": 10,
-          "failures": 0,
+          "calls": 21,
+          "successes": 11,
+          "failures": 10,
           "recoveredFallbacks": 0,
-          "lastError": null
+          "lastError": "getTransaction:{\"code\":-32015,\"message\":\"Transaction version (1) is not supported by the requesting client. Please try the request again with the following configuration parameter: \\\"maxSupportedTransactionVersion\\\": 1\"}"
+        },
+        "https://api.mainnet-beta.solana.com": {
+          "calls": 10,
+          "successes": 0,
+          "failures": 10,
+          "recoveredFallbacks": 0,
+          "lastError": "getTransaction:{\"code\":-32015,\"message\":\"Transaction version (1) is not supported by the requesting client. Please try the request again with the following configuration parameter: \\\"maxSupportedTransactionVersion\\\": 1\"}"
         }
       },
       "failedWallets": 0,
-      "txFailures": 0,
+      "txFailures": 5,
       "fallbackRecoveries": 0,
       "walletsPass": 10,
-      "walletsPartial": 0,
+      "walletsPartial": 1,
       "walletsError": 0
     },
     "dataGaps": [
