@@ -2,7 +2,7 @@
   "schemaVersion": "1.0",
   "module": "whalesEarlyEntryEngine",
   "version": "WHALES_EARLY_ENTRY_V1_2026-09-13",
-  "generatedAt": "2026-12-20T19:39:08.993Z",
+  "generatedAt": "2026-12-20T22:50:58.624Z",
   "runStatus": "PARTIAL",
   "purpose": "Wallet-first early-entry detection. Start from shark wallets, classify real on-chain swap direction, resolve the token/pair and only then use CABAL as secondary confirmation.",
   "executionPolicy": "SURVEILLANCE_ONLY_NO_AUTO_TRADE",
@@ -77,7 +77,7 @@
         "tier": "TIER_A",
         "alphaScore": 88.97,
         "winRate": 0.6071,
-        "ageDays": 21.15
+        "ageDays": 21.29
       },
       {
         "label": "EARLY-B-2vbcUt",
@@ -86,7 +86,7 @@
         "tier": "TIER_B",
         "alphaScore": 84.26,
         "winRate": 0.5862,
-        "ageDays": 3.05
+        "ageDays": 3.18
       },
       {
         "label": "EARLY-B-6Yux4B",
@@ -95,7 +95,7 @@
         "tier": "TIER_B",
         "alphaScore": 84.06,
         "winRate": 0.9375,
-        "ageDays": 0.05
+        "ageDays": 0.01
       },
       {
         "label": "EARLY-B-D4yNbz",
@@ -104,7 +104,7 @@
         "tier": "TIER_B",
         "alphaScore": 83.63,
         "winRate": 0.7333,
-        "ageDays": 0.12
+        "ageDays": 0.25
       },
       {
         "label": "EARLY-B-3QKRuh",
@@ -113,7 +113,7 @@
         "tier": "TIER_B",
         "alphaScore": 83.35,
         "winRate": 0.5625,
-        "ageDays": 0.43
+        "ageDays": 0.56
       },
       {
         "label": "EARLY-B-ADi1t2",
@@ -122,7 +122,7 @@
         "tier": "TIER_B",
         "alphaScore": 80.71,
         "winRate": 0.7619,
-        "ageDays": 0.86
+        "ageDays": 1
       }
     ]
   },
@@ -134,8 +134,8 @@
     ],
     "providerStats": {
       "https://solana-rpc.publicnode.com": {
-        "calls": 16,
-        "successes": 14,
+        "calls": 22,
+        "successes": 20,
         "failures": 2,
         "recoveredFallbacks": 0,
         "lastError": "getTransaction:{\"code\":-32015,\"message\":\"Transaction version (1) is not supported by the requesting client. Please try the request again with the following configuration parameter: \\\"maxSupportedTransactionVersion\\\": 1\"}"
@@ -156,11 +156,11 @@
     "walletsError": 0
   },
   "scan": {
-    "newEventCount": 2,
-    "newOnchainSwapBuys": 2,
+    "newEventCount": 6,
+    "newOnchainSwapBuys": 3,
     "newOnchainSwapSells": 0,
-    "newContextOnly": 0,
-    "retainedEventCount": 15,
+    "newContextOnly": 3,
+    "retainedEventCount": 21,
     "activeMintCount6h": 5,
     "signalCount": 5,
     "buyCandidateCount": 0,
@@ -273,7 +273,7 @@
       "discoveryTier": "TIER_A",
       "alphaScore": 88.97,
       "winRate": 0.6071,
-      "ageDays": 21.15,
+      "ageDays": 21.29,
       "status": "PASS",
       "rpcProvider": "https://solana-rpc.publicnode.com",
       "signaturesSeen": 0,
@@ -287,7 +287,7 @@
       "discoveryTier": "TIER_B",
       "alphaScore": 84.26,
       "winRate": 0.5862,
-      "ageDays": 3.05,
+      "ageDays": 3.18,
       "status": "PASS",
       "rpcProvider": "https://solana-rpc.publicnode.com",
       "signaturesSeen": 0,
@@ -301,12 +301,12 @@
       "discoveryTier": "TIER_B",
       "alphaScore": 84.06,
       "winRate": 0.9375,
-      "ageDays": 0.05,
+      "ageDays": 0.01,
       "status": "PASS",
       "rpcProvider": "https://solana-rpc.publicnode.com",
-      "signaturesSeen": 2,
-      "newSignatures": 2,
-      "classifiedEvents": 2
+      "signaturesSeen": 13,
+      "newSignatures": 8,
+      "classifiedEvents": 6
     },
     {
       "label": "EARLY-B-D4yNbz",
@@ -315,7 +315,7 @@
       "discoveryTier": "TIER_B",
       "alphaScore": 83.63,
       "winRate": 0.7333,
-      "ageDays": 0.12,
+      "ageDays": 0.25,
       "status": "PASS",
       "rpcProvider": "https://solana-rpc.publicnode.com",
       "signaturesSeen": 0,
@@ -329,7 +329,7 @@
       "discoveryTier": "TIER_B",
       "alphaScore": 83.35,
       "winRate": 0.5625,
-      "ageDays": 0.43,
+      "ageDays": 0.56,
       "status": "PASS",
       "rpcProvider": "https://solana-rpc.publicnode.com",
       "signaturesSeen": 0,
@@ -343,7 +343,7 @@
       "discoveryTier": "TIER_B",
       "alphaScore": 80.71,
       "winRate": 0.7619,
-      "ageDays": 0.86,
+      "ageDays": 1,
       "status": "PASS",
       "rpcProvider": "https://solana-rpc.publicnode.com",
       "signaturesSeen": 0,
@@ -364,20 +364,52 @@
       "alphaScore": 84.06,
       "winRate": 0.9375,
       "walletWeight": 0.72,
-      "mint": "Dzxb8rVy64ShsETpqg2JctEQXyd7kgdv54NFxpGETCH",
-      "tokenAmount": 7499814.47579,
+      "mint": "EsZQp1iBZu5rTp2yHfRwd5vLhh4tc6jJWfcZrihzETCH",
+      "tokenAmount": 2824243.591951,
       "quoteAsset": "SOL",
-      "quoteAmount": 0.00227235,
-      "signature": "44Q8LmeErsgYabzkSSjNmimAxTQLcHK6DoyXi8RKhjH8qLtVuifWBtf3HmqFuR7wZMGzAWfkDcoMhVtw3ao33mwf",
-      "blockTime": 1797795469,
-      "eventTime": "2026-12-20T19:37:49.000Z",
+      "quoteAmount": 0.25012833,
+      "signature": "5bKqEdjZnTWEqLnrQod7stD8mMLqKMvBug7DaVXNYvoqTk9wkNS1v55ectXR1AfjamPwbQoDfRUzbJqoY7wNBja6",
+      "blockTime": 1797806866,
+      "eventTime": "2026-12-20T22:47:46.000Z",
       "firstTouch": true,
-      "firstBuyAtForWalletToken": "2026-12-20T19:37:49.000Z",
+      "firstBuyAtForWalletToken": "2026-12-20T22:47:46.000Z",
       "rpcProvider": "https://solana-rpc.publicnode.com",
-      "priceUsdAtDetection": 0.000004235,
-      "symbolAtDetection": "BEL",
+      "priceUsdAtDetection": 0.000004688,
+      "symbolAtDetection": "LIFE",
       "liquidityUsdAtDetection": null,
-      "marketCapUsdAtDetection": 4235.43
+      "marketCapUsdAtDetection": 4688.99
+    },
+    {
+      "chain": "solana",
+      "action": "CONTEXT",
+      "classification": "TOKEN_FLOW_CONTEXT_ONLY",
+      "confidence": 0,
+      "walletLabel": "EARLY-B-6Yux4B",
+      "wallet": "6Yux4BAanFhwnvEH1eyoyws9mjFZpaHGsbp9WNcKCrW4",
+      "walletSource": "DISCOVERY_TIER_B_DYNAMIC",
+      "walletTier": "TIER_B",
+      "alphaScore": 84.06,
+      "winRate": 0.9375,
+      "walletWeight": 0.72,
+      "mint": null,
+      "tokenAmount": null,
+      "tokenFlows": [
+        {
+          "mint": "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh",
+          "delta": 0.00049175
+        },
+        {
+          "mint": "8b1Wn8pKNkDCUx5rnMEg4yzX56KnWTBFnbjThaQoETCH",
+          "delta": -7499715.465753
+        }
+      ],
+      "quoteAsset": null,
+      "quoteAmount": null,
+      "signature": "2dk3X7mDFkrA6JLHgq81KYhggGfc5gEiVsdR9qVUSLhgYxmWUXtRZoTpye72BS7JQ22pXFyb7ggwbEBvePSqa6M7",
+      "blockTime": 1797806606,
+      "eventTime": "2026-12-20T22:43:26.000Z",
+      "firstTouch": false,
+      "rpcProvider": "https://solana-rpc.publicnode.com"
     },
     {
       "chain": "solana",
@@ -391,23 +423,291 @@
       "alphaScore": 84.06,
       "winRate": 0.9375,
       "walletWeight": 0.72,
-      "mint": "DzgDW2yKoKtvprogmnKDAJ3VRZeFTrG2MrEdBzSvETCH",
-      "tokenAmount": 7875285.392141,
+      "mint": "8b1Wn8pKNkDCUx5rnMEg4yzX56KnWTBFnbjThaQoETCH",
+      "tokenAmount": 7499715.465753,
       "quoteAsset": "SOL",
       "quoteAmount": 0.00227235,
-      "signature": "WoEsBJ5Y6Q41RZvwTiAoGxSQS8NnJCGQpvKgjGBGcwJjA4KeTKvVAqjVgvsHLgjeLzUyTwzAA9GU2XkBv46EtsE",
-      "blockTime": 1797795435,
-      "eventTime": "2026-12-20T19:37:15.000Z",
+      "signature": "3BvCA9BmCLYDzHJLCuGrwcPPsv2n2zM6g55VyN7UgxJDxhGRXw1eudHc5W3dt5QKfKTLWWbdpDpuse4GWNoNFJ8D",
+      "blockTime": 1797806448,
+      "eventTime": "2026-12-20T22:40:48.000Z",
       "firstTouch": true,
-      "firstBuyAtForWalletToken": "2026-12-20T19:37:15.000Z",
+      "firstBuyAtForWalletToken": "2026-12-20T22:40:48.000Z",
       "rpcProvider": "https://solana-rpc.publicnode.com",
-      "priceUsdAtDetection": 0.000003834,
-      "symbolAtDetection": "BEL",
+      "priceUsdAtDetection": 0.000003062,
+      "symbolAtDetection": "SCHROPEPE",
       "liquidityUsdAtDetection": null,
-      "marketCapUsdAtDetection": 3834.35
+      "marketCapUsdAtDetection": 3062.01
+    },
+    {
+      "chain": "solana",
+      "action": "CONTEXT",
+      "classification": "TOKEN_FLOW_CONTEXT_ONLY",
+      "confidence": 0,
+      "walletLabel": "EARLY-B-6Yux4B",
+      "wallet": "6Yux4BAanFhwnvEH1eyoyws9mjFZpaHGsbp9WNcKCrW4",
+      "walletSource": "DISCOVERY_TIER_B_DYNAMIC",
+      "walletTier": "TIER_B",
+      "alphaScore": 84.06,
+      "winRate": 0.9375,
+      "walletWeight": 0.72,
+      "mint": null,
+      "tokenAmount": null,
+      "tokenFlows": [
+        {
+          "mint": "FLntKHQ9dyNKPNG8YaBaFmpQbvP9ZsUz346GXdHpETCH",
+          "delta": -7499789.818493
+        },
+        {
+          "mint": "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh",
+          "delta": 0.00048699
+        }
+      ],
+      "quoteAsset": null,
+      "quoteAmount": null,
+      "signature": "5TEqFWKGhqdNaTLSEj8oyj2J9dtLyhrDTpSD9VxHFB4sBdWQkyaYmEG2XZxocGBLCjHbGKU91uVzynkQ5cn28MhZ",
+      "blockTime": 1797806190,
+      "eventTime": "2026-12-20T22:36:30.000Z",
+      "firstTouch": false,
+      "rpcProvider": "https://solana-rpc.publicnode.com"
+    },
+    {
+      "chain": "solana",
+      "action": "CONTEXT",
+      "classification": "TOKEN_FLOW_CONTEXT_ONLY",
+      "confidence": 0,
+      "walletLabel": "EARLY-B-6Yux4B",
+      "wallet": "6Yux4BAanFhwnvEH1eyoyws9mjFZpaHGsbp9WNcKCrW4",
+      "walletSource": "DISCOVERY_TIER_B_DYNAMIC",
+      "walletTier": "TIER_B",
+      "alphaScore": 84.06,
+      "winRate": 0.9375,
+      "walletWeight": 0.72,
+      "mint": null,
+      "tokenAmount": null,
+      "tokenFlows": [
+        {
+          "mint": "FJVBX9PmbLXHLKT4bgRwNaddBxCYHu3jce2MFVkwETCH",
+          "delta": -7499702.220388
+        },
+        {
+          "mint": "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh",
+          "delta": 0.00049221
+        }
+      ],
+      "quoteAsset": null,
+      "quoteAmount": null,
+      "signature": "5vXUAvRwxp429ERsLjKoUTxvHBtqoLbGt5Nr8w6feSVnccEi9XnwMwSWrbB27LcGW25F5Qd8WGYLp989FHC71vFe",
+      "blockTime": 1797806069,
+      "eventTime": "2026-12-20T22:34:29.000Z",
+      "firstTouch": false,
+      "rpcProvider": "https://solana-rpc.publicnode.com"
+    },
+    {
+      "chain": "solana",
+      "action": "BUY",
+      "classification": "ONCHAIN_SWAP_BUY",
+      "confidence": 0.9,
+      "walletLabel": "EARLY-B-6Yux4B",
+      "wallet": "6Yux4BAanFhwnvEH1eyoyws9mjFZpaHGsbp9WNcKCrW4",
+      "walletSource": "DISCOVERY_TIER_B_DYNAMIC",
+      "walletTier": "TIER_B",
+      "alphaScore": 84.06,
+      "winRate": 0.9375,
+      "walletWeight": 0.72,
+      "mint": "FLntKHQ9dyNKPNG8YaBaFmpQbvP9ZsUz346GXdHpETCH",
+      "tokenAmount": 7499789.818493,
+      "quoteAsset": "SOL",
+      "quoteAmount": 0.00227235,
+      "signature": "2PrUM1faneD5UH9WB2whSDL6ZLRXchWbnufPTh2jY9NE6gxGcH6PhDJfk6FLb5tygho46Xv51Lqyhi4kZiPN8eif",
+      "blockTime": 1797806064,
+      "eventTime": "2026-12-20T22:34:24.000Z",
+      "firstTouch": true,
+      "firstBuyAtForWalletToken": "2026-12-20T22:34:24.000Z",
+      "rpcProvider": "https://solana-rpc.publicnode.com",
+      "priceUsdAtDetection": 0.000003028,
+      "symbolAtDetection": "SDC",
+      "liquidityUsdAtDetection": null,
+      "marketCapUsdAtDetection": 3028.68
     }
   ],
   "events": [
+    {
+      "chain": "solana",
+      "action": "BUY",
+      "classification": "ONCHAIN_SWAP_BUY",
+      "confidence": 0.9,
+      "walletLabel": "EARLY-B-6Yux4B",
+      "wallet": "6Yux4BAanFhwnvEH1eyoyws9mjFZpaHGsbp9WNcKCrW4",
+      "walletSource": "DISCOVERY_TIER_B_DYNAMIC",
+      "walletTier": "TIER_B",
+      "alphaScore": 84.06,
+      "winRate": 0.9375,
+      "walletWeight": 0.72,
+      "mint": "EsZQp1iBZu5rTp2yHfRwd5vLhh4tc6jJWfcZrihzETCH",
+      "tokenAmount": 2824243.591951,
+      "quoteAsset": "SOL",
+      "quoteAmount": 0.25012833,
+      "signature": "5bKqEdjZnTWEqLnrQod7stD8mMLqKMvBug7DaVXNYvoqTk9wkNS1v55ectXR1AfjamPwbQoDfRUzbJqoY7wNBja6",
+      "blockTime": 1797806866,
+      "eventTime": "2026-12-20T22:47:46.000Z",
+      "firstTouch": true,
+      "firstBuyAtForWalletToken": "2026-12-20T22:47:46.000Z",
+      "rpcProvider": "https://solana-rpc.publicnode.com",
+      "priceUsdAtDetection": 0.000004688,
+      "symbolAtDetection": "LIFE",
+      "liquidityUsdAtDetection": null,
+      "marketCapUsdAtDetection": 4688.99
+    },
+    {
+      "chain": "solana",
+      "action": "CONTEXT",
+      "classification": "TOKEN_FLOW_CONTEXT_ONLY",
+      "confidence": 0,
+      "walletLabel": "EARLY-B-6Yux4B",
+      "wallet": "6Yux4BAanFhwnvEH1eyoyws9mjFZpaHGsbp9WNcKCrW4",
+      "walletSource": "DISCOVERY_TIER_B_DYNAMIC",
+      "walletTier": "TIER_B",
+      "alphaScore": 84.06,
+      "winRate": 0.9375,
+      "walletWeight": 0.72,
+      "mint": null,
+      "tokenAmount": null,
+      "tokenFlows": [
+        {
+          "mint": "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh",
+          "delta": 0.00049175
+        },
+        {
+          "mint": "8b1Wn8pKNkDCUx5rnMEg4yzX56KnWTBFnbjThaQoETCH",
+          "delta": -7499715.465753
+        }
+      ],
+      "quoteAsset": null,
+      "quoteAmount": null,
+      "signature": "2dk3X7mDFkrA6JLHgq81KYhggGfc5gEiVsdR9qVUSLhgYxmWUXtRZoTpye72BS7JQ22pXFyb7ggwbEBvePSqa6M7",
+      "blockTime": 1797806606,
+      "eventTime": "2026-12-20T22:43:26.000Z",
+      "firstTouch": false,
+      "rpcProvider": "https://solana-rpc.publicnode.com"
+    },
+    {
+      "chain": "solana",
+      "action": "BUY",
+      "classification": "ONCHAIN_SWAP_BUY",
+      "confidence": 0.9,
+      "walletLabel": "EARLY-B-6Yux4B",
+      "wallet": "6Yux4BAanFhwnvEH1eyoyws9mjFZpaHGsbp9WNcKCrW4",
+      "walletSource": "DISCOVERY_TIER_B_DYNAMIC",
+      "walletTier": "TIER_B",
+      "alphaScore": 84.06,
+      "winRate": 0.9375,
+      "walletWeight": 0.72,
+      "mint": "8b1Wn8pKNkDCUx5rnMEg4yzX56KnWTBFnbjThaQoETCH",
+      "tokenAmount": 7499715.465753,
+      "quoteAsset": "SOL",
+      "quoteAmount": 0.00227235,
+      "signature": "3BvCA9BmCLYDzHJLCuGrwcPPsv2n2zM6g55VyN7UgxJDxhGRXw1eudHc5W3dt5QKfKTLWWbdpDpuse4GWNoNFJ8D",
+      "blockTime": 1797806448,
+      "eventTime": "2026-12-20T22:40:48.000Z",
+      "firstTouch": true,
+      "firstBuyAtForWalletToken": "2026-12-20T22:40:48.000Z",
+      "rpcProvider": "https://solana-rpc.publicnode.com",
+      "priceUsdAtDetection": 0.000003062,
+      "symbolAtDetection": "SCHROPEPE",
+      "liquidityUsdAtDetection": null,
+      "marketCapUsdAtDetection": 3062.01
+    },
+    {
+      "chain": "solana",
+      "action": "CONTEXT",
+      "classification": "TOKEN_FLOW_CONTEXT_ONLY",
+      "confidence": 0,
+      "walletLabel": "EARLY-B-6Yux4B",
+      "wallet": "6Yux4BAanFhwnvEH1eyoyws9mjFZpaHGsbp9WNcKCrW4",
+      "walletSource": "DISCOVERY_TIER_B_DYNAMIC",
+      "walletTier": "TIER_B",
+      "alphaScore": 84.06,
+      "winRate": 0.9375,
+      "walletWeight": 0.72,
+      "mint": null,
+      "tokenAmount": null,
+      "tokenFlows": [
+        {
+          "mint": "FLntKHQ9dyNKPNG8YaBaFmpQbvP9ZsUz346GXdHpETCH",
+          "delta": -7499789.818493
+        },
+        {
+          "mint": "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh",
+          "delta": 0.00048699
+        }
+      ],
+      "quoteAsset": null,
+      "quoteAmount": null,
+      "signature": "5TEqFWKGhqdNaTLSEj8oyj2J9dtLyhrDTpSD9VxHFB4sBdWQkyaYmEG2XZxocGBLCjHbGKU91uVzynkQ5cn28MhZ",
+      "blockTime": 1797806190,
+      "eventTime": "2026-12-20T22:36:30.000Z",
+      "firstTouch": false,
+      "rpcProvider": "https://solana-rpc.publicnode.com"
+    },
+    {
+      "chain": "solana",
+      "action": "CONTEXT",
+      "classification": "TOKEN_FLOW_CONTEXT_ONLY",
+      "confidence": 0,
+      "walletLabel": "EARLY-B-6Yux4B",
+      "wallet": "6Yux4BAanFhwnvEH1eyoyws9mjFZpaHGsbp9WNcKCrW4",
+      "walletSource": "DISCOVERY_TIER_B_DYNAMIC",
+      "walletTier": "TIER_B",
+      "alphaScore": 84.06,
+      "winRate": 0.9375,
+      "walletWeight": 0.72,
+      "mint": null,
+      "tokenAmount": null,
+      "tokenFlows": [
+        {
+          "mint": "FJVBX9PmbLXHLKT4bgRwNaddBxCYHu3jce2MFVkwETCH",
+          "delta": -7499702.220388
+        },
+        {
+          "mint": "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh",
+          "delta": 0.00049221
+        }
+      ],
+      "quoteAsset": null,
+      "quoteAmount": null,
+      "signature": "5vXUAvRwxp429ERsLjKoUTxvHBtqoLbGt5Nr8w6feSVnccEi9XnwMwSWrbB27LcGW25F5Qd8WGYLp989FHC71vFe",
+      "blockTime": 1797806069,
+      "eventTime": "2026-12-20T22:34:29.000Z",
+      "firstTouch": false,
+      "rpcProvider": "https://solana-rpc.publicnode.com"
+    },
+    {
+      "chain": "solana",
+      "action": "BUY",
+      "classification": "ONCHAIN_SWAP_BUY",
+      "confidence": 0.9,
+      "walletLabel": "EARLY-B-6Yux4B",
+      "wallet": "6Yux4BAanFhwnvEH1eyoyws9mjFZpaHGsbp9WNcKCrW4",
+      "walletSource": "DISCOVERY_TIER_B_DYNAMIC",
+      "walletTier": "TIER_B",
+      "alphaScore": 84.06,
+      "winRate": 0.9375,
+      "walletWeight": 0.72,
+      "mint": "FLntKHQ9dyNKPNG8YaBaFmpQbvP9ZsUz346GXdHpETCH",
+      "tokenAmount": 7499789.818493,
+      "quoteAsset": "SOL",
+      "quoteAmount": 0.00227235,
+      "signature": "2PrUM1faneD5UH9WB2whSDL6ZLRXchWbnufPTh2jY9NE6gxGcH6PhDJfk6FLb5tygho46Xv51Lqyhi4kZiPN8eif",
+      "blockTime": 1797806064,
+      "eventTime": "2026-12-20T22:34:24.000Z",
+      "firstTouch": true,
+      "firstBuyAtForWalletToken": "2026-12-20T22:34:24.000Z",
+      "rpcProvider": "https://solana-rpc.publicnode.com",
+      "priceUsdAtDetection": 0.000003028,
+      "symbolAtDetection": "SDC",
+      "liquidityUsdAtDetection": null,
+      "marketCapUsdAtDetection": 3028.68
+    },
     {
       "chain": "solana",
       "action": "BUY",
@@ -834,6 +1134,309 @@
       "status": "MICRO_PROBE_CONTEXT_ONLY",
       "action": "IGNORE_FOR_ACTIONABLE_SIGNAL",
       "reason": "Detected buy is only a micro probe. Orders below 1 SOL / $100 are not treated as whale/shark evidence.",
+      "mint": "EsZQp1iBZu5rTp2yHfRwd5vLhh4tc6jJWfcZrihzETCH",
+      "symbol": "LIFE",
+      "name": "Life Pets",
+      "pair": "LIFE/SOL or LIFE/USDC (DEX-dependent)",
+      "dex": "pumpfun",
+      "pairAddress": "2yYmR4iqUkRT6dUada5cPx9wt2r8z7dLFrYcL6xxL39D",
+      "pairUrl": "https://dexscreener.com/solana/2yymr4iqukrt6duada5cpx9wt2r8z7dlfrycl6xxl39d",
+      "priceUsd": 0.000004688,
+      "liquidityUsd": null,
+      "marketCapUsd": 4688.99,
+      "fdvUsd": 4688.99,
+      "volume24hUsd": 34490.28,
+      "priceChange5mPct": -39.62,
+      "priceChange1hPct": -62.15,
+      "priceChange6hPct": 7.82,
+      "priceChange24hPct": 7.82,
+      "pairCreatedAt": "2026-12-20T21:47:51.000Z",
+      "buyCount": 1,
+      "sellCount": 0,
+      "tokenBought": 2824243.591951,
+      "tokenSold": 0,
+      "netTokenFlow": 2824243.591951,
+      "uniqueBuyWalletCount": 1,
+      "uniqueSellWalletCount": 0,
+      "uniqueBuyWallets": [
+        "6Yux4BAanFhwnvEH1eyoyws9mjFZpaHGsbp9WNcKCrW4"
+      ],
+      "uniqueSellWallets": [],
+      "flatRoundTripWallets": [],
+      "netAccumulatingWalletCount": 1,
+      "tierAPriorityBuyCount": 0,
+      "firstTouchBuyCount": 1,
+      "avgConfidence": 0.9,
+      "whaleScore": 0.72,
+      "firstBuyAt": "2026-12-20T22:47:46.000Z",
+      "latestBuyAt": "2026-12-20T22:47:46.000Z",
+      "minutesSinceFirstBuy": 3.2,
+      "noChase": false,
+      "liquidityHealthy": false,
+      "marketCapHealthy": true,
+      "marketHealthy": false,
+      "cabal": null,
+      "cabalValidatedForEntry": false,
+      "buyEvidence": [
+        {
+          "walletLabel": "EARLY-B-6Yux4B",
+          "wallet": "6Yux4BAanFhwnvEH1eyoyws9mjFZpaHGsbp9WNcKCrW4",
+          "walletSource": "DISCOVERY_TIER_B_DYNAMIC",
+          "walletTier": "TIER_B",
+          "alphaScore": 84.06,
+          "firstTouch": true,
+          "confidence": 0.9,
+          "quoteAsset": "SOL",
+          "quoteAmount": 0.25012833,
+          "tokenAmount": 2824243.591951,
+          "signature": "5bKqEdjZnTWEqLnrQod7stD8mMLqKMvBug7DaVXNYvoqTk9wkNS1v55ectXR1AfjamPwbQoDfRUzbJqoY7wNBja6",
+          "eventTime": "2026-12-20T22:47:46.000Z"
+        }
+      ],
+      "sellEvidence": [],
+      "dataQuality": "PASS",
+      "positionSizing": {
+        "ruleVersion": "SHARK_SIZE_FILTER_V1_2026-09-13",
+        "strongestTier": "MICRO_PROBE",
+        "meaningfulWalletCount": 0,
+        "priorityMeaningfulWalletCount": 0,
+        "minActionable": {
+          "sol": 5,
+          "stableUsd": 500
+        },
+        "strongConviction": {
+          "sol": 10,
+          "stableUsd": 1000
+        },
+        "minRetentionRatio": 0.5,
+        "perWallet": [
+          {
+            "wallet": "6Yux4BAanFhwnvEH1eyoyws9mjFZpaHGsbp9WNcKCrW4",
+            "walletLabel": "EARLY-B-6Yux4B",
+            "walletTier": "TIER_B",
+            "walletSource": "DISCOVERY_TIER_B_DYNAMIC",
+            "quoteSizing": {
+              "tier": "MICRO_PROBE",
+              "sol": 0.250128,
+              "stableUsd": 0,
+              "byAsset": {
+                "SOL": 0.250128
+              }
+            },
+            "retentionRatio": 1,
+            "meaningful": false
+          }
+        ]
+      },
+      "preSizeFilterStatus": "WHALE_DISCOVERY_LOW_LIQUIDITY",
+      "preSizeFilterAction": "WATCH_RISK_REJECT"
+    },
+    {
+      "status": "MICRO_PROBE_CONTEXT_ONLY",
+      "action": "IGNORE_FOR_ACTIONABLE_SIGNAL",
+      "reason": "Detected buy is only a micro probe. Orders below 1 SOL / $100 are not treated as whale/shark evidence.",
+      "mint": "8b1Wn8pKNkDCUx5rnMEg4yzX56KnWTBFnbjThaQoETCH",
+      "symbol": "SCHROPEPE",
+      "name": "Schroedinger pepe",
+      "pair": "SCHROPEPE/SOL or SCHROPEPE/USDC (DEX-dependent)",
+      "dex": "pumpfun",
+      "pairAddress": "FeZwdBwCDERxthKvEuPofUNz6Q7cQVoR9V8h166FBt4T",
+      "pairUrl": "https://dexscreener.com/solana/fezwdbwcderxthkveupofunz6q7cqvor9v8h166fbt4t",
+      "priceUsd": 0.000003062,
+      "liquidityUsd": null,
+      "marketCapUsd": 3062.01,
+      "fdvUsd": 3062.01,
+      "volume24hUsd": 2474.17,
+      "priceChange5mPct": null,
+      "priceChange1hPct": -14.18,
+      "priceChange6hPct": -14.18,
+      "priceChange24hPct": -14.18,
+      "pairCreatedAt": "2026-12-20T22:40:40.000Z",
+      "buyCount": 1,
+      "sellCount": 0,
+      "tokenBought": 7499715.465753,
+      "tokenSold": 0,
+      "netTokenFlow": 7499715.465753,
+      "uniqueBuyWalletCount": 1,
+      "uniqueSellWalletCount": 0,
+      "uniqueBuyWallets": [
+        "6Yux4BAanFhwnvEH1eyoyws9mjFZpaHGsbp9WNcKCrW4"
+      ],
+      "uniqueSellWallets": [],
+      "flatRoundTripWallets": [],
+      "netAccumulatingWalletCount": 1,
+      "tierAPriorityBuyCount": 0,
+      "firstTouchBuyCount": 1,
+      "avgConfidence": 0.9,
+      "whaleScore": 0.72,
+      "firstBuyAt": "2026-12-20T22:40:48.000Z",
+      "latestBuyAt": "2026-12-20T22:40:48.000Z",
+      "minutesSinceFirstBuy": 10.2,
+      "noChase": false,
+      "liquidityHealthy": false,
+      "marketCapHealthy": true,
+      "marketHealthy": false,
+      "cabal": null,
+      "cabalValidatedForEntry": false,
+      "buyEvidence": [
+        {
+          "walletLabel": "EARLY-B-6Yux4B",
+          "wallet": "6Yux4BAanFhwnvEH1eyoyws9mjFZpaHGsbp9WNcKCrW4",
+          "walletSource": "DISCOVERY_TIER_B_DYNAMIC",
+          "walletTier": "TIER_B",
+          "alphaScore": 84.06,
+          "firstTouch": true,
+          "confidence": 0.9,
+          "quoteAsset": "SOL",
+          "quoteAmount": 0.00227235,
+          "tokenAmount": 7499715.465753,
+          "signature": "3BvCA9BmCLYDzHJLCuGrwcPPsv2n2zM6g55VyN7UgxJDxhGRXw1eudHc5W3dt5QKfKTLWWbdpDpuse4GWNoNFJ8D",
+          "eventTime": "2026-12-20T22:40:48.000Z"
+        }
+      ],
+      "sellEvidence": [],
+      "dataQuality": "PASS",
+      "positionSizing": {
+        "ruleVersion": "SHARK_SIZE_FILTER_V1_2026-09-13",
+        "strongestTier": "MICRO_PROBE",
+        "meaningfulWalletCount": 0,
+        "priorityMeaningfulWalletCount": 0,
+        "minActionable": {
+          "sol": 5,
+          "stableUsd": 500
+        },
+        "strongConviction": {
+          "sol": 10,
+          "stableUsd": 1000
+        },
+        "minRetentionRatio": 0.5,
+        "perWallet": [
+          {
+            "wallet": "6Yux4BAanFhwnvEH1eyoyws9mjFZpaHGsbp9WNcKCrW4",
+            "walletLabel": "EARLY-B-6Yux4B",
+            "walletTier": "TIER_B",
+            "walletSource": "DISCOVERY_TIER_B_DYNAMIC",
+            "quoteSizing": {
+              "tier": "MICRO_PROBE",
+              "sol": 0.002272,
+              "stableUsd": 0,
+              "byAsset": {
+                "SOL": 0.002272
+              }
+            },
+            "retentionRatio": 1,
+            "meaningful": false
+          }
+        ]
+      },
+      "preSizeFilterStatus": "WHALE_DISCOVERY_LOW_LIQUIDITY",
+      "preSizeFilterAction": "WATCH_RISK_REJECT"
+    },
+    {
+      "status": "MICRO_PROBE_CONTEXT_ONLY",
+      "action": "IGNORE_FOR_ACTIONABLE_SIGNAL",
+      "reason": "Detected buy is only a micro probe. Orders below 1 SOL / $100 are not treated as whale/shark evidence.",
+      "mint": "FLntKHQ9dyNKPNG8YaBaFmpQbvP9ZsUz346GXdHpETCH",
+      "symbol": "SDC",
+      "name": "SolidCoin",
+      "pair": "SDC/SOL or SDC/USDC (DEX-dependent)",
+      "dex": "pumpfun",
+      "pairAddress": "HCkwWKjBZG1ee53aZpBckPtbQZtvgGhWYtUWW8oYZs46",
+      "pairUrl": "https://dexscreener.com/solana/hckwwkjbzg1ee53azpbckptbqztvgghwytuww8oyzs46",
+      "priceUsd": 0.000003028,
+      "liquidityUsd": null,
+      "marketCapUsd": 3028.68,
+      "fdvUsd": 3028.68,
+      "volume24hUsd": 855.2,
+      "priceChange5mPct": null,
+      "priceChange1hPct": -15.65,
+      "priceChange6hPct": -15.65,
+      "priceChange24hPct": -15.65,
+      "pairCreatedAt": "2026-12-20T22:34:09.000Z",
+      "buyCount": 1,
+      "sellCount": 0,
+      "tokenBought": 7499789.818493,
+      "tokenSold": 0,
+      "netTokenFlow": 7499789.818493,
+      "uniqueBuyWalletCount": 1,
+      "uniqueSellWalletCount": 0,
+      "uniqueBuyWallets": [
+        "6Yux4BAanFhwnvEH1eyoyws9mjFZpaHGsbp9WNcKCrW4"
+      ],
+      "uniqueSellWallets": [],
+      "flatRoundTripWallets": [],
+      "netAccumulatingWalletCount": 1,
+      "tierAPriorityBuyCount": 0,
+      "firstTouchBuyCount": 1,
+      "avgConfidence": 0.9,
+      "whaleScore": 0.72,
+      "firstBuyAt": "2026-12-20T22:34:24.000Z",
+      "latestBuyAt": "2026-12-20T22:34:24.000Z",
+      "minutesSinceFirstBuy": 16.6,
+      "noChase": false,
+      "liquidityHealthy": false,
+      "marketCapHealthy": true,
+      "marketHealthy": false,
+      "cabal": null,
+      "cabalValidatedForEntry": false,
+      "buyEvidence": [
+        {
+          "walletLabel": "EARLY-B-6Yux4B",
+          "wallet": "6Yux4BAanFhwnvEH1eyoyws9mjFZpaHGsbp9WNcKCrW4",
+          "walletSource": "DISCOVERY_TIER_B_DYNAMIC",
+          "walletTier": "TIER_B",
+          "alphaScore": 84.06,
+          "firstTouch": true,
+          "confidence": 0.9,
+          "quoteAsset": "SOL",
+          "quoteAmount": 0.00227235,
+          "tokenAmount": 7499789.818493,
+          "signature": "2PrUM1faneD5UH9WB2whSDL6ZLRXchWbnufPTh2jY9NE6gxGcH6PhDJfk6FLb5tygho46Xv51Lqyhi4kZiPN8eif",
+          "eventTime": "2026-12-20T22:34:24.000Z"
+        }
+      ],
+      "sellEvidence": [],
+      "dataQuality": "PASS",
+      "positionSizing": {
+        "ruleVersion": "SHARK_SIZE_FILTER_V1_2026-09-13",
+        "strongestTier": "MICRO_PROBE",
+        "meaningfulWalletCount": 0,
+        "priorityMeaningfulWalletCount": 0,
+        "minActionable": {
+          "sol": 5,
+          "stableUsd": 500
+        },
+        "strongConviction": {
+          "sol": 10,
+          "stableUsd": 1000
+        },
+        "minRetentionRatio": 0.5,
+        "perWallet": [
+          {
+            "wallet": "6Yux4BAanFhwnvEH1eyoyws9mjFZpaHGsbp9WNcKCrW4",
+            "walletLabel": "EARLY-B-6Yux4B",
+            "walletTier": "TIER_B",
+            "walletSource": "DISCOVERY_TIER_B_DYNAMIC",
+            "quoteSizing": {
+              "tier": "MICRO_PROBE",
+              "sol": 0.002272,
+              "stableUsd": 0,
+              "byAsset": {
+                "SOL": 0.002272
+              }
+            },
+            "retentionRatio": 1,
+            "meaningful": false
+          }
+        ]
+      },
+      "preSizeFilterStatus": "WHALE_DISCOVERY_LOW_LIQUIDITY",
+      "preSizeFilterAction": "WATCH_RISK_REJECT"
+    },
+    {
+      "status": "MICRO_PROBE_CONTEXT_ONLY",
+      "action": "IGNORE_FOR_ACTIONABLE_SIGNAL",
+      "reason": "Detected buy is only a micro probe. Orders below 1 SOL / $100 are not treated as whale/shark evidence.",
       "mint": "Dzxb8rVy64ShsETpqg2JctEQXyd7kgdv54NFxpGETCH",
       "symbol": "BEL",
       "name": "Bellscoin",
@@ -841,15 +1444,15 @@
       "dex": "pumpfun",
       "pairAddress": "J1wgoMpM5jhNUSUYfqxzazJvXu8LSLo6w9QRqzirNvqj",
       "pairUrl": "https://dexscreener.com/solana/j1wgompm5jhnusuyfqxzazjvxu8lslo6w9qrqzirnvqj",
-      "priceUsd": 0.000004235,
+      "priceUsd": 0.00000308,
       "liquidityUsd": null,
-      "marketCapUsd": 4235.43,
-      "fdvUsd": 4235.43,
-      "volume24hUsd": 2099.38,
-      "priceChange5mPct": -8.49,
-      "priceChange1hPct": -8.49,
-      "priceChange6hPct": -8.49,
-      "priceChange24hPct": -8.49,
+      "marketCapUsd": 3080.55,
+      "fdvUsd": 3080.55,
+      "volume24hUsd": 2704.93,
+      "priceChange5mPct": null,
+      "priceChange1hPct": null,
+      "priceChange6hPct": -33.44,
+      "priceChange24hPct": -33.44,
       "pairCreatedAt": "2026-12-20T19:37:45.000Z",
       "buyCount": 1,
       "sellCount": 0,
@@ -870,7 +1473,7 @@
       "whaleScore": 0.72,
       "firstBuyAt": "2026-12-20T19:37:49.000Z",
       "latestBuyAt": "2026-12-20T19:37:49.000Z",
-      "minutesSinceFirstBuy": 1.3,
+      "minutesSinceFirstBuy": 193.2,
       "noChase": false,
       "liquidityHealthy": false,
       "marketCapHealthy": true,
@@ -942,15 +1545,15 @@
       "dex": "pumpfun",
       "pairAddress": "72ST292Bh3nje3CHoc4fijUc47f7F673xDBex2J4mvCD",
       "pairUrl": "https://dexscreener.com/solana/72st292bh3nje3choc4fijuc47f7f673xdbex2j4mvcd",
-      "priceUsd": 0.000003834,
+      "priceUsd": 0.000003032,
       "liquidityUsd": null,
-      "marketCapUsd": 3834.35,
-      "fdvUsd": 3834.35,
-      "volume24hUsd": 8548.26,
-      "priceChange5mPct": -27.22,
-      "priceChange1hPct": -27.22,
-      "priceChange6hPct": -27.22,
-      "priceChange24hPct": -27.22,
+      "marketCapUsd": 3032.49,
+      "fdvUsd": 3032.49,
+      "volume24hUsd": 9610.78,
+      "priceChange5mPct": -1.9,
+      "priceChange1hPct": -1.9,
+      "priceChange6hPct": -42.44,
+      "priceChange24hPct": -42.44,
       "pairCreatedAt": "2026-12-20T19:37:12.000Z",
       "buyCount": 1,
       "sellCount": 0,
@@ -971,7 +1574,7 @@
       "whaleScore": 0.72,
       "firstBuyAt": "2026-12-20T19:37:15.000Z",
       "latestBuyAt": "2026-12-20T19:37:15.000Z",
-      "minutesSinceFirstBuy": 1.9,
+      "minutesSinceFirstBuy": 193.7,
       "noChase": false,
       "liquidityHealthy": false,
       "marketCapHealthy": true,
@@ -1031,323 +1634,12 @@
       },
       "preSizeFilterStatus": "WHALE_DISCOVERY_LOW_LIQUIDITY",
       "preSizeFilterAction": "WATCH_RISK_REJECT"
-    },
-    {
-      "status": "MICRO_PROBE_CONTEXT_ONLY",
-      "action": "IGNORE_FOR_ACTIONABLE_SIGNAL",
-      "reason": "Detected buy is only a micro probe. Orders below 1 SOL / $100 are not treated as whale/shark evidence.",
-      "mint": "3FwCCZqPWZp8WFVpeHwKdXh1ccd1NxgCZdXMriSLETCH",
-      "symbol": "FRT",
-      "name": "FartCoin",
-      "pair": "FRT/SOL or FRT/USDC (DEX-dependent)",
-      "dex": "pumpfun",
-      "pairAddress": "21dHxEssKbdmhzBA9SVJS8QRLtgFw5XFY1h5Aj3SBk8g",
-      "pairUrl": "https://dexscreener.com/solana/21dhxesskbdmhzba9svjs8qrltgfw5xfy1h5aj3sbk8g",
-      "priceUsd": 0.000003125,
-      "liquidityUsd": null,
-      "marketCapUsd": 3125.02,
-      "fdvUsd": 3125.02,
-      "volume24hUsd": 7583.02,
-      "priceChange5mPct": null,
-      "priceChange1hPct": null,
-      "priceChange6hPct": -37.9,
-      "priceChange24hPct": -37.9,
-      "pairCreatedAt": "2026-12-20T15:32:58.000Z",
-      "buyCount": 1,
-      "sellCount": 0,
-      "tokenBought": 8049521.192066,
-      "tokenSold": 0,
-      "netTokenFlow": 8049521.192066,
-      "uniqueBuyWalletCount": 1,
-      "uniqueSellWalletCount": 0,
-      "uniqueBuyWallets": [
-        "6Yux4BAanFhwnvEH1eyoyws9mjFZpaHGsbp9WNcKCrW4"
-      ],
-      "uniqueSellWallets": [],
-      "flatRoundTripWallets": [],
-      "netAccumulatingWalletCount": 1,
-      "tierAPriorityBuyCount": 0,
-      "firstTouchBuyCount": 1,
-      "avgConfidence": 0.9,
-      "whaleScore": 0.72,
-      "firstBuyAt": "2026-12-20T15:33:02.000Z",
-      "latestBuyAt": "2026-12-20T15:33:02.000Z",
-      "minutesSinceFirstBuy": 246.1,
-      "noChase": false,
-      "liquidityHealthy": false,
-      "marketCapHealthy": true,
-      "marketHealthy": false,
-      "cabal": null,
-      "cabalValidatedForEntry": false,
-      "buyEvidence": [
-        {
-          "walletLabel": "EARLY-B-6Yux4B",
-          "wallet": "6Yux4BAanFhwnvEH1eyoyws9mjFZpaHGsbp9WNcKCrW4",
-          "walletSource": "DISCOVERY_TIER_B_DYNAMIC",
-          "walletTier": "TIER_B",
-          "alphaScore": 84.06,
-          "firstTouch": true,
-          "confidence": 0.9,
-          "quoteAsset": "SOL",
-          "quoteAmount": 0.00227235,
-          "tokenAmount": 8049521.192066,
-          "signature": "5E2iUzRFyzfKnQe1GD5cJnrhCghsSqDBgLvzWj25eKvPM3koDu8qVyk4Pn4J31v8nc5nuoLZ9YU4y7YBXDjZ7A3S",
-          "eventTime": "2026-12-20T15:33:02.000Z"
-        }
-      ],
-      "sellEvidence": [],
-      "dataQuality": "PASS",
-      "positionSizing": {
-        "ruleVersion": "SHARK_SIZE_FILTER_V1_2026-09-13",
-        "strongestTier": "MICRO_PROBE",
-        "meaningfulWalletCount": 0,
-        "priorityMeaningfulWalletCount": 0,
-        "minActionable": {
-          "sol": 5,
-          "stableUsd": 500
-        },
-        "strongConviction": {
-          "sol": 10,
-          "stableUsd": 1000
-        },
-        "minRetentionRatio": 0.5,
-        "perWallet": [
-          {
-            "wallet": "6Yux4BAanFhwnvEH1eyoyws9mjFZpaHGsbp9WNcKCrW4",
-            "walletLabel": "EARLY-B-6Yux4B",
-            "walletTier": "TIER_B",
-            "walletSource": "DISCOVERY_TIER_B_DYNAMIC",
-            "quoteSizing": {
-              "tier": "MICRO_PROBE",
-              "sol": 0.002272,
-              "stableUsd": 0,
-              "byAsset": {
-                "SOL": 0.002272
-              }
-            },
-            "retentionRatio": 1,
-            "meaningful": false
-          }
-        ]
-      },
-      "preSizeFilterStatus": "WHALE_DISCOVERY_LOW_LIQUIDITY",
-      "preSizeFilterAction": "WATCH_RISK_REJECT"
-    },
-    {
-      "status": "MICRO_PROBE_CONTEXT_ONLY",
-      "action": "IGNORE_FOR_ACTIONABLE_SIGNAL",
-      "reason": "Detected buy is only a micro probe. Orders below 1 SOL / $100 are not treated as whale/shark evidence.",
-      "mint": "BBrvc4Dr1t2cEDeTxRWVwzmTeqetWPbshcygHoLiETCH",
-      "symbol": "FRT",
-      "name": "FartCoin",
-      "pair": "FRT/SOL or FRT/USDC (DEX-dependent)",
-      "dex": "pumpfun",
-      "pairAddress": "5D28VSNaPe7A5uzZ985PKgPdU1ySTrFdp33RgBCRhHWw",
-      "pairUrl": "https://dexscreener.com/solana/5d28vsnape7a5uzz985pkgpdu1ystrfdp33rgbcrhhww",
-      "priceUsd": 0.000003258,
-      "liquidityUsd": null,
-      "marketCapUsd": 3258.14,
-      "fdvUsd": 3258.14,
-      "volume24hUsd": 16848.56,
-      "priceChange5mPct": null,
-      "priceChange1hPct": null,
-      "priceChange6hPct": -37.03,
-      "priceChange24hPct": -37.03,
-      "pairCreatedAt": "2026-12-20T15:28:42.000Z",
-      "buyCount": 1,
-      "sellCount": 0,
-      "tokenBought": 7499869.01137,
-      "tokenSold": 0,
-      "netTokenFlow": 7499869.01137,
-      "uniqueBuyWalletCount": 1,
-      "uniqueSellWalletCount": 0,
-      "uniqueBuyWallets": [
-        "6Yux4BAanFhwnvEH1eyoyws9mjFZpaHGsbp9WNcKCrW4"
-      ],
-      "uniqueSellWallets": [],
-      "flatRoundTripWallets": [],
-      "netAccumulatingWalletCount": 1,
-      "tierAPriorityBuyCount": 0,
-      "firstTouchBuyCount": 1,
-      "avgConfidence": 0.9,
-      "whaleScore": 0.72,
-      "firstBuyAt": "2026-12-20T15:28:46.000Z",
-      "latestBuyAt": "2026-12-20T15:28:46.000Z",
-      "minutesSinceFirstBuy": 250.4,
-      "noChase": false,
-      "liquidityHealthy": false,
-      "marketCapHealthy": true,
-      "marketHealthy": false,
-      "cabal": null,
-      "cabalValidatedForEntry": false,
-      "buyEvidence": [
-        {
-          "walletLabel": "EARLY-B-6Yux4B",
-          "wallet": "6Yux4BAanFhwnvEH1eyoyws9mjFZpaHGsbp9WNcKCrW4",
-          "walletSource": "DISCOVERY_TIER_B_DYNAMIC",
-          "walletTier": "TIER_B",
-          "alphaScore": 84.06,
-          "firstTouch": true,
-          "confidence": 0.9,
-          "quoteAsset": "SOL",
-          "quoteAmount": 0.00227235,
-          "tokenAmount": 7499869.01137,
-          "signature": "3ZAyigCMvCbmJic7XzhmR1jvnaWR1KreCKnfSyX1NXpAcBG5kn1GyMrP1hN8CaiuJwnbN1zMpKdzoBGNc42c1kbq",
-          "eventTime": "2026-12-20T15:28:46.000Z"
-        }
-      ],
-      "sellEvidence": [],
-      "dataQuality": "PASS",
-      "positionSizing": {
-        "ruleVersion": "SHARK_SIZE_FILTER_V1_2026-09-13",
-        "strongestTier": "MICRO_PROBE",
-        "meaningfulWalletCount": 0,
-        "priorityMeaningfulWalletCount": 0,
-        "minActionable": {
-          "sol": 5,
-          "stableUsd": 500
-        },
-        "strongConviction": {
-          "sol": 10,
-          "stableUsd": 1000
-        },
-        "minRetentionRatio": 0.5,
-        "perWallet": [
-          {
-            "wallet": "6Yux4BAanFhwnvEH1eyoyws9mjFZpaHGsbp9WNcKCrW4",
-            "walletLabel": "EARLY-B-6Yux4B",
-            "walletTier": "TIER_B",
-            "walletSource": "DISCOVERY_TIER_B_DYNAMIC",
-            "quoteSizing": {
-              "tier": "MICRO_PROBE",
-              "sol": 0.002272,
-              "stableUsd": 0,
-              "byAsset": {
-                "SOL": 0.002272
-              }
-            },
-            "retentionRatio": 1,
-            "meaningful": false
-          }
-        ]
-      },
-      "preSizeFilterStatus": "WHALE_DISCOVERY_LOW_LIQUIDITY",
-      "preSizeFilterAction": "WATCH_RISK_REJECT"
-    },
-    {
-      "status": "MICRO_PROBE_CONTEXT_ONLY",
-      "action": "IGNORE_FOR_ACTIONABLE_SIGNAL",
-      "reason": "Detected buy is only a micro probe. Orders below 1 SOL / $100 are not treated as whale/shark evidence.",
-      "mint": "B2yN3Qn6pPycu8Punewp6djjFJybZcTgjqaiADTiETCH",
-      "symbol": "FRT",
-      "name": "FartCoin",
-      "pair": "FRT/SOL or FRT/USDC (DEX-dependent)",
-      "dex": "pumpfun",
-      "pairAddress": "C1eC1ntG7FZkDDw7de6wxYzAa8T2y7Vmpagd81VaNx2C",
-      "pairUrl": "https://dexscreener.com/solana/c1ec1ntg7fzkddw7de6wxyzaa8t2y7vmpagd81vanx2c",
-      "priceUsd": 0.000003324,
-      "liquidityUsd": null,
-      "marketCapUsd": 3324.24,
-      "fdvUsd": 3324.24,
-      "volume24hUsd": 67838.09,
-      "priceChange5mPct": null,
-      "priceChange1hPct": null,
-      "priceChange6hPct": -37.43,
-      "priceChange24hPct": -37.43,
-      "pairCreatedAt": "2026-12-20T15:25:51.000Z",
-      "buyCount": 1,
-      "sellCount": 0,
-      "tokenBought": 9436511.569103,
-      "tokenSold": 0,
-      "netTokenFlow": 9436511.569103,
-      "uniqueBuyWalletCount": 1,
-      "uniqueSellWalletCount": 0,
-      "uniqueBuyWallets": [
-        "6Yux4BAanFhwnvEH1eyoyws9mjFZpaHGsbp9WNcKCrW4"
-      ],
-      "uniqueSellWallets": [],
-      "flatRoundTripWallets": [],
-      "netAccumulatingWalletCount": 1,
-      "tierAPriorityBuyCount": 0,
-      "firstTouchBuyCount": 1,
-      "avgConfidence": 0.9,
-      "whaleScore": 0.72,
-      "firstBuyAt": "2026-12-20T15:25:55.000Z",
-      "latestBuyAt": "2026-12-20T15:25:55.000Z",
-      "minutesSinceFirstBuy": 253.2,
-      "noChase": false,
-      "liquidityHealthy": false,
-      "marketCapHealthy": true,
-      "marketHealthy": false,
-      "cabal": null,
-      "cabalValidatedForEntry": false,
-      "buyEvidence": [
-        {
-          "walletLabel": "EARLY-B-6Yux4B",
-          "wallet": "6Yux4BAanFhwnvEH1eyoyws9mjFZpaHGsbp9WNcKCrW4",
-          "walletSource": "DISCOVERY_TIER_B_DYNAMIC",
-          "walletTier": "TIER_B",
-          "alphaScore": 84.06,
-          "firstTouch": true,
-          "confidence": 0.9,
-          "quoteAsset": "SOL",
-          "quoteAmount": 0.00227235,
-          "tokenAmount": 9436511.569103,
-          "signature": "2RfR3YAVtzPpCM7km63c3zs6h9GAS6RyxjrXtLwwf27X1GqFaAnXp6ff7LL3tGgFZZGuyAhjuK6BoacbmWwP5cU2",
-          "eventTime": "2026-12-20T15:25:55.000Z"
-        }
-      ],
-      "sellEvidence": [],
-      "dataQuality": "PASS",
-      "positionSizing": {
-        "ruleVersion": "SHARK_SIZE_FILTER_V1_2026-09-13",
-        "strongestTier": "MICRO_PROBE",
-        "meaningfulWalletCount": 0,
-        "priorityMeaningfulWalletCount": 0,
-        "minActionable": {
-          "sol": 5,
-          "stableUsd": 500
-        },
-        "strongConviction": {
-          "sol": 10,
-          "stableUsd": 1000
-        },
-        "minRetentionRatio": 0.5,
-        "perWallet": [
-          {
-            "wallet": "6Yux4BAanFhwnvEH1eyoyws9mjFZpaHGsbp9WNcKCrW4",
-            "walletLabel": "EARLY-B-6Yux4B",
-            "walletTier": "TIER_B",
-            "walletSource": "DISCOVERY_TIER_B_DYNAMIC",
-            "quoteSizing": {
-              "tier": "MICRO_PROBE",
-              "sol": 0.002272,
-              "stableUsd": 0,
-              "byAsset": {
-                "SOL": 0.002272
-              }
-            },
-            "retentionRatio": 1,
-            "meaningful": false
-          }
-        ]
-      },
-      "preSizeFilterStatus": "WHALE_DISCOVERY_LOW_LIQUIDITY",
-      "preSizeFilterAction": "WATCH_RISK_REJECT"
     }
   ],
   "topCandidates": [],
   "buyCandidates": [],
   "earlyWatches": [],
   "processedSignatures": [
-    "317Jq2HPKaDqZmXjTm3SFit48eJeMpybX9opquFzftYUYVGnKbrhwrmjEKcDMbPAMd9iuZupoALN9yYx5SGuSPvb",
-    "4tWpAY7dbveXvhvcS1hQU5SFX73T6ZSiv7eDH5L8hW8s3WhENM1pSusm85ZdcwwC4R4nJJykkN7GebmwbR2dSVi5",
-    "4yDAXN9XZn39xQPdHchZoXGpVZsMZE3DhzuZp2nQD1KHkNrAN5WgSFUb6yzhhz2TpkGbkrppUEfeTSuB7BbDett4",
-    "2g3bDuqj7rKbXLv3CYHkW7DWB6U5HQ91CxTXruLujPMLx4fdAN7kLtoCdZ2Q6wPEwxE5czmuoGBrhxAHthgARi1P",
-    "3CSKkXMAmEfbjHVFFLB3BWzBxmsbaAsTDVSnFL6suXCyt4zUcxAcb3xS5ktz1t8GpRtdokzU3htBCTwm36JdDkTT",
-    "5GEwchfw3bHEN29iPTmfiGLdWE4HXY39THBLq1RAsdReL9WBGRw2FKpnFgSXZiZv6qk4uk651ARB3Xrd6F4igfzz",
-    "2N5dUfsNA7Q4eP7d424QsE4iXb8RZpMnx8XjJEvMVBLRYTu7UVy9ztKWhxKQ2ffDng5mw4yZM82tX1LEeFA2V2NK",
-    "4ZVQQ7CiVgS152dkjdJTpZTqZu5k4K15vfMX1hjmuQFCisgNjyatNnAvVx5GpuAmjcyXgshjfd3TfdaciwnkuH4m",
     "46f5UrBZDA6tTwySRf5P3hYcpX1RpTLrR5HLTyRSy7RPpcVH45S4R2vanXJQJ4i7phsfZVcHTF8XDPPn92oa1Bek",
     "4E8GZEZLq8GZRBAc6BjCbwZndYBBhpgmQH1ivBFc1g5PaepwBLkyzmfDhzJk8Wc9CCgsLrxFnsxa6LpkABTDosbX",
     "4SBer3zMcC5arccGYtUVBjUu9NU74Yy3pd9LddJYeEof3qk2yvr3uw94wxnF6F95dBKjef7WUqQBA3kYggibrGB2",
@@ -3839,7 +4131,15 @@
     "2RfR3YAVtzPpCM7km63c3zs6h9GAS6RyxjrXtLwwf27X1GqFaAnXp6ff7LL3tGgFZZGuyAhjuK6BoacbmWwP5cU2",
     "3kTprHb7GjmGxkprpFLaGJDVEcZd1xCgJ3defcifodLvhePn7c234snYYhxnBjbDhUHP6KFhF6YV7JY6yMDWkiUe",
     "44Q8LmeErsgYabzkSSjNmimAxTQLcHK6DoyXi8RKhjH8qLtVuifWBtf3HmqFuR7wZMGzAWfkDcoMhVtw3ao33mwf",
-    "WoEsBJ5Y6Q41RZvwTiAoGxSQS8NnJCGQpvKgjGBGcwJjA4KeTKvVAqjVgvsHLgjeLzUyTwzAA9GU2XkBv46EtsE"
+    "WoEsBJ5Y6Q41RZvwTiAoGxSQS8NnJCGQpvKgjGBGcwJjA4KeTKvVAqjVgvsHLgjeLzUyTwzAA9GU2XkBv46EtsE",
+    "5bKqEdjZnTWEqLnrQod7stD8mMLqKMvBug7DaVXNYvoqTk9wkNS1v55ectXR1AfjamPwbQoDfRUzbJqoY7wNBja6",
+    "yFe5LXbfYFWYsAJUVngJEbXcECJcGexw4tGCxstoQdw7DsEDsBG7HDqc8LkJWHvM8BBk3SzTxZkV1BmDUnpKRA6",
+    "2dk3X7mDFkrA6JLHgq81KYhggGfc5gEiVsdR9qVUSLhgYxmWUXtRZoTpye72BS7JQ22pXFyb7ggwbEBvePSqa6M7",
+    "4BdRhV7NagKQ4E1XbFiDxGk7cfAjkYXWqrb8wj6YW5HEegoBZqf9XUnis31huP4YoatFfPFa6yF8ymBjKSkTekBn",
+    "3BvCA9BmCLYDzHJLCuGrwcPPsv2n2zM6g55VyN7UgxJDxhGRXw1eudHc5W3dt5QKfKTLWWbdpDpuse4GWNoNFJ8D",
+    "5TEqFWKGhqdNaTLSEj8oyj2J9dtLyhrDTpSD9VxHFB4sBdWQkyaYmEG2XZxocGBLCjHbGKU91uVzynkQ5cn28MhZ",
+    "5vXUAvRwxp429ERsLjKoUTxvHBtqoLbGt5Nr8w6feSVnccEi9XnwMwSWrbB27LcGW25F5Qd8WGYLp989FHC71vFe",
+    "2PrUM1faneD5UH9WB2whSDL6ZLRXchWbnufPTh2jY9NE6gxGcH6PhDJfk6FLb5tygho46Xv51Lqyhi4kZiPN8eif"
   ],
   "walletMintHistory": {
     "F3MsrweASYcZcAN9mg6o76hef1Xzh7P7qv6BM9acSMJP:ApS8Sb3oXpFV5zcok9ii83PhCo2DSUV3N5UMzcYcWhHs": {
@@ -23729,6 +24029,33 @@
       "firstSeenAt": "2026-12-20T19:37:15.000Z",
       "firstBuyAt": "2026-12-20T19:37:15.000Z",
       "lastSeenAt": "2026-12-20T19:37:15.000Z",
+      "buyCount": 1,
+      "sellCount": 0
+    },
+    "6Yux4BAanFhwnvEH1eyoyws9mjFZpaHGsbp9WNcKCrW4:EsZQp1iBZu5rTp2yHfRwd5vLhh4tc6jJWfcZrihzETCH": {
+      "wallet": "6Yux4BAanFhwnvEH1eyoyws9mjFZpaHGsbp9WNcKCrW4",
+      "mint": "EsZQp1iBZu5rTp2yHfRwd5vLhh4tc6jJWfcZrihzETCH",
+      "firstSeenAt": "2026-12-20T22:47:46.000Z",
+      "firstBuyAt": "2026-12-20T22:47:46.000Z",
+      "lastSeenAt": "2026-12-20T22:47:46.000Z",
+      "buyCount": 1,
+      "sellCount": 0
+    },
+    "6Yux4BAanFhwnvEH1eyoyws9mjFZpaHGsbp9WNcKCrW4:8b1Wn8pKNkDCUx5rnMEg4yzX56KnWTBFnbjThaQoETCH": {
+      "wallet": "6Yux4BAanFhwnvEH1eyoyws9mjFZpaHGsbp9WNcKCrW4",
+      "mint": "8b1Wn8pKNkDCUx5rnMEg4yzX56KnWTBFnbjThaQoETCH",
+      "firstSeenAt": "2026-12-20T22:40:48.000Z",
+      "firstBuyAt": "2026-12-20T22:40:48.000Z",
+      "lastSeenAt": "2026-12-20T22:40:48.000Z",
+      "buyCount": 1,
+      "sellCount": 0
+    },
+    "6Yux4BAanFhwnvEH1eyoyws9mjFZpaHGsbp9WNcKCrW4:FLntKHQ9dyNKPNG8YaBaFmpQbvP9ZsUz346GXdHpETCH": {
+      "wallet": "6Yux4BAanFhwnvEH1eyoyws9mjFZpaHGsbp9WNcKCrW4",
+      "mint": "FLntKHQ9dyNKPNG8YaBaFmpQbvP9ZsUz346GXdHpETCH",
+      "firstSeenAt": "2026-12-20T22:34:24.000Z",
+      "firstBuyAt": "2026-12-20T22:34:24.000Z",
+      "lastSeenAt": "2026-12-20T22:34:24.000Z",
       "buyCount": 1,
       "sellCount": 0
     }
@@ -52681,43 +53008,103 @@
     },
     "Dzxb8rVy64ShsETpqg2JctEQXyd7kgdv54NFxpGETCH": {
       "status": "PASS",
-      "checkedAt": "2026-12-20T19:39:08.265Z",
+      "checkedAt": "2026-12-20T22:50:58.293Z",
       "mint": "Dzxb8rVy64ShsETpqg2JctEQXyd7kgdv54NFxpGETCH",
       "symbol": "BEL",
       "name": "Bellscoin",
       "dexId": "pumpfun",
       "pairAddress": "J1wgoMpM5jhNUSUYfqxzazJvXu8LSLo6w9QRqzirNvqj",
       "pairUrl": "https://dexscreener.com/solana/j1wgompm5jhnusuyfqxzazjvxu8lslo6w9qrqzirnvqj",
-      "priceUsd": 0.000004235,
+      "priceUsd": 0.00000308,
       "liquidityUsd": null,
-      "marketCapUsd": 4235.43,
-      "fdvUsd": 4235.43,
-      "volume24hUsd": 2099.38,
-      "priceChange5mPct": -8.49,
-      "priceChange1hPct": -8.49,
-      "priceChange6hPct": -8.49,
-      "priceChange24hPct": -8.49,
+      "marketCapUsd": 3080.55,
+      "fdvUsd": 3080.55,
+      "volume24hUsd": 2704.93,
+      "priceChange5mPct": null,
+      "priceChange1hPct": null,
+      "priceChange6hPct": -33.44,
+      "priceChange24hPct": -33.44,
       "pairCreatedAt": "2026-12-20T19:37:45.000Z"
     },
     "DzgDW2yKoKtvprogmnKDAJ3VRZeFTrG2MrEdBzSvETCH": {
       "status": "PASS",
-      "checkedAt": "2026-12-20T19:39:08.387Z",
+      "checkedAt": "2026-12-20T22:50:58.544Z",
       "mint": "DzgDW2yKoKtvprogmnKDAJ3VRZeFTrG2MrEdBzSvETCH",
       "symbol": "BEL",
       "name": "Bellscoin",
       "dexId": "pumpfun",
       "pairAddress": "72ST292Bh3nje3CHoc4fijUc47f7F673xDBex2J4mvCD",
       "pairUrl": "https://dexscreener.com/solana/72st292bh3nje3choc4fijuc47f7f673xdbex2j4mvcd",
-      "priceUsd": 0.000003834,
+      "priceUsd": 0.000003032,
       "liquidityUsd": null,
-      "marketCapUsd": 3834.35,
-      "fdvUsd": 3834.35,
-      "volume24hUsd": 8548.26,
-      "priceChange5mPct": -27.22,
-      "priceChange1hPct": -27.22,
-      "priceChange6hPct": -27.22,
-      "priceChange24hPct": -27.22,
+      "marketCapUsd": 3032.49,
+      "fdvUsd": 3032.49,
+      "volume24hUsd": 9610.78,
+      "priceChange5mPct": -1.9,
+      "priceChange1hPct": -1.9,
+      "priceChange6hPct": -42.44,
+      "priceChange24hPct": -42.44,
       "pairCreatedAt": "2026-12-20T19:37:12.000Z"
+    },
+    "EsZQp1iBZu5rTp2yHfRwd5vLhh4tc6jJWfcZrihzETCH": {
+      "status": "PASS",
+      "checkedAt": "2026-12-20T22:50:57.692Z",
+      "mint": "EsZQp1iBZu5rTp2yHfRwd5vLhh4tc6jJWfcZrihzETCH",
+      "symbol": "LIFE",
+      "name": "Life Pets",
+      "dexId": "pumpfun",
+      "pairAddress": "2yYmR4iqUkRT6dUada5cPx9wt2r8z7dLFrYcL6xxL39D",
+      "pairUrl": "https://dexscreener.com/solana/2yymr4iqukrt6duada5cpx9wt2r8z7dlfrycl6xxl39d",
+      "priceUsd": 0.000004688,
+      "liquidityUsd": null,
+      "marketCapUsd": 4688.99,
+      "fdvUsd": 4688.99,
+      "volume24hUsd": 34490.28,
+      "priceChange5mPct": -39.62,
+      "priceChange1hPct": -62.15,
+      "priceChange6hPct": 7.82,
+      "priceChange24hPct": 7.82,
+      "pairCreatedAt": "2026-12-20T21:47:51.000Z"
+    },
+    "8b1Wn8pKNkDCUx5rnMEg4yzX56KnWTBFnbjThaQoETCH": {
+      "status": "PASS",
+      "checkedAt": "2026-12-20T22:50:57.875Z",
+      "mint": "8b1Wn8pKNkDCUx5rnMEg4yzX56KnWTBFnbjThaQoETCH",
+      "symbol": "SCHROPEPE",
+      "name": "Schroedinger pepe",
+      "dexId": "pumpfun",
+      "pairAddress": "FeZwdBwCDERxthKvEuPofUNz6Q7cQVoR9V8h166FBt4T",
+      "pairUrl": "https://dexscreener.com/solana/fezwdbwcderxthkveupofunz6q7cqvor9v8h166fbt4t",
+      "priceUsd": 0.000003062,
+      "liquidityUsd": null,
+      "marketCapUsd": 3062.01,
+      "fdvUsd": 3062.01,
+      "volume24hUsd": 2474.17,
+      "priceChange5mPct": null,
+      "priceChange1hPct": -14.18,
+      "priceChange6hPct": -14.18,
+      "priceChange24hPct": -14.18,
+      "pairCreatedAt": "2026-12-20T22:40:40.000Z"
+    },
+    "FLntKHQ9dyNKPNG8YaBaFmpQbvP9ZsUz346GXdHpETCH": {
+      "status": "PASS",
+      "checkedAt": "2026-12-20T22:50:58.085Z",
+      "mint": "FLntKHQ9dyNKPNG8YaBaFmpQbvP9ZsUz346GXdHpETCH",
+      "symbol": "SDC",
+      "name": "SolidCoin",
+      "dexId": "pumpfun",
+      "pairAddress": "HCkwWKjBZG1ee53aZpBckPtbQZtvgGhWYtUWW8oYZs46",
+      "pairUrl": "https://dexscreener.com/solana/hckwwkjbzg1ee53azpbckptbqztvgghwytuww8oyzs46",
+      "priceUsd": 0.000003028,
+      "liquidityUsd": null,
+      "marketCapUsd": 3028.68,
+      "fdvUsd": 3028.68,
+      "volume24hUsd": 855.2,
+      "priceChange5mPct": null,
+      "priceChange1hPct": -15.65,
+      "priceChange6hPct": -15.65,
+      "priceChange24hPct": -15.65,
+      "pairCreatedAt": "2026-12-20T22:34:09.000Z"
     }
   },
   "dataGaps": [
@@ -52728,7 +53115,7 @@
   ],
   "reconciliation": {
     "applied": true,
-    "generatedAt": "2026-12-20T19:39:09.120Z",
+    "generatedAt": "2026-12-20T22:50:59.125Z",
     "version": "EARLY_ENTRY_RECONCILE_V1_2026-09-13",
     "rules": [
       "BUY signals require positive net token accumulation after offsetting classified sells.",
@@ -52740,7 +53127,7 @@
   },
   "sizeFilter": {
     "applied": true,
-    "generatedAt": "2026-12-20T19:39:09.212Z",
+    "generatedAt": "2026-12-20T22:50:59.198Z",
     "version": "SHARK_SIZE_FILTER_V1_2026-09-13",
     "thresholds": {
       "microProbeBelow": {
